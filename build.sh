@@ -41,6 +41,8 @@ if [ "$mode" = "debug" ]; then
 fi
 export CFLAGS="-Wno-old-style-definition"
 sh "$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
+pwd
+[ "$2" = cfgonly ] && exit 0
 
 # Guard against a misconfigured build: when configure test programs fail
 # to compile (e.g. with newer compilers), configure wrongly replaces C library
