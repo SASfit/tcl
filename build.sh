@@ -39,7 +39,7 @@ DBG_ARGS=
 if [ "$mode" = "debug" ]; then
     DBG_ARGS=--enable-symbols
 fi
-
+export CFLAGS="-Wno-old-style-definition"
 sh "$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
 
 # Guard against a misconfigured build: when configure test programs fail
