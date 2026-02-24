@@ -30,7 +30,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checking out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set TAG_NAME env var
         # only for tags: branch names can contain '/' (e.g. '3/merge' for
@@ -96,7 +96,7 @@ jobs:
 
       - name: Upload log for debugging configure step
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: config-log_${{ matrix.os }}_${{ matrix.mode }}
           path: config.log
@@ -154,7 +154,7 @@ jobs:
           path: test-results.log
 
       - name: Upload package for publishing job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: package_${{ matrix.os }}_${{ matrix.mode }}
           path: |
@@ -211,7 +211,7 @@ jobs:
     runs-on: 'ubuntu-latest'
     steps:
       - name: Download package artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: package_*
           merge-multiple: true
