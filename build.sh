@@ -62,5 +62,6 @@ fi
 make -j 4
 
 make install
+chmod 755 "$outdir/lib/tclConfig.sh"
 [ -z "$TAG_NAME" ] || ver="-$TAG_NAME"
 tar Jcf "${pkgname}${ver}_${plat}_${arch}_${mode}.tar.xz" "$pkgname"
