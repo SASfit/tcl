@@ -37,7 +37,7 @@ jobs:
         # pull requests), which breaks the package file name
         if: ${{ github.ref_type == 'tag' }}
         shell: sh
-        run: echo "TAG_NAME=${GITHUB_REF_NAME}" >> $GITHUB_ENV
+        run: echo "TAG_NAME=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
 
       - name: Set PKG_NAME env var
         shell: sh
