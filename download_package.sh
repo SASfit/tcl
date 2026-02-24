@@ -1,17 +1,18 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # Automates downloading release assets from GitHub based on platform, architecture, and mode.
+# Compatible with dash (/bin/sh).
 # The script validates required environment variables, checks dependencies (curl, python3), and
 # matches asset patterns dynamically for efficient retrieval.
-set -euo pipefail
+set -eu
 set -x
 
 # Check required programs
-if ! command -v curl &> /dev/null; then
+if ! command -v curl > /dev/null 2>&1; then
   echo "Error: curl is not installed or not in PATH" >&2
   exit 1
 fi
 
-if ! command -v python3 &> /dev/null; then
+if ! command -v python3 >/dev/null 2>&1; then
   echo "Error: python3 is not installed or not in PATH" >&2
   exit 1
 fi
@@ -55,7 +56,7 @@ curl -fsSL "$api_url" > "$jsonfn"
 pattern="_${PLATFORM}_${ARCH}_${MODE}\\.tar\\.xz$"
 
 asset_info="$(
-  python3 - <<'PY' "$pattern" "$jsonfn"
+  python3 - "$pattern" "$jsonfn" <<'PY'
 import json, re, sys
 pattern = sys.argv[1]
 with open(sys.argv[2]) as fd:
@@ -92,7 +93,7 @@ rm "$jsonfn"
 asset_name="$(printf '%s\n' "$asset_info" | sed -n '1p')"
 download_url="$(printf '%s\n' "$asset_info" | sed -n '2p')"
 
-if [[ -z "${OUT}" ]]; then
+if [ -z "$OUT" ]; then
   OUT="$asset_name"
 fi
 
