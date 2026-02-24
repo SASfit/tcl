@@ -4905,7 +4905,8 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 4907 "configure"
 #include "confdefs.h"
-int main () {
+#include <stdlib.h>
+int main() {
   /* Are we little or big endian?  From Harbison&Steele.  */
   union
   {
@@ -6954,6 +6955,7 @@ else
 #line 6955 "configure"
 #include "confdefs.h"
 #include <time.h>
+#include <stdlib.h>
 int main() {
 extern long timezone;
 	    timezone += 1;
@@ -6992,6 +6994,7 @@ else
 #line 6993 "configure"
 #include "confdefs.h"
 #include <time.h>
+#include <stdlib.h>
 int main() {
 extern time_t timezone;
 		timezone += 1;
@@ -7128,7 +7131,8 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 7130 "configure"
 #include "confdefs.h"
-#include <string.h>
+#include <stdlib.h>
+
 int main()
 {
   char c0 = 0x40, c1 = 0x80, c2 = 0x81;
@@ -7232,6 +7236,7 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 7234 "configure"
 #include "confdefs.h"
+#include <stdlib.h>
 
 	#include <string.h>
 	int main()
@@ -7327,19 +7332,19 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 7329 "configure"
 #include "confdefs.h"
+#include <stdlib.h>
 
-	#include <stdlib.h>
-	int main()
-	{
-	    char *string = "0";
-	    char *term;
-	    int value;
-	    value = strtoul(string, &term, 0);
-	    if ((value != 0) || (term != (string+1))) {
-		exit(1);
-	    }
-	    exit(0);
-	}
+int main()
+{
+    char *string = "0";
+    char *term;
+    int value;
+    value = strtoul(string, &term, 0);
+    if ((value != 0) || (term != (string+1))) {
+      exit(1);
+    }
+    exit(0);
+}
 EOF
 if { (eval echo configure:7345: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
 then
@@ -7431,19 +7436,19 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 7433 "configure"
 #include "confdefs.h"
+#include <stdlib.h>
 
-	#include <stdlib.h>
-	int main()
-	{
-	    char *string = " +69";
-	    char *term;
-	    double value;
-	    value = strtod(string, &term);
-	    if ((value != 69) || (term != (string+4))) {
-		exit(1);
-	    }
-	    exit(0);
-	}
+int main()
+{
+    char *string = " +69";
+    char *term;
+    double value;
+    value = strtod(string, &term);
+    if ((value != 69) || (term != (string+4))) {
+      exit(1);
+    }
+    exit(0);
+}
 EOF
 if { (eval echo configure:7449: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
 then
@@ -7538,26 +7543,26 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 7540 "configure"
 #include "confdefs.h"
+#include <stdlib.h>
 
-		#include <stdlib.h>
-		int main() {
-		    char *infString="Inf", *nanString="NaN", *spaceString=" ";
-		    char *term;
-		    double value;
-		    value = strtod(infString, &term);
-		    if ((term != infString) && (term[-1] == 0)) {
-			exit(1);
-		    }
-		    value = strtod(nanString, &term);
-		    if ((term != nanString) && (term[-1] == 0)) {
-			exit(1);
-		    }
-		    value = strtod(spaceString, &term);
-		    if (term == (spaceString+1)) {
-			exit(1);
-		    }
-		    exit(0);
-		}
+int main() {
+    char *infString="Inf", *nanString="NaN", *spaceString=" ";
+    char *term;
+    double value;
+    value = strtod(infString, &term);
+    if ((term != infString) && (term[-1] == 0)) {
+      exit(1);
+    }
+    value = strtod(nanString, &term);
+    if ((term != nanString) && (term[-1] == 0)) {
+      exit(1);
+    }
+    value = strtod(spaceString, &term);
+    if (term == (spaceString+1)) {
+      exit(1);
+    }
+    exit(0);
+}
 EOF
 if { (eval echo configure:7563: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest${ac_exeext} && (./conftest; exit) 2>/dev/null
 then
@@ -7661,6 +7666,7 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 7663 "configure"
 #include "confdefs.h"
+#include <stdlib.h>
 #include <ctype.h>
 #define ISLOWER(c) ('a' <= (c) && (c) <= 'z')
 #define TOUPPER(c) (ISLOWER(c) ? 'A' + ((c) - 'a') : (c))
@@ -8247,6 +8253,7 @@ else
   cat > conftest.$ac_ext <<EOF
 #line 8249 "configure"
 #include "confdefs.h"
+#include <stdlib.h>
 /* volatile prevents gcc2 from optimizing the test away on sparcs.  */
 #if !defined(__STDC__) || __STDC__ != 1
 #define volatile
