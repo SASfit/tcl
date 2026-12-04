@@ -1,0 +1,125 @@
+# Tcl 8.4 for SASfit
+
+This repository contains **Tcl 8.4.20**, the last official release of the
+Tcl 8.4 series (June 2013), with the minimal changes required to build it
+with current compilers. It is used by [SASfit](https://sasfit.org)
+([source](https://github.com/SASfit/SASfit)), which still depends on the
+Tcl 8.4 C API. The original upstream README is in [README](README).
+
+Goal: build with current compilers (GCC 15, Clang) on Linux, macOS and
+Windows **without changing the behaviour** of Tcl. Every change is a separate,
+small commit with an explanation of why it is needed and how it was verified.
+
+## Versioning
+
+Releases are tagged `v8.4.21-sasfit.N`:
+
+- `8.4.21`: based on 8.4.20, with changes beyond the official release
+  (there is no official 8.4.21),
+- `-sasfit`: origin in the SASfit project, not an official Tcl package,
+- `.N`: release counter of this repository.
+
+Note: `info patchlevel` and `TCL_PATCH_LEVEL` still report `8.4.20`.
+
+## Changes compared to the official Tcl 8.4.20
+
+See `git log` for details. In summary:
+
+| Area | Change |
+|---|---|
+| `generic/tclCmdMZ.c`, `generic/tclScan.c` | function pointers without prototypes replaced by explicit dispatch (C23, GCC 15) |
+| `compat/strstr.c` | const-correct definition |
+| `win/*.c` | rename of `EXCEPTION_REGISTRATION`, no x86 CPUID assembly on ARM |
+| `unix/configure`, `win/configure` | `int main()` in the compiler check |
+| `unix/configure`, `unix/configure.in`, `unix/tcl.m4` | test programs fixed for GCC ≥ 14, Clang ≥ 16, C23 (see below) |
+| `unix/tclUnixPort.h` | unprototyped `extern double strtod();` removed |
+| `unix/tclUnixTest.c` | signal handler of the test binary gets its `int` parameter |
+| `tests/sasfit-*.test` | additional regression tests |
+| `build.sh`, `test.sh`, `clean.sh`, `.github/` | build, test and packaging scripts, CI |
+
+### Silent misconfiguration with modern compilers (fixed)
+
+The test programs in `unix/configure` were written for pre-ANSI compilers
+(implicit declarations, `main()` without `int`, `extern double strtod();`).
+Modern compilers reject them. A test program that fails to compile is
+interpreted by configure as a broken C library, without any error, and Tcl is
+then built with the replacements from `compat/`. `compat/strtod.c` loses
+significant digits when converting strings to numbers, e.g.
+`0.000001234567890123456789` becomes `1.23456789012e-06`, and the smallest
+normal double becomes `0.0`. The upstream test suite does not detect this.
+
+This affected e.g. Clang 18 with default settings, GCC 14 and GCC 15, and
+the released macOS packages up to `v8.4.21-sasfit.3`.
+
+The test programs are fixed in the sources (`configure.in`, `tcl.m4`) and
+identically in the generated `configure`, keeping the line count. Tests that
+come from autoconf 2.13 internal macros (`AC_HEADER_STDC`, `AC_FUNC_MEMCMP`,
+`AC_C_BIGENDIAN`, `AC_C_CHAR_UNSIGNED`) are fixed in `configure` only, so
+**they would need to be re-applied if `configure` is ever regenerated with
+autoconf 2.13**.
+
+Safeguards against a recurrence:
+
+- `build.sh` aborts if configure selects replacements from `compat/` on
+  Linux or macOS (override with `TCL_ALLOW_COMPAT=1`).
+- `tests/sasfit-numparse.test` compares string to double conversion bit by
+  bit with the correctly rounded IEEE-754 result.
+
+## Building
+
+```sh
+sh build.sh release   # or: sh build.sh debug
+```
+
+Configures and builds a static Tcl in the source tree, installs it to
+`./tcl` and creates the package `tcl_<platform>_<arch>_<mode>.tar.xz`.
+The compiler is taken from `CC` (default: `clang`); additional flags can be
+passed with `CFLAGS`. `sh clean.sh` removes all build products.
+
+## Testing
+
+```sh
+sh test.sh                  # full Tcl test suite (about 10 000 tests)
+sh test.sh 'sasfit-*.test'  # only the SASfit specific tests
+```
+
+Run after `build.sh` in the same directory. Unlike `make test`, `test.sh`
+exits with an error if a test failed. The output is also written to
+`test-results.log`. Do not run several test suites on the same machine at the
+same time: the socket tests use fixed network ports.
+
+## Verification of changes
+
+Changes to C sources that are meant to be purely syntactic are verified by
+comparing the machine code before and after the change, built with the same
+compiler and flags:
+
+```sh
+for o in before/*.o; do
+    cmp <(objdump -d --no-show-raw-insn "$o" | tail -n +3) \
+        <(objdump -d --no-show-raw-insn "after/$(basename "$o")" | tail -n +3) \
+        || echo "differs: $o"
+done
+```
+
+Changes to `configure` are verified by comparing its results (the
+`--cache-file` contents and the generated `Makefile`) with a run of the
+unmodified `configure` using a compiler that still accepts the old test
+programs (e.g. GCC 13), for several compilers and language standards.
+
+## Continuous integration
+
+GitHub Actions builds and tests on Linux (x86_64, arm64, Clang 15), macOS
+(arm64, x86_64, Apple Clang), Windows (x86_64, arm64, MSYS2 Clang) and with
+GCC 14 and GCC 15 (C23 by default). Packages are attached to a release
+when a tag `v*.*.*` is pushed.
+
+## Known issues and next steps
+
+- About 1 800 function definitions use the old K&R style. GCC accepts them
+  in C23 mode with a warning (checked by the `gcc:15` CI job), Clang in C23
+  mode (`-std=c23`) rejects them.
+  They can be converted mechanically, verified by the machine code
+  comparison above.
+- About 60 warnings about casts between pointers and integers of different
+  size (`ClientData` idiom), benign on LP64/LLP64 platforms.
