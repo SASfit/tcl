@@ -523,16 +523,6 @@ extern char **environ;
 #endif
 
 /*
- * At present (12/91) not all stdlib.h implementations declare strtod.
- * The declaration below is here to ensure that it's declared, so that
- * the compiler won't take the default approach of assuming it returns
- * an int.  There's no ANSI prototype for it because there would end
- * up being too many conflicts with slightly-different prototypes.
- */
-
-extern double strtod();
-
-/*
  * There is no platform-specific panic routine for Unix in the Tcl internals.
  */
 
