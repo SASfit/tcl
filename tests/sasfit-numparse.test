@@ -1,0 +1,131 @@
+# Commands covered: expr, binary, scan (string to double conversion)
+#
+# SASfit addition (not part of the official Tcl 8.4.20 distribution).
+#
+# Regression tests for the conversion of decimal strings to doubles.
+# Background: with modern compilers (GCC >= 14, Clang >= 16, C23 mode) the
+# configure test programs of Tcl 8.4.20 failed to compile, configure then
+# wrongly assumed a broken C library and replaced strtod() by the compat
+# implementation in compat/strtod.c, which loses significant digits, e.g.
+#     0.000001234567890123456789 -> 1.23456789012e-06
+# The official test suite did not detect this.
+#
+# Each value is compared bit by bit with the correctly rounded IEEE-754
+# double precision result. The reference bit patterns were generated with
+# Python, whose float() does correctly rounded conversion independently of
+# the C library:
+#     python3 -c 'import struct,sys; print(struct.pack(">d", float(sys.argv[1])).hex())' 0.1
+#
+# See the file "license.terms" for information on usage and redistribution
+# of this file, and for a DISCLAIMER OF ALL WARRANTIES.
+
+if {[lsearch [namespace children] ::tcltest] == -1} {
+    package require tcltest 2
+    namespace import -force ::tcltest::*
+}
+
+# Returns the bit pattern of a double as 16 hex digits, most significant
+# byte first. The byte order of the machine is determined empirically
+# (not from tcl_platform) so that a wrong configure result cannot hide here.
+proc numparse_bits {value} {
+    binary scan [binary format d $value] H16 hex
+    if {[numparse_isLittleEndian]} {
+        set rev ""
+        for {set i 14} {$i >= 0} {incr i -2} {
+            append rev [string range $hex $i [expr {$i + 1}]]
+        }
+        set hex $rev
+    }
+    return $hex
+}
+proc numparse_isLittleEndian {} {
+    binary scan [binary format d 1.0] H16 hex
+    return [expr {$hex eq "000000000000f03f"}]
+}
+
+# value (as string) and the expected bit pattern of the correctly rounded double
+set numparse_values {
+    {0.1} 3fb999999999999a
+    {0.3} 3fd3333333333333
+    {2.5e-3} 3f647ae147ae147b
+    {-0.7} bfe6666666666666
+    {1e23} 44b52d02c7e14af6
+    {9007199254740993} 4340000000000000
+    {8.98846567431158e307} 7fe0000000000000
+    {3.14159265358979323846264338327950288} 400921fb54442d18
+    {2.718281828459045235360287471352662497757} 4005bf0a8b145769
+    {1.2345678901234567890123} 3ff3c0ca428c59fb
+    {123456789012345678901234567890e-10} 43e56a95319d63e1
+    {0.000001234567890123456789} 3eb4b66dc01ec6fb
+    {-0.000123456789012345678} bf202e85be180b74
+    {0.00000000000000000000123456789012345678901234567890} 3b97520105bbfffb
+    {0.0000000001} 3ddb7cdfd9d7bdbb
+    {1.00000000000000011102230246251565404236316680908203125} 3ff0000000000000
+    {1.00000000000000011102230246251565404236316680908203126} 3ff0000000000001
+    {2.2250738585072014e-308} 0010000000000000
+    {1.7976931348623157e308} 7fefffffffffffff
+    {6.02214076e23} 44dfe185ca57c517
+    {1.380649e-23} 3b30b0e6d55e647c
+    {1.602176634e-19} 3c07a4da290c1653
+    {0.0012345} 3f5439de481f5382
+    {0.25} 3fd0000000000000
+    {123.456} 405edd2f1a9fbe77
+    {1.234567e-04} 3f202e84fa5a8c84
+    {4.2e+01} 4045000000000000
+}
+
+test sasfit-numparse-1.0 {byte order reported by tcl_platform matches the machine} {
+    expr {[numparse_isLittleEndian] ? "littleEndian" : "bigEndian"}
+} $tcl_platform(byteOrder)
+
+# Three code paths that convert strings to doubles:
+#   2.x: Tcl_GetDoubleFromObj (binary format d on a string)
+#   3.x: expr double()
+#   4.x: scan %g
+set i 0
+foreach {str expected} $numparse_values {
+    incr i
+    test sasfit-numparse-2.$i "Tcl_GetDoubleFromObj: $str" {
+        numparse_bits $str
+    } $expected
+    test sasfit-numparse-3.$i "expr double(): $str" {
+        numparse_bits [expr {double($str)}]
+    } $expected
+    test sasfit-numparse-4.$i "scan %g: $str" {
+        scan $str %g value
+        numparse_bits $value
+    } $expected
+}
+
+# Values below the smallest normal double: depending on the C library, Tcl
+# 8.4 either reports an underflow error or returns the subnormal value.
+# Silently returning 0.0 (as the compat strtod does) is wrong.
+foreach {i str} {1 4.9e-324 2 1e-320 3 2.2250738585072011e-308} {
+    test sasfit-numparse-5.$i "subnormal value is not silently zero: $str" {
+        if {[catch {numparse_bits $str} result]} {
+            set result "error"
+        }
+        expr {$result ne "0000000000000000"}
+    } 1
+}
+
+# Round trip: formatting with 17 significant digits and parsing again must
+# reproduce the identical double.
+test sasfit-numparse-6.1 {round trip through %.17g} {
+    set failed {}
+    foreach {str expected} $numparse_values {
+        set value [expr {double($str)}]
+        set text [format %.17g $value]
+        if {[numparse_bits $text] ne $expected} {
+            lappend failed $str $text
+        }
+    }
+    set failed
+} {}
+
+# cleanup
+rename numparse_bits {}
+rename numparse_isLittleEndian {}
+unset -nocomplain i str expected numparse_values
+::tcltest::cleanupTests
+return
