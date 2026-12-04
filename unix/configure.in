@@ -239,10 +239,10 @@ dnl only run if AC_REPLACE_FUNCS(strstr) hasn't already added strstr.o
 if test "x${ac_cv_func_strstr}" = "xyes"; then
     AC_CACHE_CHECK([proper strstr implementation], tcl_cv_strstr_unbroken, [
 	AC_TRY_RUN([
-	extern int strstr();
+	#include <string.h>
 	int main()
 	{
-	    exit(strstr("\0test", "test") ? 1 : 0);
+	    return (strstr("\0test", "test") ? 1 : 0);
 	}], tcl_cv_strstr_unbroken=ok, tcl_cv_strstr_unbroken=broken,
 	    tcl_cv_strstr_unbroken=broken)])
     if test $tcl_cv_strstr_unbroken = broken; then
@@ -260,7 +260,7 @@ AC_CHECK_FUNC(strtoul, tcl_ok=1, tcl_ok=0)
 if test $tcl_ok = 1; then
     AC_CACHE_CHECK([proper strtoul implementation], tcl_cv_strtoul_unbroken, [
 	AC_TRY_RUN([
-	extern int strtoul();
+	#include <stdlib.h>
 	int main()
 	{
 	    char *string = "0";
@@ -290,7 +290,7 @@ AC_CHECK_FUNC(strtod, tcl_ok=1, tcl_ok=0)
 if test $tcl_ok = 1; then
     AC_CACHE_CHECK([proper strtod implementation], tcl_cv_strtod_unbroken, [
 	AC_TRY_RUN([
-	extern double strtod();
+	#include <stdlib.h>
 	int main()
 	{
 	    char *string = " +69";
@@ -430,6 +430,7 @@ fi
 AC_CACHE_CHECK([for a putenv() that copies the buffer], tcl_cv_putenv_copy, [
     AC_TRY_RUN([
 	#include <stdlib.h>
+	#include <string.h>
 	#define OURVAR "havecopy=yes"
 	int main (int argc, char *argv[])
 	{
