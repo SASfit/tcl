@@ -22,13 +22,12 @@ flags=""
 [ -z "$TCL_TEST_SKIP" ] || flags="$flags -skip '$TCL_TEST_SKIP'"
 [ -z "$TCL_TEST_SKIP" ] || echo "Skipping tests: $TCL_TEST_SKIP"
 
-make test TESTFLAGS="$flags" > "$log" 2>&1
-status=$?
-cat "$log"
+# stream the output (to see where a test hangs) and keep a copy
+make test TESTFLAGS="$flags" 2>&1 | tee "$log"
 
 summary="$(grep -E '^all\.tcl:' "$log" | tail -n 1)"
 if [ -z "$summary" ]; then
-    echo "ERROR: no test summary found (make test exit status: $status)"
+    echo "ERROR: no test summary found, see $log"
     exit 1
 fi
 failed="$(echo "$summary" | awk '{ for (i = 1; i < NF; i++) if ($i == "Failed") print $(i+1) }')"
