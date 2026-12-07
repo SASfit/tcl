@@ -79,7 +79,7 @@ jobs:
         env:
           BUILD_MODE: ${{ matrix.mode }}
           CC: clang-15
-          CXX: clang-15++
+          CXX: clang++-15
         run: sh build.sh
 
 ## macOS ##
