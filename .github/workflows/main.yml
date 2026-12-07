@@ -112,6 +112,9 @@ jobs:
 # platforms. The full Tcl test suite is required on Linux; on macOS and
 # Windows its failures do not fail the job (yet), until known
 # platform/runner specific failures are sorted out.
+# Tests skipped in CI (TCL_TEST_SKIP, see test.sh):
+#   http-4.15: expects a quick DNS failure for a non-existent host, which
+#              does not happen on GitHub runners (not related to Tcl)
 
       - name: SASfit tests (Windows)
         if: ${{ startsWith(matrix.os, 'windows') }}
@@ -126,12 +129,16 @@ jobs:
       - name: Full test suite (Windows)
         if: ${{ startsWith(matrix.os, 'windows') }}
         continue-on-error: true
+        env:
+          TCL_TEST_SKIP: http-4.15
         shell: msys2 {0}
         run: sh test.sh
 
       - name: Full test suite
         if: ${{ !startsWith(matrix.os, 'windows') }}
         continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
+        env:
+          TCL_TEST_SKIP: http-4.15
         shell: sh
         run: sh test.sh
 
