@@ -8,16 +8,21 @@
 #   sh test.sh                      # all tests
 #   sh test.sh 'sasfit-*.test'      # only the SASfit specific tests
 #
+# Tests that cannot pass in a given environment can be skipped explicitly
+# by name (tcltest patterns), e.g.:
+#   TCL_TEST_SKIP='http-4.15' sh test.sh
+#
 # Output is also written to test-results.log.
 
 pattern="$1"
 log="test-results.log"
 
-if [ -n "$pattern" ]; then
-    make test TESTFLAGS="-file $pattern" > "$log" 2>&1
-else
-    make test > "$log" 2>&1
-fi
+flags=""
+[ -z "$pattern" ] || flags="-file '$pattern'"
+[ -z "$TCL_TEST_SKIP" ] || flags="$flags -skip '$TCL_TEST_SKIP'"
+[ -z "$TCL_TEST_SKIP" ] || echo "Skipping tests: $TCL_TEST_SKIP"
+
+make test TESTFLAGS="$flags" > "$log" 2>&1
 status=$?
 cat "$log"
 
