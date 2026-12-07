@@ -39,10 +39,11 @@ DBG_ARGS=
 if [ "$mode" = "debug" ]; then
     DBG_ARGS=--enable-symbols
 fi
-export CFLAGS="-Wno-old-style-definition"
+# Tcl 8.4 still uses K&R style function definitions throughout: silence the
+# GCC warning about them (about 1400 warnings in C23 mode); appended, so that
+# CFLAGS given by the caller are kept
+export CFLAGS="${CFLAGS:+$CFLAGS }-Wno-old-style-definition"
 sh "$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
-pwd
-[ "$2" = cfgonly ] && exit 0
 
 # Guard against a misconfigured build: when configure test programs fail
 # to compile (e.g. with newer compilers), configure wrongly replaces C library
@@ -58,6 +59,9 @@ if [ "$plat" != windows ] && [ -z "$TCL_ALLOW_COMPAT" ]; then
         exit 1
     fi
 fi
+
+# configuration only (e.g. 'sh build.sh release cfgonly'): stop here
+[ "$2" != cfgonly ] || exit 0
 
 make -j 4
 
