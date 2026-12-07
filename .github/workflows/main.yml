@@ -127,6 +127,8 @@ jobs:
         run: sh test.sh 'sasfit-*.test'
 
       - name: Full test suite (Windows)
+        # normally 2-5 minutes; a hanging test must not block the job for hours
+        timeout-minutes: 20
         if: ${{ startsWith(matrix.os, 'windows') }}
         continue-on-error: true
         env:
@@ -136,6 +138,8 @@ jobs:
 
       - name: Full test suite
         if: ${{ !startsWith(matrix.os, 'windows') }}
+        # normally 2-5 minutes; a hanging test must not block the job for hours
+        timeout-minutes: 20
         continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
         env:
           TCL_TEST_SKIP: http-4.15
