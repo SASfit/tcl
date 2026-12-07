@@ -12,6 +12,13 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+# A new push to a branch or pull request cancels its still running older
+# run, which frees the scarce runners (at most 5 concurrent macOS jobs on the
+# Free plan). Runs for release tags are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
 jobs:
   Build:
     # convert this to a matrix if builds differ between platforms
