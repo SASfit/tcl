@@ -16,6 +16,8 @@ jobs:
   Build:
     # convert this to a matrix if builds differ between platforms
     strategy:
+      # let the other platforms finish if one fails, for diagnostics
+      fail-fast: false
       matrix:
         os:
           - ubuntu-22.04
@@ -104,6 +106,41 @@ jobs:
         run: |
             TCLSH=$(find ./$PKG_NAME/bin/ -type f -name 'tclsh8.4*')
             echo "puts hello_world; exit;" | $TCLSH
+
+## Tests ##
+# The SASfit specific tests (tests/sasfit-*.test) are required on all
+# platforms. The full Tcl test suite is required on Linux; on macOS and
+# Windows its failures do not fail the job (yet), until known
+# platform/runner specific failures are sorted out.
+
+      - name: SASfit tests (Windows)
+        if: ${{ startsWith(matrix.os, 'windows') }}
+        shell: msys2 {0}
+        run: sh test.sh 'sasfit-*.test'
+
+      - name: SASfit tests
+        if: ${{ !startsWith(matrix.os, 'windows') }}
+        shell: sh
+        run: sh test.sh 'sasfit-*.test'
+
+      - name: Full test suite (Windows)
+        if: ${{ startsWith(matrix.os, 'windows') }}
+        continue-on-error: true
+        shell: msys2 {0}
+        run: sh test.sh
+
+      - name: Full test suite
+        if: ${{ !startsWith(matrix.os, 'windows') }}
+        continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
+        shell: sh
+        run: sh test.sh
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results_${{ matrix.os }}_${{ matrix.mode }}
+          path: test-results.log
 
       - name: Upload package for publishing job
         uses: actions/upload-artifact@v4
