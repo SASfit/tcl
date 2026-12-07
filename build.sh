@@ -42,6 +42,21 @@ fi
 
 sh "$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
 
+# Guard against a misconfigured build: when configure test programs fail
+# to compile (e.g. with newer compilers), configure wrongly replaces C library
+# functions by the implementations in compat/ (compat/strtod.c loses precision).
+# None of them is needed on current Linux and macOS systems.
+# Set TCL_ALLOW_COMPAT=1 to skip this check on exotic platforms.
+if [ "$plat" != windows ] && [ -z "$TCL_ALLOW_COMPAT" ]; then
+    compat="$(sed -n 's/^COMPAT_OBJS[[:space:]]*=[[:space:]]*//p' Makefile)"
+    if [ -n "$compat" ] || grep -q 'strtod=fixstrtod' Makefile; then
+        echo "ERROR: configure selected compat replacements: '$compat'" \
+             "$(grep -o 'strtod=fixstrtod' Makefile)"
+        echo "This indicates failed configure tests, see config.log."
+        exit 1
+    fi
+fi
+
 make -j 4
 
 make install
