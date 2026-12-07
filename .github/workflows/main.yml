@@ -146,6 +146,7 @@ jobs:
         run: sh test.sh 'sasfit-*.test'
 
       - name: Full test suite
+        timeout-minutes: 20
         env:
           TCL_TEST_SKIP: http-4.15  # depends on the runner's DNS, see above
         run: sh test.sh
