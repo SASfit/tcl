@@ -34,6 +34,14 @@ jobs:
           - macos-15        # arm64 (macos-14 was retired on 2026-11-02)
           - macos-15-intel  # x86_64 (macos-13 was retired on 2025-12-04)
         mode: [release, debug]
+        # macOS debug packages only for releases (tags): macOS runners are
+        # scarce (at most 5 concurrent jobs on the Free plan); the release
+        # build runs the same build and tests
+        exclude:
+          - os: ${{ github.ref_type != 'tag' && 'macos-15' || 'none' }}
+            mode: debug
+          - os: ${{ github.ref_type != 'tag' && 'macos-15-intel' || 'none' }}
+            mode: debug
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checking out the repo
