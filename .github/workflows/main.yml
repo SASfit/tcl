@@ -112,8 +112,51 @@ jobs:
           path: |
               *.tar.xz
 
+  # Build and test with the newest GCC versions, no packages are published.
+  # GCC 15 compiles C23 by default, which removed unprototyped functions.
+  Compilers:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['gcc:14', 'gcc:15']
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - name: Checking out the repo
+        uses: actions/checkout@v4
+
+      - name: Install xz if missing
+        run: command -v xz || (apt-get update && apt-get install -y --no-install-recommends xz-utils)
+
+      - name: Building
+        env:
+          BUILD_MODE: release
+          CC: gcc
+          CXX: g++
+        run: sh build.sh
+
+      - name: Upload log for debugging configure step
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: config-log_${{ strategy.job-index }}_compilers
+          path: config.log
+
+      - name: SASfit tests
+        run: sh test.sh 'sasfit-*.test'
+
+      - name: Full test suite
+        run: sh test.sh
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results_${{ strategy.job-index }}_compilers
+          path: test-results.log
+
   Publish:
-    needs: [Build]
+    needs: [Build, Compilers]
     runs-on: 'ubuntu-latest'
     steps:
       - name: Download package artifacts
