@@ -148,7 +148,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-results_${{ matrix.os }}_${{ matrix.mode }}
           path: test-results.log
@@ -171,7 +171,7 @@ jobs:
     container: ${{ matrix.image }}
     steps:
       - name: Checking out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install xz if missing
         run: command -v xz || (apt-get update && apt-get install -y --no-install-recommends xz-utils)
@@ -185,7 +185,7 @@ jobs:
 
       - name: Upload log for debugging configure step
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: config-log_${{ strategy.job-index }}_compilers
           path: config.log
@@ -201,7 +201,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-results_${{ strategy.job-index }}_compilers
           path: test-results.log
