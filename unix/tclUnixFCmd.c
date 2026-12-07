@@ -1247,6 +1247,14 @@ CopyFileAtts(src, dst, statBufPtr)
 	return TCL_ERROR;
     }
 #ifdef HAVE_COPYFILE
+    /*
+     * FIFOs do not have attributes, moreover calling copyfile()
+     * could cause a blocking deadlock in the macOS VFS layer,
+     * see Tcl bug [7b4a819535231639] (backport of upstream 55d5ea37).
+     */
+    if (S_ISFIFO(statBufPtr->st_mode)) {
+	return TCL_OK;
+    }
 #ifdef WEAK_IMPORT_COPYFILE
     if (copyfile != NULL)
 #endif
