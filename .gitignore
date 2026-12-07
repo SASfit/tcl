@@ -6,3 +6,4 @@ Makefile
 tclsh
 tclConfig.sh
 sasfit-tcl*
+test-results.log
