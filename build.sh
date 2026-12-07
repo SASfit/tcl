@@ -5,16 +5,19 @@ set -e
 # show commands
 set -x
 
+# compiler used for building, clang by default (as before)
+cc_cmd="${CC:-clang}"
+
 uname -a
 for bin in make gcc clang ld ar ranlib windres; do which $bin || true; done
-clang --version
+"$cc_cmd" --version
 
 pkgname="tcl"
 [ -z "$PKG_NAME" ] || pkgname="$PKG_NAME"
 mode="$1"
 [ -z "$mode" ] && mode="$BUILD_MODE" # use env var if empty
-#arch="$(uname -m)"
-arch="$(clang --version | awk '/Target/{ print $2 }' | awk -F- '{print $1}')"
+# target architecture of the compiler, e.g. x86_64, aarch64, arm64
+arch="$("$cc_cmd" -dumpmachine | awk -F- '{print $1}')"
 plat="$(uname -s)"
 conf=
 case "$(echo $plat | cut -d_ -f1)" in
@@ -24,7 +27,7 @@ case "$(echo $plat | cut -d_ -f1)" in
 esac
 
 [ -z "$CC" ] || echo "Using CC=$CC"
-[ -z "$CXX" ] || echo "Using CC=$CXX"
+[ -z "$CXX" ] || echo "Using CXX=$CXX"
 
 # path of this script
 scriptdir="$(cd "$(dirname "$0")" && pwd -P)"
