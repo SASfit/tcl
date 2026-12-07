@@ -4,6 +4,10 @@ config.*
 dltest
 Makefile
 tclsh
+tcltest
+# install dir and packages created by build.sh
+/tcl/
+*.tar.xz
 tclConfig.sh
 sasfit-tcl*
 test-results.log
