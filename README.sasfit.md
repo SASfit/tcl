@@ -85,8 +85,10 @@ sh test.sh 'sasfit-*.test'  # only the SASfit specific tests
 
 Run after `build.sh` in the same directory. Unlike `make test`, `test.sh`
 exits with an error if a test failed. The output is also written to
-`test-results.log`. Do not run several test suites on the same machine at the
-same time: the socket tests use fixed network ports.
+`test-results.log`. Tests that cannot pass in an environment can be skipped
+explicitly, e.g. `TCL_TEST_SKIP='http-4.15' sh test.sh` (CI does this for
+http-4.15, which depends on the runner's DNS). Do not run several test suites
+on the same machine at the same time: the socket tests use fixed network ports.
 
 ## Verification of changes
 
@@ -121,5 +123,10 @@ when a tag `v*.*.*` is pushed.
   mode (`-std=c23`) rejects them.
   They can be converted mechanically, verified by the machine code
   comparison above.
+- On the macOS runners the full test suite hangs in `unixFCmd.test` (probably a
+  user/group name lookup) and fails socket-5.1, socket-5.3 (and clock-2.5 on
+  Intel); on Windows some env, fileName, filesystem, interp, safe and platform
+  tests fail. These depend on the runner environment and are informational in
+  CI for now.
 - About 60 warnings about casts between pointers and integers of different
   size (`ClientData` idiom), benign on LP64/LLP64 platforms.
