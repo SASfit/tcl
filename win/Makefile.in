@@ -108,7 +108,9 @@ CYGPATH			= @CYGPATH@
 
 GENERIC_DIR_NATIVE	= $(shell $(CYGPATH) '$(GENERIC_DIR)' | sed 's!\\!/!g')
 WIN_DIR_NATIVE		= $(shell $(CYGPATH) '$(WIN_DIR)' | sed 's!\\!/!g')
-ROOT_DIR_NATIVE		= $(shell $(CYGPATH) '$(ROOT_DIR)' | sed 's!\\!/!g')
+# cygpath returns the top directory (@srcdir@/..) with a trailing slash,
+# remove it to avoid '//' in the paths below (e.g. TCL_LIBRARY for 'make test')
+ROOT_DIR_NATIVE		= $(shell $(CYGPATH) '$(ROOT_DIR)' | sed 's!\\!/!g; s!/$$!!')
 
 LIBRARY_DIR		= $(ROOT_DIR_NATIVE)/library
 
