@@ -147,7 +147,11 @@ jobs:
         if: ${{ startsWith(matrix.os, 'windows') }}
         continue-on-error: true
         env:
-          TCL_TEST_SKIP: http-4.15
+          # filesystem-7.1: needs the dde package as a DLL, but Tcl is built
+          #   statically here (no DLLs)
+          # platform-3.1 (ARM64 only): checks x86 CPUID data, CPUID is not
+          #   available on ARM (see TclWinCPUID)
+          TCL_TEST_SKIP: ${{ matrix.os == 'windows-11-arm' && 'http-4.15 filesystem-7.1 platform-3.1' || 'http-4.15 filesystem-7.1' }}
         shell: msys2 {0}
         run: sh test.sh
 
