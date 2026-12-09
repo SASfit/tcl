@@ -43,7 +43,9 @@ fi
 # GCC warning about them (about 1400 warnings in C23 mode); appended, so that
 # CFLAGS given by the caller are kept
 export CFLAGS="${CFLAGS:+$CFLAGS }-Wno-old-style-definition"
-sh "$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
+# absolute path, so that the build refers to its source and library
+# directories by absolute paths (tests change the working directory)
+sh "$scriptdir/$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
 
 # Guard against a misconfigured build: when configure test programs fail
 # to compile (e.g. with newer compilers), configure wrongly replaces C library
