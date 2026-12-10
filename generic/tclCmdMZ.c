@@ -1380,7 +1380,7 @@ Tcl_StringObjCmd(dummy, interp, objc, objv)
 		    match = TclpUtfNcmp2(string1, string2, (unsigned)length);
 		} else if (strCmpFn == TCL_UTFNCASECMP) {
 		    match = Tcl_UtfNcasecmp(string1, string2, (unsigned)length);
-		} else if (strCmpFn == TCL_UTFNCMP) {
+		} else { /* TCL_UTFNCMP */
 		    match = Tcl_UtfNcmp(string1, string2, (unsigned)length);
 		}
 		if ((match == 0) && (reqlength > length)) {
