@@ -134,6 +134,11 @@ jobs:
 #              10.14 Mojave (OS policy, not related to Tcl)
 #   clock-2.5: expects 'after 10' to take at most 60 ms; timing on the
 #              shared macOS runners is not reliable enough for this
+#   timer-2.1, timer-6.5: expect a 300 ms timer not to have fired after a
+#              blocking 'after 200' (100 ms margin). Measured on the macOS
+#              runners: 'after 200' takes 201-289 ms, so these fail too often
+#              even with the retry (failed twice in a row in 2 attempts of the
+#              v8.4.21-sasfit.4 tag build on macos-15-intel)
 # On macOS, failed tests are run once more (TCL_TEST_RETRY_FAILED, see
 # test.sh): the shared macOS (especially Intel) runners stall sometimes, so
 # timer tests with small margins fail randomly (e.g. timer-2.1, timer-6.5
@@ -174,7 +179,7 @@ jobs:
         # normally 2-5 minutes; a hanging test must not block the job for hours
         timeout-minutes: 20
         env:
-          TCL_TEST_SKIP: ${{ startsWith(matrix.os, 'macos') && 'http-4.15 socket-5.1 socket-5.3 clock-2.5' || 'http-4.15' }}
+          TCL_TEST_SKIP: ${{ startsWith(matrix.os, 'macos') && 'http-4.15 socket-5.1 socket-5.3 clock-2.5 timer-2.1 timer-6.5' || 'http-4.15' }}
           TCL_TEST_RETRY_FAILED: ${{ startsWith(matrix.os, 'macos') && '1' || '' }}
         shell: sh
         run: sh test.sh
