@@ -125,10 +125,15 @@ when a tag `v*.*.*` is pushed.
   mode (`-std=c23`) rejects them.
   They can be converted mechanically, verified by the machine code
   comparison above.
-- On Windows some env, fileName, filesystem, interp, safe and platform tests
-  fail on the CI runners. They depend on the runner environment, so the full
-  test suite is informational on Windows for now (required on Linux and
-  macOS). On macOS, CI skips socket-5.1 and socket-5.3 (macOS allows normal
+- Known Tcl 8.4 bug on Windows: `glob` does not prefix file names starting
+  with `~` with `./` (Tcl bug 2806250), so a later `file` command on such a
+  name may apply tilde substitution. Fixed upstream in Tcl 8.5+ in the path
+  object code (`TclNewFSPathObj`); the backport is still open. CI skips
+  fileName-20.7 and fileName-20.8 on Windows until then.
+- The full test suite is required on all platforms. On Windows, CI also skips
+  filesystem-7.1 (needs a DLL, Tcl is built statically), fCmd-30.3 (needs
+  C:/pagefile.sys, which only some runners have) and, on ARM64, platform-3.1
+  (x86 CPUID). On macOS, CI skips socket-5.1 and socket-5.3 (macOS allows normal
   users to open privileged ports) and the timing test clock-2.5, and runs
   failed tests once more (`TCL_TEST_RETRY_FAILED=1`): the shared macOS runners
   stall sometimes, which makes timer tests with small margins fail randomly.
