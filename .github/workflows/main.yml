@@ -124,9 +124,7 @@ jobs:
 
 ## Tests ##
 # The SASfit specific tests (tests/sasfit-*.test) are required on all
-# platforms. The full Tcl test suite is required on Linux and macOS; on
-# Windows its failures do not fail the job (yet), until known
-# platform/runner specific failures are sorted out.
+# platforms, and so is the full Tcl test suite.
 # Tests skipped in CI (TCL_TEST_SKIP, see test.sh):
 #   http-4.15: expects a quick DNS failure for a non-existent host, which
 #              does not happen on GitHub runners (not related to Tcl)
@@ -156,13 +154,18 @@ jobs:
         # normally 2-5 minutes; a hanging test must not block the job for hours
         timeout-minutes: 20
         if: ${{ startsWith(matrix.os, 'windows') }}
-        continue-on-error: true
         env:
           # filesystem-7.1: needs the dde package as a DLL, but Tcl is built
           #   statically here (no DLLs)
+          # fCmd-30.3: expects C:/pagefile.sys, which exists only on some
+          #   runner machines (environment)
+          # fileName-20.7, fileName-20.8: known Tcl 8.4 bug on Windows: glob
+          #   does not prefix names starting with '~' with './' (Tcl bug
+          #   2806250, fixed upstream in 8.5+ in TclNewFSPathObj; backport
+          #   still open, see README.sasfit.md)
           # platform-3.1 (ARM64 only): checks x86 CPUID data, CPUID is not
           #   available on ARM (see TclWinCPUID)
-          TCL_TEST_SKIP: ${{ matrix.os == 'windows-11-arm' && 'http-4.15 filesystem-7.1 platform-3.1' || 'http-4.15 filesystem-7.1' }}
+          TCL_TEST_SKIP: ${{ matrix.os == 'windows-11-arm' && 'http-4.15 filesystem-7.1 fCmd-30.3 fileName-20.7 fileName-20.8 platform-3.1' || 'http-4.15 filesystem-7.1 fCmd-30.3 fileName-20.7 fileName-20.8' }}
         shell: msys2 {0}
         run: sh test.sh
 
