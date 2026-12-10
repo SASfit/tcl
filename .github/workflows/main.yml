@@ -136,6 +136,9 @@ jobs:
 #              10.14 Mojave (OS policy, not related to Tcl)
 #   clock-2.5: expects 'after 10' to take at most 60 ms; timing on the
 #              shared macOS runners is not reliable enough for this
+#   timer-6.5: expects a blocking 'after 200' to return before a timer
+#              scheduled for 300 ms fires (100 ms margin); failed on a
+#              stalled macOS Intel runner (timing, not related to Tcl)
 
       - name: SASfit tests (Windows)
         if: ${{ startsWith(matrix.os, 'windows') }}
@@ -166,7 +169,7 @@ jobs:
         # normally 2-5 minutes; a hanging test must not block the job for hours
         timeout-minutes: 20
         env:
-          TCL_TEST_SKIP: ${{ startsWith(matrix.os, 'macos') && 'http-4.15 socket-5.1 socket-5.3 clock-2.5' || 'http-4.15' }}
+          TCL_TEST_SKIP: ${{ startsWith(matrix.os, 'macos') && 'http-4.15 socket-5.1 socket-5.3 clock-2.5 timer-6.5' || 'http-4.15' }}
         shell: sh
         run: sh test.sh
 

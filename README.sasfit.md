@@ -127,6 +127,6 @@ when a tag `v*.*.*` is pushed.
   fail on the CI runners. They depend on the runner environment, so the full
   test suite is informational on Windows for now (required on Linux and
   macOS). On macOS, CI skips socket-5.1 and socket-5.3 (macOS allows normal
-  users to open privileged ports) and the timing test clock-2.5.
+  users to open privileged ports) and the timing tests clock-2.5 and timer-6.5.
 - About 60 warnings about casts between pointers and integers of different
   size (`ClientData` idiom), benign on LP64/LLP64 platforms.
