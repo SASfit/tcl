@@ -134,7 +134,8 @@ when a tag `v*.*.*` is pushed.
   filesystem-7.1 (needs a DLL, Tcl is built statically), fCmd-30.3 (needs
   C:/pagefile.sys, which only some runners have) and, on ARM64, platform-3.1
   (x86 CPUID). On macOS, CI skips socket-5.1 and socket-5.3 (macOS allows normal
-  users to open privileged ports) and the timing test clock-2.5, and runs
+  users to open privileged ports) and the timing tests clock-2.5, timer-2.1 and
+  timer-6.5 (a blocking 'after 200' takes up to ~290 ms there), and runs
   failed tests once more (`TCL_TEST_RETRY_FAILED=1`): the shared macOS runners
   stall sometimes, which makes timer tests with small margins fail randomly.
 - About 60 warnings about casts between pointers and integers of different
