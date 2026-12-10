@@ -642,7 +642,7 @@ ReplaceString(oldStr, newStr)
 	 */
 
 	newCache = (char **) ckalloc((unsigned) allocatedSize);
-        (VOID *) memset(newCache, (int) 0, (size_t) allocatedSize);
+        memset(newCache, (int) 0, (size_t) allocatedSize);
 
 	if (environCache) {
 	    memcpy((VOID *) newCache, (VOID *) environCache,

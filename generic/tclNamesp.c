@@ -2743,7 +2743,7 @@ NamespaceCodeCmd(dummy, interp, objc, objv)
     } 
     if ((*arg == 'n') && (length > 17)
 	    && (strncmp(arg, "namespace", 9) == 0)) {
-	for (p = (arg + 9);  (*p == ' ');  p++) {
+	for (p = (arg + 9);  *p == ' ';  p++) {
 	    /* empty body: skip over spaces */
 	}
 	if ((*p == 'i') && ((p + 7) <= (arg + length))

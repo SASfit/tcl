@@ -79,7 +79,7 @@ Tcl_GetHostName()
 
     native = NULL;
 #ifndef NO_UNAME
-    (VOID *) memset((VOID *) &u, (int) 0, sizeof(struct utsname));
+    memset((VOID *) &u, (int) 0, sizeof(struct utsname));
     if (uname(&u) > -1) {				/* INTL: Native. */
         hp = TclpGetHostByName(u.nodename);			/* INTL: Native. */
 	if (hp == NULL) {

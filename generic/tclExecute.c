@@ -4067,7 +4067,7 @@ TclExecuteByteCode(interp, codePtr)
 		    goto checkForCatch;
 		}
 	    }
-	    converted = converted;  /* lint, converted not used. */
+	    (void) converted;  /* only used by TRACE */
 	    TRACE(("\"%.20s\" => numeric, %s, %s\n", O2S(valuePtr),
 	            (converted? "converted" : "not converted"),
 		    (needNew? "new Tcl_Obj" : "same Tcl_Obj")));
