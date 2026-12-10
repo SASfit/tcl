@@ -1024,7 +1024,7 @@ Tcl_ScanObjCmd(dummy, interp, objc, objv)
 			else if (lfn == STRTOLL) { wideValue = (Tcl_WideInt)strtoll(buf, NULL, base); }
 			else if (lfn == STRTOUL) { wideValue = (Tcl_WideInt)strtoul(buf, NULL, base); }
 			else if (lfn == STRTOULL) { wideValue = (Tcl_WideInt)strtoull(buf, NULL, base); }
-			else { /* wideValue not set */ }
+			else { wideValue = 0; /* not reached: lfn is set for all integer conversions */ }
 			if ((flags & SCAN_UNSIGNED) && (wideValue < 0)) {
 			    /* INTL: ISO digit */
 			    sprintf(buf, "%" TCL_LL_MODIFIER "u",
@@ -1039,7 +1039,7 @@ Tcl_ScanObjCmd(dummy, interp, objc, objv)
 			else if (fn == STRTOLL) { value = strtoll(buf, NULL, base); }
 			else if (fn == STRTOUL) { value = strtoul(buf, NULL, base); }
 			else if (fn == STRTOULL) { value = strtoull(buf, NULL, base); }
-			else { /* value not set */ }
+			else { value = 0; /* not reached: fn is set for all integer conversions */ }
 			if ((flags & SCAN_UNSIGNED) && (value < 0)) {
 			    sprintf(buf, "%lu", value); /* INTL: ISO digit */
 			    objPtr = Tcl_NewStringObj(buf, -1);
