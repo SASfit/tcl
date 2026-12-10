@@ -90,7 +90,7 @@ Tcl_GetInt(interp, string, intPtr)
      * an int.
      */
 
-    if ((errno == ERANGE) 
+    if (errno == ERANGE
 #if (LONG_MAX > INT_MAX)
 	    || (i > UINT_MAX) || (i < -(long)UINT_MAX)
 #endif

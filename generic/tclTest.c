@@ -2251,7 +2251,9 @@ ExitProcOdd(clientData)
     char buf[16 + TCL_INTEGER_SPACE];
 
     sprintf(buf, "odd %d\n", (int) clientData);
-    write(1, buf, strlen(buf));
+    if (write(1, buf, strlen(buf)) < 0) {
+	/* ignore, test output only */
+    }
 }
 
 static void
@@ -2261,7 +2263,9 @@ ExitProcEven(clientData)
     char buf[16 + TCL_INTEGER_SPACE];
 
     sprintf(buf, "even %d\n", (int) clientData);
-    write(1, buf, strlen(buf));
+    if (write(1, buf, strlen(buf)) < 0) {
+	/* ignore, test output only */
+    }
 }
 
 /*

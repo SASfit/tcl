@@ -122,8 +122,6 @@ static TimeInfo timeInfo = {
     0
 };
 
-static CONST FILETIME posixEpoch = { 0xD53E8000, 0x019DB1DE };
-    
 /*
  * Declarations for functions defined later in this file.
  */

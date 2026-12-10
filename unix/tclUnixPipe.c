@@ -512,7 +512,9 @@ TclpCreateProcess(interp, argc, argv, inputFile, outputFile, errorFile,
 			 (fcntl(2, F_SETFD, 0) != 0)))) {
 	    sprintf(errSpace,
 		    "%dforked process couldn't set up input/output: ", errno);
-	    write(fd, errSpace, (size_t) strlen(errSpace));
+	    if (write(fd, errSpace, (size_t) strlen(errSpace)) < 0) {
+		/* nothing else can be done in the child process */
+	    }
 	    _exit(1);
 	}
 
@@ -523,7 +525,9 @@ TclpCreateProcess(interp, argc, argv, inputFile, outputFile, errorFile,
 	RestoreSignals();
 	execvp(newArgv[0], newArgv);			/* INTL: Native. */
 	sprintf(errSpace, "%dcouldn't execute \"%.150s\": ", errno, argv[0]);
-	write(fd, errSpace, (size_t) strlen(errSpace));
+	if (write(fd, errSpace, (size_t) strlen(errSpace)) < 0) {
+	    /* nothing else can be done in the child process */
+	}
 	_exit(1);
     }
     
