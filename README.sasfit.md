@@ -85,9 +85,11 @@ sh test.sh 'sasfit-*.test'  # only the SASfit specific tests
 
 Run after `build.sh` in the same directory. Unlike `make test`, `test.sh`
 exits with an error if a test failed. The output is also written to
-`test-results.log`. Tests that cannot pass in an environment can be skipped
-explicitly, e.g. `TCL_TEST_SKIP='http-4.15' sh test.sh` (CI does this for
-http-4.15, which depends on the runner's DNS). Do not run several test suites
+`test-results.log`. With `TCL_TEST_RETRY_FAILED=1`, failed tests are run once
+more and the run passes if they pass then (they are listed as unstable).
+Tests that cannot pass in an environment can be skipped explicitly, e.g.
+`TCL_TEST_SKIP='http-4.15' sh test.sh` (CI does this for http-4.15, which
+depends on the runner's DNS). Do not run several test suites
 on the same machine at the same time: the socket tests use fixed network ports.
 
 ## Verification of changes
@@ -127,6 +129,8 @@ when a tag `v*.*.*` is pushed.
   fail on the CI runners. They depend on the runner environment, so the full
   test suite is informational on Windows for now (required on Linux and
   macOS). On macOS, CI skips socket-5.1 and socket-5.3 (macOS allows normal
-  users to open privileged ports) and the timing tests clock-2.5 and timer-6.5.
+  users to open privileged ports) and the timing test clock-2.5, and runs
+  failed tests once more (`TCL_TEST_RETRY_FAILED=1`): the shared macOS runners
+  stall sometimes, which makes timer tests with small margins fail randomly.
 - About 60 warnings about casts between pointers and integers of different
   size (`ClientData` idiom), benign on LP64/LLP64 platforms.

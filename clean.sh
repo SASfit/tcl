@@ -14,4 +14,4 @@ rm -Rf "$scriptdir/$pkgname"
 rm -f "$scriptdir/$pkgname"[-_]*.tar.xz
 
 make distclean
-rm -f config.cache config.log confdefs.h test-results.log
+rm -f config.cache config.log confdefs.h test-results.log test-results-retry.log
