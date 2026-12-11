@@ -202,7 +202,7 @@ static Tcl_ChannelType consoleChannelType = {
  */
 
 static void
-ConsoleInit()
+ConsoleInit(void)
 {
     ThreadSpecificData *tsdPtr;
 
@@ -1290,10 +1290,10 @@ ConsoleWriterThread(LPVOID arg)
  */
 
 Tcl_Channel
-TclWinOpenConsoleChannel(handle, channelName, permissions)
-    HANDLE handle;
-    char *channelName;
-    int permissions;
+TclWinOpenConsoleChannel(
+    HANDLE handle,
+    char *channelName,
+    int permissions)
 {
     char encoding[4 + TCL_INTEGER_SPACE];
     ConsoleInfo *infoPtr;
@@ -1385,9 +1385,9 @@ TclWinOpenConsoleChannel(handle, channelName, permissions)
  */
 
 static void
-ConsoleThreadActionProc (instanceData, action)
-     ClientData instanceData;
-     int action;
+ConsoleThreadActionProc(
+     ClientData instanceData,
+     int action)
 {
     ConsoleInfo *infoPtr = (ConsoleInfo *) instanceData;
 

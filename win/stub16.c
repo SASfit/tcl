@@ -54,7 +54,7 @@ static HANDLE		CreateTempFile(void);
  */
 
 int
-main()
+main(void)
 {
     DWORD dwRead, dwWrite;
     char *cmdLine;
@@ -175,7 +175,7 @@ cleanup:
 }
 
 static HANDLE
-CreateTempFile()
+CreateTempFile(void)
 {
     char name[MAX_PATH];
     SECURITY_ATTRIBUTES sa;

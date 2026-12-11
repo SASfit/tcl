@@ -254,10 +254,10 @@ extern Tcl_FSDupInternalRepProc TclNativeDupInternalRep;
  */
 
 BOOL APIENTRY
-DllEntryPoint(hInst, reason, reserved)
-    HINSTANCE hInst;		/* Library instance handle. */
-    DWORD reason;		/* Reason this function is being called. */
-    LPVOID reserved;		/* Not used. */
+DllEntryPoint(
+    HINSTANCE hInst,		/* Library instance handle. */
+    DWORD reason,		/* Reason this function is being called. */
+    LPVOID reserved)		/* Not used. */
 {
     return DllMain(hInst, reason, reserved);
 }
@@ -280,10 +280,10 @@ DllEntryPoint(hInst, reason, reserved)
  *----------------------------------------------------------------------
  */
 BOOL APIENTRY
-DllMain(hInst, reason, reserved)
-    HINSTANCE hInst;		/* Library instance handle. */
-    DWORD reason;		/* Reason this function is being called. */
-    LPVOID reserved;		/* Not used. */
+DllMain(
+    HINSTANCE hInst,		/* Library instance handle. */
+    DWORD reason,		/* Reason this function is being called. */
+    LPVOID reserved)		/* Not used. */
 {
 #if defined(HAVE_NO_SEH) && !defined(_WIN64)
     EXCEPTION_REGISTRATION registration;
@@ -408,7 +408,7 @@ DllMain(hInst, reason, reserved)
  */
 
 HINSTANCE
-TclWinGetTclInstance()
+TclWinGetTclInstance(void)
 {
     return hInstance;
 }
@@ -430,8 +430,8 @@ TclWinGetTclInstance()
  */
 
 void
-TclWinInit(hInst)
-    HINSTANCE hInst;		/* Library instance handle. */
+TclWinInit(
+    HINSTANCE hInst)		/* Library instance handle. */
 {
     OSVERSIONINFO os;
 
@@ -473,7 +473,7 @@ TclWinInit(hInst)
  */
 
 int		
-TclWinGetPlatformId()
+TclWinGetPlatformId(void)
 {
     return platformId;
 }
@@ -527,7 +527,7 @@ TclWinNoBackslash(
  */
 
 int
-TclpCheckStackSpace()
+TclpCheckStackSpace(void)
 {
 
 #if defined(HAVE_NO_SEH) && !defined(__WIN64__)
@@ -656,7 +656,7 @@ TclpCheckStackSpace()
  */
 
 TclPlatformType *
-TclWinGetPlatform()
+TclWinGetPlatform(void)
 {
     return &tclPlatform;
 }
@@ -796,7 +796,7 @@ TclWinSetInterfaces(
  *---------------------------------------------------------------------------
  */
 void
-TclWinResetInterfaceEncodings()
+TclWinResetInterfaceEncodings(void)
 {
     MountPointMap *dlIter, *dlIter2;
     if (tclWinTCharEncoding != NULL) {
@@ -833,7 +833,7 @@ TclWinResetInterfaceEncodings()
  *---------------------------------------------------------------------------
  */
 void
-TclWinResetInterfaces()
+TclWinResetInterfaces(void)
 {
     tclWinProcs = &asciiProcs;
 }
@@ -1022,11 +1022,11 @@ TclWinDriveLetterForVolMountPoint(CONST WCHAR *mountPoint)
  */
 
 TCHAR *
-Tcl_WinUtfToTChar(string, len, dsPtr)
-    CONST char *string;		/* Source string in UTF-8. */
-    int len;			/* Source string length in bytes, or < 0 for
+Tcl_WinUtfToTChar(
+    CONST char *string,		/* Source string in UTF-8. */
+    int len,			/* Source string length in bytes, or < 0 for
 				 * strlen(). */
-    Tcl_DString *dsPtr;		/* Uninitialized or free DString in which 
+    Tcl_DString *dsPtr)		/* Uninitialized or free DString in which 
 				 * the converted string is stored. */
 {
     return (TCHAR *) Tcl_UtfToExternalDString(tclWinTCharEncoding, 
@@ -1034,12 +1034,12 @@ Tcl_WinUtfToTChar(string, len, dsPtr)
 }
 
 char *
-Tcl_WinTCharToUtf(string, len, dsPtr)
-    CONST TCHAR *string;	/* Source string in Unicode when running
+Tcl_WinTCharToUtf(
+    CONST TCHAR *string,	/* Source string in Unicode when running
 				 * NT, ANSI when running 95. */
-    int len;			/* Source string length in bytes, or < 0 for
+    int len,			/* Source string length in bytes, or < 0 for
 				 * platform-specific string length. */
-    Tcl_DString *dsPtr;		/* Uninitialized or free DString in which 
+    Tcl_DString *dsPtr)		/* Uninitialized or free DString in which 
 				 * the converted string is stored. */
 {
     return Tcl_ExternalToUtfDString(tclWinTCharEncoding, 

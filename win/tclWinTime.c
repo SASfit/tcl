@@ -158,7 +158,7 @@ static Tcl_WideInt		AccumulateSample _ANSI_ARGS_((
  */
 
 unsigned long
-TclpGetSeconds()
+TclpGetSeconds(void)
 {
     Tcl_Time t;
     Tcl_GetTime( &t );
@@ -186,7 +186,7 @@ TclpGetSeconds()
  */
 
 unsigned long
-TclpGetClicks()
+TclpGetClicks(void)
 {
     /*
      * Use the Tcl_GetTime abstraction to get the time in microseconds,
@@ -221,8 +221,8 @@ TclpGetClicks()
  */
 
 int
-TclpGetTimeZone (currentTime)
-    Tcl_WideInt currentTime;
+TclpGetTimeZone(
+    Tcl_WideInt currentTime)
 {
     int timeZone;
 
@@ -256,8 +256,8 @@ TclpGetTimeZone (currentTime)
  */
 
 void
-Tcl_GetTime(timePtr)
-    Tcl_Time *timePtr;		/* Location to store time information. */
+Tcl_GetTime(
+    Tcl_Time *timePtr)		/* Location to store time information. */
 {
     struct _timeb t;
 
@@ -571,9 +571,9 @@ TclpGetTZName(int dst)
  */
 
 struct tm *
-TclpGetDate(t, useGMT)
-    TclpTime_t t;
-    int useGMT;
+TclpGetDate(
+    TclpTime_t t,
+    int useGMT)
 {
     const time_t *tp = (const time_t *) t;
     struct tm *tmPtr;
@@ -663,8 +663,8 @@ TclpGetDate(t, useGMT)
  */
 
 static struct tm *
-ComputeGMT(tp)
-    const time_t *tp;
+ComputeGMT(
+    const time_t *tp)
 {
     struct tm *tmPtr;
     long tmp, rem;
@@ -846,7 +846,7 @@ CalibrationThread( LPVOID arg )
  */
 
 static void
-UpdateTimeEachSecond()
+UpdateTimeEachSecond(void)
 {
 
     LARGE_INTEGER curPerfCounter;
@@ -1098,8 +1098,8 @@ AccumulateSample( Tcl_WideInt perfCounter,
  */
 
 struct tm *
-TclpGmtime( tt )
-    TclpTime_t_CONST tt;
+TclpGmtime(
+    TclpTime_t_CONST tt)
 {
     CONST time_t *timePtr = (CONST time_t *) tt;
 				/* Pointer to the number of seconds
@@ -1130,8 +1130,8 @@ TclpGmtime( tt )
  */
 
 struct tm *
-TclpLocaltime( tt )
-    TclpTime_t_CONST tt;
+TclpLocaltime(
+    TclpTime_t_CONST tt)
 {
     CONST time_t *timePtr = (CONST time_t *) tt;
 				/* Pointer to the number of seconds

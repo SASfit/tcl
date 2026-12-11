@@ -205,10 +205,10 @@ static int WinSymLinkDirectory(CONST TCHAR* LinkDirectory,
  *--------------------------------------------------------------------
  */
 static int 
-WinLink(LinkSource, LinkTarget, linkAction)
-    CONST TCHAR* LinkSource;
-    CONST TCHAR* LinkTarget;
-    int linkAction;
+WinLink(
+    CONST TCHAR* LinkSource,
+    CONST TCHAR* LinkTarget,
+    int linkAction)
 {
     WCHAR	tempFileName[MAX_PATH];
     TCHAR*	tempFilePart;
@@ -285,8 +285,8 @@ WinLink(LinkSource, LinkTarget, linkAction)
  *--------------------------------------------------------------------
  */
 static Tcl_Obj* 
-WinReadLink(LinkSource)
-    CONST TCHAR* LinkSource;
+WinReadLink(
+    CONST TCHAR* LinkSource)
 {
     WCHAR	tempFileName[MAX_PATH];
     TCHAR*	tempFilePart;
@@ -330,9 +330,9 @@ WinReadLink(LinkSource)
  *--------------------------------------------------------------------
  */
 static int 
-WinSymLinkDirectory(LinkDirectory, LinkTarget)
-    CONST TCHAR* LinkDirectory;
-    CONST TCHAR* LinkTarget;
+WinSymLinkDirectory(
+    CONST TCHAR* LinkDirectory,
+    CONST TCHAR* LinkTarget)
 {
     DUMMY_REPARSE_BUFFER dummy;
     REPARSE_DATA_BUFFER *reparseBuffer = (REPARSE_DATA_BUFFER*)&dummy;
@@ -389,9 +389,9 @@ WinSymLinkDirectory(LinkDirectory, LinkTarget)
  *--------------------------------------------------------------------
  */
 int 
-TclWinSymLinkCopyDirectory(LinkOriginal, LinkCopy)
-    CONST TCHAR* LinkOriginal;  /* Existing junction - reparse point */
-    CONST TCHAR* LinkCopy;      /* Will become a duplicate junction */
+TclWinSymLinkCopyDirectory(
+    CONST TCHAR* LinkOriginal,  /* Existing junction - reparse point */
+    CONST TCHAR* LinkCopy)      /* Will become a duplicate junction */
 {
     DUMMY_REPARSE_BUFFER dummy;
     REPARSE_DATA_BUFFER *reparseBuffer = (REPARSE_DATA_BUFFER*)&dummy;
@@ -417,9 +417,9 @@ TclWinSymLinkCopyDirectory(LinkOriginal, LinkCopy)
  *--------------------------------------------------------------------
  */
 int 
-TclWinSymLinkDelete(LinkOriginal, linkOnly)
-    CONST TCHAR* LinkOriginal;
-    int linkOnly;
+TclWinSymLinkDelete(
+    CONST TCHAR* LinkOriginal,
+    int linkOnly)
 {
     /* It is a symbolic link -- remove it */
     DUMMY_REPARSE_BUFFER dummy;
@@ -468,8 +468,8 @@ TclWinSymLinkDelete(LinkOriginal, linkOnly)
  *--------------------------------------------------------------------
  */
 static Tcl_Obj* 
-WinReadLinkDirectory(LinkDirectory)
-    CONST TCHAR* LinkDirectory;
+WinReadLinkDirectory(
+    CONST TCHAR* LinkDirectory)
 {
     int attr;
     DUMMY_REPARSE_BUFFER dummy;
@@ -586,10 +586,10 @@ WinReadLinkDirectory(LinkDirectory)
  *--------------------------------------------------------------------
  */
 static int 
-NativeReadReparse(LinkDirectory, buffer, desiredAccess)
-    CONST TCHAR* LinkDirectory;   /* The junction to read */
-    REPARSE_DATA_BUFFER* buffer;  /* Pointer to buffer. Cannot be NULL */
-    DWORD desiredAccess;
+NativeReadReparse(
+    CONST TCHAR* LinkDirectory,   /* The junction to read */
+    REPARSE_DATA_BUFFER* buffer,  /* Pointer to buffer. Cannot be NULL */
+    DWORD desiredAccess)
 {
     HANDLE hFile;
     DWORD returnedLength;
@@ -631,9 +631,9 @@ NativeReadReparse(LinkDirectory, buffer, desiredAccess)
  *--------------------------------------------------------------------
  */
 static int 
-NativeWriteReparse(LinkDirectory, buffer)
-    CONST TCHAR* LinkDirectory;
-    REPARSE_DATA_BUFFER* buffer;
+NativeWriteReparse(
+    CONST TCHAR* LinkDirectory,
+    REPARSE_DATA_BUFFER* buffer)
 {
     HANDLE hFile;
     DWORD returnedLength;
@@ -692,8 +692,8 @@ NativeWriteReparse(LinkDirectory, buffer)
  */
 
 char *
-TclpFindExecutable(argv0)
-    CONST char *argv0;		/* The value of the application's argv[0]
+TclpFindExecutable(
+    CONST char *argv0)		/* The value of the application's argv[0]
 				 * (native). */
 {
     WCHAR wName[MAX_PATH];
@@ -745,12 +745,12 @@ TclpFindExecutable(argv0)
  *---------------------------------------------------------------------- */
 
 int
-TclpMatchInDirectory(interp, resultPtr, pathPtr, pattern, types)
-    Tcl_Interp *interp;		/* Interpreter to receive errors. */
-    Tcl_Obj *resultPtr;		/* List object to lappend results. */
-    Tcl_Obj *pathPtr;	        /* Contains path to directory to search. */
-    CONST char *pattern;	/* Pattern to match against. */
-    Tcl_GlobTypeData *types;	/* Object containing list of acceptable types.
+TclpMatchInDirectory(
+    Tcl_Interp *interp,		/* Interpreter to receive errors. */
+    Tcl_Obj *resultPtr,		/* List object to lappend results. */
+    Tcl_Obj *pathPtr,	        /* Contains path to directory to search. */
+    CONST char *pattern,	/* Pattern to match against. */
+    Tcl_GlobTypeData *types)	/* Object containing list of acceptable types.
 				 * May be NULL. In particular the directory
 				 * flag is very important. */
 {
@@ -1204,9 +1204,9 @@ NativeMatchType(
  */
 
 char *
-TclpGetUserHome(name, bufferPtr)
-    CONST char *name;		/* User name for desired home directory. */
-    Tcl_DString *bufferPtr;	/* Uninitialized or free DString filled
+TclpGetUserHome(
+    CONST char *name,		/* User name for desired home directory. */
+    Tcl_DString *bufferPtr)	/* Uninitialized or free DString filled
 				 * with name of user's home directory. */
 {
     char *result;
@@ -1571,8 +1571,8 @@ NativeAccess(
  *----------------------------------------------------------------------
  */
 static int
-NativeIsExec(nativePath)
-    CONST TCHAR *nativePath;
+NativeIsExec(
+    CONST TCHAR *nativePath)
 {
     if (tclWinProcs->useWide) {
 	CONST WCHAR *path;
@@ -1640,8 +1640,8 @@ NativeIsExec(nativePath)
  */
 
 int 
-TclpObjChdir(pathPtr)
-    Tcl_Obj *pathPtr; 	/* Path to new working directory. */
+TclpObjChdir(
+    Tcl_Obj *pathPtr) 	/* Path to new working directory. */
 {
     int result;
     CONST TCHAR *nativePath;
@@ -1678,9 +1678,9 @@ TclpObjChdir(pathPtr)
  */
 
 CONST char *
-TclpGetCwd(interp, bufferPtr)
-    Tcl_Interp *interp;		/* If non-NULL, used for error reporting. */
-    Tcl_DString *bufferPtr;	/* Uninitialized or free DString filled
+TclpGetCwd(
+    Tcl_Interp *interp,		/* If non-NULL, used for error reporting. */
+    Tcl_DString *bufferPtr)	/* Uninitialized or free DString filled
 				 * with name of current directory. */
 {
     WCHAR buffer[MAX_PATH];
@@ -1733,9 +1733,9 @@ TclpGetCwd(interp, bufferPtr)
 }
 
 int 
-TclpObjStat(pathPtr, statPtr)
-    Tcl_Obj *pathPtr;          /* Path of file to stat */
-    Tcl_StatBuf *statPtr;      /* Filled with results of stat call. */
+TclpObjStat(
+    Tcl_Obj *pathPtr,          /* Path of file to stat */
+    Tcl_StatBuf *statPtr)      /* Filled with results of stat call. */
 {
 #ifdef OLD_API
     Tcl_Obj *transPtr;
@@ -1790,10 +1790,10 @@ TclpObjStat(pathPtr, statPtr)
  */
 
 static int 
-NativeStat(nativePath, statPtr, checkLinks)
-    CONST TCHAR *nativePath;   /* Path of file to stat */
-    Tcl_StatBuf *statPtr;      /* Filled with results of stat call. */
-    int checkLinks;            /* If non-zero, behave like 'lstat' */
+NativeStat(
+    CONST TCHAR *nativePath,   /* Path of file to stat */
+    Tcl_StatBuf *statPtr,      /* Filled with results of stat call. */
+    int checkLinks)            /* If non-zero, behave like 'lstat' */
 {
     Tcl_DString ds;
     DWORD attr;
@@ -2083,8 +2083,8 @@ FromCTime(
  */
 
 int
-TclWinResolveShortcut(bufferPtr)
-    Tcl_DString *bufferPtr;	/* Holds name of file to resolve.  On 
+TclWinResolveShortcut(
+    Tcl_DString *bufferPtr)	/* Holds name of file to resolve.  On 
 				 * return, holds resolved file name. */
 {
     HRESULT hres; 
@@ -2140,8 +2140,8 @@ TclWinResolveShortcut(bufferPtr)
 #endif
 
 Tcl_Obj* 
-TclpObjGetCwd(interp)
-    Tcl_Interp *interp;
+TclpObjGetCwd(
+    Tcl_Interp *interp)
 {
     Tcl_DString ds;
     if (TclpGetCwd(interp, &ds) != NULL) {
@@ -2155,17 +2155,17 @@ TclpObjGetCwd(interp)
 }
 
 int 
-TclpObjAccess(pathPtr, mode)
-    Tcl_Obj *pathPtr;
-    int mode;
+TclpObjAccess(
+    Tcl_Obj *pathPtr,
+    int mode)
 {
     return NativeAccess((CONST TCHAR*) Tcl_FSGetNativePath(pathPtr), mode);
 }
 
 int 
-TclpObjLstat(pathPtr, statPtr)
-    Tcl_Obj *pathPtr;
-    Tcl_StatBuf *statPtr; 
+TclpObjLstat(
+    Tcl_Obj *pathPtr,
+    Tcl_StatBuf *statPtr) 
 {
     /*
      * Ensure correct file sizes by forcing the OS to write any
@@ -2181,10 +2181,10 @@ TclpObjLstat(pathPtr, statPtr)
 #ifdef S_IFLNK
 
 Tcl_Obj* 
-TclpObjLink(pathPtr, toPtr, linkAction)
-    Tcl_Obj *pathPtr;
-    Tcl_Obj *toPtr;
-    int linkAction;
+TclpObjLink(
+    Tcl_Obj *pathPtr,
+    Tcl_Obj *toPtr,
+    int linkAction)
 {
     if (toPtr != NULL) {
 	int res;
@@ -2229,8 +2229,8 @@ TclpObjLink(pathPtr, toPtr, linkAction)
  *---------------------------------------------------------------------------
  */
 Tcl_Obj*
-TclpFilesystemPathType(pathObjPtr)
-    Tcl_Obj* pathObjPtr;
+TclpFilesystemPathType(
+    Tcl_Obj* pathObjPtr)
 {
 #define VOL_BUF_SIZE 32
     int found;
@@ -2294,10 +2294,10 @@ TclpFilesystemPathType(pathObjPtr)
  */
 
 int
-TclpObjNormalizePath(interp, pathPtr, nextCheckpoint)
-    Tcl_Interp *interp;
-    Tcl_Obj *pathPtr;
-    int nextCheckpoint;
+TclpObjNormalizePath(
+    Tcl_Interp *interp,
+    Tcl_Obj *pathPtr,
+    int nextCheckpoint)
 {
     char *lastValidPathEnd = NULL;
     /* This will hold the normalized string */
