@@ -199,13 +199,13 @@ static void		LogSyntaxError _ANSI_ARGS_((ExprInfo *infoPtr));
  */
 
 int
-TclCompileExpr(interp, script, numBytes, envPtr)
-    Tcl_Interp *interp;		/* Used for error reporting. */
-    CONST char *script;		/* The source script to compile. */
-    int numBytes;		/* Number of bytes in script. If < 0, the
+TclCompileExpr(
+    Tcl_Interp *interp,		/* Used for error reporting. */
+    CONST char *script,		/* The source script to compile. */
+    int numBytes,		/* Number of bytes in script. If < 0, the
 				 * string consists of all bytes up to the
 				 * first null character. */
-    CompileEnv *envPtr;		/* Holds resulting instructions. */
+    CompileEnv *envPtr)		/* Holds resulting instructions. */
 {
     ExprInfo info;
     Tcl_Parse parse;
@@ -302,7 +302,7 @@ TclCompileExpr(interp, script, numBytes, envPtr)
  */
 
 void
-TclFinalizeCompilation()
+TclFinalizeCompilation(void)
 {
     Tcl_MutexLock(&opMutex);
     if (opTableInitialized) {
@@ -333,12 +333,12 @@ TclFinalizeCompilation()
  */
 
 static int
-CompileSubExpr(exprTokenPtr, infoPtr, envPtr)
-    Tcl_Token *exprTokenPtr;	/* Points to TCL_TOKEN_SUB_EXPR token
+CompileSubExpr(
+    Tcl_Token *exprTokenPtr,	/* Points to TCL_TOKEN_SUB_EXPR token
 				 * to compile. */
-    ExprInfo *infoPtr;		/* Describes the compilation state for the
+    ExprInfo *infoPtr,		/* Describes the compilation state for the
 				 * expression being compiled. */
-    CompileEnv *envPtr;		/* Holds resulting instructions. */
+    CompileEnv *envPtr)		/* Holds resulting instructions. */
 {
     Tcl_Interp *interp = infoPtr->interp;
     Tcl_Token *tokenPtr, *endPtr = NULL; /* silence gcc 4 warning */
@@ -581,15 +581,15 @@ CompileSubExpr(exprTokenPtr, infoPtr, envPtr)
  */
 
 static int
-CompileLandOrLorExpr(exprTokenPtr, opIndex, infoPtr, envPtr, endPtrPtr)
-    Tcl_Token *exprTokenPtr;	 /* Points to TCL_TOKEN_SUB_EXPR token
+CompileLandOrLorExpr(
+    Tcl_Token *exprTokenPtr,	 /* Points to TCL_TOKEN_SUB_EXPR token
 				  * containing the "&&" or "||" operator. */
-    int opIndex;		 /* A code describing the expression
+    int opIndex,		 /* A code describing the expression
 				  * operator: either OP_LAND or OP_LOR. */
-    ExprInfo *infoPtr;		 /* Describes the compilation state for the
+    ExprInfo *infoPtr,		 /* Describes the compilation state for the
 				  * expression being compiled. */
-    CompileEnv *envPtr;		 /* Holds resulting instructions. */
-    Tcl_Token **endPtrPtr;	 /* If successful, a pointer to the token
+    CompileEnv *envPtr,		 /* Holds resulting instructions. */
+    Tcl_Token **endPtrPtr)	 /* If successful, a pointer to the token
 				  * just after the last token in the
 				  * subexpression is stored here. */
 {
@@ -699,13 +699,13 @@ CompileLandOrLorExpr(exprTokenPtr, opIndex, infoPtr, envPtr, endPtrPtr)
  */
 
 static int
-CompileCondExpr(exprTokenPtr, infoPtr, envPtr, endPtrPtr)
-    Tcl_Token *exprTokenPtr;	/* Points to TCL_TOKEN_SUB_EXPR token
+CompileCondExpr(
+    Tcl_Token *exprTokenPtr,	/* Points to TCL_TOKEN_SUB_EXPR token
 				 * containing the "?" operator. */
-    ExprInfo *infoPtr;		/* Describes the compilation state for the
+    ExprInfo *infoPtr,		/* Describes the compilation state for the
 				 * expression being compiled. */
-    CompileEnv *envPtr;		/* Holds resulting instructions. */
-    Tcl_Token **endPtrPtr;	/* If successful, a pointer to the token
+    CompileEnv *envPtr,		/* Holds resulting instructions. */
+    Tcl_Token **endPtrPtr)	/* If successful, a pointer to the token
 				 * just after the last token in the
 				 * subexpression is stored here. */
 {
@@ -825,14 +825,14 @@ CompileCondExpr(exprTokenPtr, infoPtr, envPtr, endPtrPtr)
  */
 
 static int
-CompileMathFuncCall(exprTokenPtr, funcName, infoPtr, envPtr, endPtrPtr)
-    Tcl_Token *exprTokenPtr;	/* Points to TCL_TOKEN_SUB_EXPR token
+CompileMathFuncCall(
+    Tcl_Token *exprTokenPtr,	/* Points to TCL_TOKEN_SUB_EXPR token
 				 * containing the math function call. */
-    CONST char *funcName;	/* Name of the math function. */
-    ExprInfo *infoPtr;		/* Describes the compilation state for the
+    CONST char *funcName,	/* Name of the math function. */
+    ExprInfo *infoPtr,		/* Describes the compilation state for the
 				 * expression being compiled. */
-    CompileEnv *envPtr;		/* Holds resulting instructions. */
-    Tcl_Token **endPtrPtr;	/* If successful, a pointer to the token
+    CompileEnv *envPtr,		/* Holds resulting instructions. */
+    Tcl_Token **endPtrPtr)	/* If successful, a pointer to the token
 				 * just after the last token in the
 				 * subexpression is stored here. */
 {
@@ -951,8 +951,8 @@ CompileMathFuncCall(exprTokenPtr, funcName, infoPtr, envPtr, endPtrPtr)
  */
 
 static void
-LogSyntaxError(infoPtr)
-    ExprInfo *infoPtr;		/* Describes the compilation state for the
+LogSyntaxError(
+    ExprInfo *infoPtr)		/* Describes the compilation state for the
 				 * expression being compiled. */
 {
     int numBytes = (infoPtr->lastChar - infoPtr->expr);

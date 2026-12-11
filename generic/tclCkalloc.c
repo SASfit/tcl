@@ -144,7 +144,7 @@ static void		ValidateMemory _ANSI_ARGS_((
  *----------------------------------------------------------------------
  */
 void
-TclInitDbCkalloc()
+TclInitDbCkalloc(void)
 {
     if (!ckallocInit) {
 	ckallocInit = 1;
@@ -165,8 +165,8 @@ TclInitDbCkalloc()
  *----------------------------------------------------------------------
  */
 void
-TclDumpMemoryInfo(outFile)
-    FILE *outFile;
+TclDumpMemoryInfo(
+    FILE *outFile)
 {
     fprintf(outFile,"total mallocs             %10d\n",
 	    total_mallocs);
@@ -201,13 +201,13 @@ TclDumpMemoryInfo(outFile)
  */
 
 static void
-ValidateMemory(memHeaderP, file, line, nukeGuards)
-    struct mem_header *memHeaderP;	/* Memory chunk to validate */
-    CONST char        *file;		/* File containing the call to
+ValidateMemory(
+    struct mem_header *memHeaderP,	/* Memory chunk to validate */
+    CONST char        *file,		/* File containing the call to
 					 * Tcl_ValidateAllMemory */
-    int                line;		/* Line number of call to
+    int                line,		/* Line number of call to
 					 * Tcl_ValidateAllMemory */
-    int                nukeGuards;	/* If non-zero, indicates that the
+    int                nukeGuards)	/* If non-zero, indicates that the
 					 * memory guards are to be reset to 0
 					 * after they have been printed */
 {
@@ -282,9 +282,9 @@ ValidateMemory(memHeaderP, file, line, nukeGuards)
  *----------------------------------------------------------------------
  */
 void
-Tcl_ValidateAllMemory (file, line)
-    CONST char  *file;	/* File from which Tcl_ValidateAllMemory was called */
-    int          line;	/* Line number of call to Tcl_ValidateAllMemory */
+Tcl_ValidateAllMemory(
+    CONST char  *file,	/* File from which Tcl_ValidateAllMemory was called */
+    int          line)	/* Line number of call to Tcl_ValidateAllMemory */
 {
     struct mem_header *memScanP;
 
@@ -312,8 +312,8 @@ Tcl_ValidateAllMemory (file, line)
  *----------------------------------------------------------------------
  */
 int
-Tcl_DumpActiveMemory (fileName)
-    CONST char *fileName;		/* Name of the file to write info to */
+Tcl_DumpActiveMemory(
+    CONST char *fileName)		/* Name of the file to write info to */
 {
     FILE              *fileP;
     struct mem_header *memScanP;
@@ -365,10 +365,10 @@ Tcl_DumpActiveMemory (fileName)
  *----------------------------------------------------------------------
  */
 char *
-Tcl_DbCkalloc(size, file, line)
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_DbCkalloc(
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     struct mem_header *result = NULL;
 
@@ -454,10 +454,10 @@ Tcl_DbCkalloc(size, file, line)
 }
 
 char *
-Tcl_AttemptDbCkalloc(size, file, line)
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_AttemptDbCkalloc(
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     struct mem_header *result = NULL;
 
@@ -562,10 +562,10 @@ Tcl_AttemptDbCkalloc(size, file, line)
  */
 
 void
-Tcl_DbCkfree(ptr, file, line)
-    char       *ptr;
-    CONST char *file;
-    int         line;
+Tcl_DbCkfree(
+    char       *ptr,
+    CONST char *file,
+    int         line)
 {
     struct mem_header *memp;
 
@@ -635,11 +635,11 @@ Tcl_DbCkfree(ptr, file, line)
  *--------------------------------------------------------------------
  */
 char *
-Tcl_DbCkrealloc(ptr, size, file, line)
-    char        *ptr;
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_DbCkrealloc(
+    char        *ptr,
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     char *new;
     unsigned int copySize;
@@ -667,11 +667,11 @@ Tcl_DbCkrealloc(ptr, size, file, line)
 }
 
 char *
-Tcl_AttemptDbCkrealloc(ptr, size, file, line)
-    char        *ptr;
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_AttemptDbCkrealloc(
+    char        *ptr,
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     char *new;
     unsigned int copySize;
@@ -726,37 +726,37 @@ Tcl_AttemptDbCkrealloc(ptr, size, file, line)
 #undef Tcl_AttemptRealloc
 
 char *
-Tcl_Alloc(size)
-    unsigned int size;
+Tcl_Alloc(
+    unsigned int size)
 {
     return Tcl_DbCkalloc(size, "unknown", 0);
 }
 
 char *
-Tcl_AttemptAlloc(size)
-    unsigned int size;
+Tcl_AttemptAlloc(
+    unsigned int size)
 {
     return Tcl_AttemptDbCkalloc(size, "unknown", 0);
 }
 
 void
-Tcl_Free(ptr)
-    char *ptr;
+Tcl_Free(
+    char *ptr)
 {
     Tcl_DbCkfree(ptr, "unknown", 0);
 }
 
 char *
-Tcl_Realloc(ptr, size)
-    char *ptr;
-    unsigned int size;
+Tcl_Realloc(
+    char *ptr,
+    unsigned int size)
 {
     return Tcl_DbCkrealloc(ptr, size, "unknown", 0);
 }
 char *
-Tcl_AttemptRealloc(ptr, size)
-    char *ptr;
-    unsigned int size;
+Tcl_AttemptRealloc(
+    char *ptr,
+    unsigned int size)
 {
     return Tcl_AttemptDbCkrealloc(ptr, size, "unknown", 0);
 }
@@ -784,11 +784,11 @@ Tcl_AttemptRealloc(ptr, size)
  */
 	/* ARGSUSED */
 static int
-MemoryCmd (clientData, interp, argc, argv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         argc;
-    CONST char  **argv;
+MemoryCmd(
+    ClientData  clientData,
+    Tcl_Interp *interp,
+    int         argc,
+    CONST char  **argv)
 {
     CONST char *fileName;
     Tcl_DString buffer;
@@ -938,11 +938,11 @@ bad_suboption:
  */
 
 static int
-CheckmemCmd(clientData, interp, argc, argv)
-    ClientData clientData;		/* Not used. */
-    Tcl_Interp *interp;			/* Interpreter for evaluation. */
-    int argc;				/* Number of arguments. */
-    CONST char *argv[];			/* String values of arguments. */
+CheckmemCmd(
+    ClientData clientData,		/* Not used. */
+    Tcl_Interp *interp,			/* Interpreter for evaluation. */
+    int argc,				/* Number of arguments. */
+    CONST char *argv[])			/* String values of arguments. */
 {
     if (argc != 2) {
 	Tcl_AppendResult(interp, "wrong # args: should be \"", argv[0],
@@ -972,8 +972,8 @@ CheckmemCmd(clientData, interp, argc, argv)
  */
 
 void
-Tcl_InitMemory(interp)
-    Tcl_Interp *interp;	/* Interpreter in which commands should be added */
+Tcl_InitMemory(
+    Tcl_Interp *interp)	/* Interpreter in which commands should be added */
 {
     TclInitDbCkalloc();
     Tcl_CreateCommand (interp, "memory", MemoryCmd, (ClientData) NULL,
@@ -1003,8 +1003,8 @@ Tcl_InitMemory(interp)
  */
 
 char *
-Tcl_Alloc (size)
-    unsigned int size;
+Tcl_Alloc(
+    unsigned int size)
 {
     char *result;
 
@@ -1025,10 +1025,10 @@ Tcl_Alloc (size)
 }
 
 char *
-Tcl_DbCkalloc(size, file, line)
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_DbCkalloc(
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     char *result;
 
@@ -1052,8 +1052,8 @@ Tcl_DbCkalloc(size, file, line)
  */
 
 char *
-Tcl_AttemptAlloc (size)
-    unsigned int size;
+Tcl_AttemptAlloc(
+    unsigned int size)
 {
     char *result;
 
@@ -1062,10 +1062,10 @@ Tcl_AttemptAlloc (size)
 }
 
 char *
-Tcl_AttemptDbCkalloc(size, file, line)
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_AttemptDbCkalloc(
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     char *result;
 
@@ -1085,9 +1085,9 @@ Tcl_AttemptDbCkalloc(size, file, line)
  */
 
 char *
-Tcl_Realloc(ptr, size)
-    char *ptr;
-    unsigned int size;
+Tcl_Realloc(
+    char *ptr,
+    unsigned int size)
 {
     char *result;
 
@@ -1100,11 +1100,11 @@ Tcl_Realloc(ptr, size)
 }
 
 char *
-Tcl_DbCkrealloc(ptr, size, file, line)
-    char        *ptr;
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_DbCkrealloc(
+    char        *ptr,
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     char *result;
 
@@ -1128,9 +1128,9 @@ Tcl_DbCkrealloc(ptr, size, file, line)
  */
 
 char *
-Tcl_AttemptRealloc(ptr, size)
-    char *ptr;
-    unsigned int size;
+Tcl_AttemptRealloc(
+    char *ptr,
+    unsigned int size)
 {
     char *result;
 
@@ -1139,11 +1139,11 @@ Tcl_AttemptRealloc(ptr, size)
 }
 
 char *
-Tcl_AttemptDbCkrealloc(ptr, size, file, line)
-    char        *ptr;
-    unsigned int size;
-    CONST char  *file;
-    int          line;
+Tcl_AttemptDbCkrealloc(
+    char        *ptr,
+    unsigned int size,
+    CONST char  *file,
+    int          line)
 {
     char *result;
 
@@ -1163,17 +1163,17 @@ Tcl_AttemptDbCkrealloc(ptr, size, file, line)
  */
 
 void
-Tcl_Free (ptr)
-    char *ptr;
+Tcl_Free(
+    char *ptr)
 {
     TclpFree(ptr);
 }
 
 void
-Tcl_DbCkfree(ptr, file, line)
-    char       *ptr;
-    CONST char *file;
-    int         line;
+Tcl_DbCkfree(
+    char       *ptr,
+    CONST char *file,
+    int         line)
 {
     TclpFree(ptr);
 }
@@ -1189,28 +1189,28 @@ Tcl_DbCkfree(ptr, file, line)
  */
 	/* ARGSUSED */
 void
-Tcl_InitMemory(interp)
-    Tcl_Interp *interp;
+Tcl_InitMemory(
+    Tcl_Interp *interp)
 {
 }
 
 int
-Tcl_DumpActiveMemory(fileName)
-    CONST char *fileName;
+Tcl_DumpActiveMemory(
+    CONST char *fileName)
 {
     return TCL_OK;
 }
 
 void
-Tcl_ValidateAllMemory(file, line)
-    CONST char *file;
-    int         line;
+Tcl_ValidateAllMemory(
+    CONST char *file,
+    int         line)
 {
 }
 
 void
-TclDumpMemoryInfo(outFile)
-    FILE *outFile;
+TclDumpMemoryInfo(
+    FILE *outFile)
 {
 }
 
@@ -1237,7 +1237,7 @@ TclDumpMemoryInfo(outFile)
  */
 
 void
-TclFinalizeMemorySubsystem()
+TclFinalizeMemorySubsystem(void)
 {
 #ifdef TCL_MEM_DEBUG
     if (tclMemDumpFileName != NULL) {
