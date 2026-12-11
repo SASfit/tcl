@@ -42,8 +42,8 @@ static int NativeMatchType(CONST char* nativeName, Tcl_GlobTypeData *types);
  */
 
 char *
-TclpFindExecutable(argv0)
-    CONST char *argv0;		/* The value of the application's argv[0]
+TclpFindExecutable(
+    CONST char *argv0)		/* The value of the application's argv[0]
 				 * (native). */
 {
     int length;
@@ -215,12 +215,12 @@ done:
  *---------------------------------------------------------------------- */
 
 int
-TclpMatchInDirectory(interp, resultPtr, pathPtr, pattern, types)
-    Tcl_Interp *interp;		/* Interpreter to receive errors. */
-    Tcl_Obj *resultPtr;		/* List object to lappend results. */
-    Tcl_Obj *pathPtr;	        /* Contains path to directory to search. */
-    CONST char *pattern;	/* Pattern to match against. */
-    Tcl_GlobTypeData *types;	/* Object containing list of acceptable types.
+TclpMatchInDirectory(
+    Tcl_Interp *interp,		/* Interpreter to receive errors. */
+    Tcl_Obj *resultPtr,		/* List object to lappend results. */
+    Tcl_Obj *pathPtr,	        /* Contains path to directory to search. */
+    CONST char *pattern,	/* Pattern to match against. */
+    Tcl_GlobTypeData *types)	/* Object containing list of acceptable types.
 				 * May be NULL. In particular the directory
 				 * flag is very important. */
 {
@@ -480,9 +480,9 @@ NativeMatchType(
  */
 
 char *
-TclpGetUserHome(name, bufferPtr)
-    CONST char *name;		/* User name for desired home directory. */
-    Tcl_DString *bufferPtr;	/* Uninitialized or free DString filled
+TclpGetUserHome(
+    CONST char *name,		/* User name for desired home directory. */
+    Tcl_DString *bufferPtr)	/* Uninitialized or free DString filled
 				 * with name of user's home directory. */
 {
     struct passwd *pwPtr;
@@ -519,9 +519,9 @@ TclpGetUserHome(name, bufferPtr)
  */
 
 int 
-TclpObjAccess(pathPtr, mode)
-    Tcl_Obj *pathPtr;        /* Path of file to access */
-    int mode;                /* Permission setting. */
+TclpObjAccess(
+    Tcl_Obj *pathPtr,        /* Path of file to access */
+    int mode)                /* Permission setting. */
 {
     CONST char *path = Tcl_FSGetNativePath(pathPtr);
     if (path == NULL) {
@@ -548,8 +548,8 @@ TclpObjAccess(pathPtr, mode)
  */
 
 int 
-TclpObjChdir(pathPtr)
-    Tcl_Obj *pathPtr;          /* Path to new working directory */
+TclpObjChdir(
+    Tcl_Obj *pathPtr)          /* Path to new working directory */
 {
     CONST char *path = Tcl_FSGetNativePath(pathPtr);
     if (path == NULL) {
@@ -576,9 +576,9 @@ TclpObjChdir(pathPtr)
  */
 
 int 
-TclpObjLstat(pathPtr, bufPtr)
-    Tcl_Obj *pathPtr;		/* Path of file to stat */
-    Tcl_StatBuf *bufPtr;	/* Filled with results of stat call. */
+TclpObjLstat(
+    Tcl_Obj *pathPtr,		/* Path of file to stat */
+    Tcl_StatBuf *bufPtr)	/* Filled with results of stat call. */
 {
     return TclOSlstat(Tcl_FSGetNativePath(pathPtr), bufPtr);
 }
@@ -605,8 +605,8 @@ TclpObjLstat(pathPtr, bufPtr)
  */
 
 Tcl_Obj* 
-TclpObjGetCwd(interp)
-    Tcl_Interp *interp;
+TclpObjGetCwd(
+    Tcl_Interp *interp)
 {
     Tcl_DString ds;
     if (TclpGetCwd(interp, &ds) != NULL) {
@@ -621,9 +621,9 @@ TclpObjGetCwd(interp)
 
 /* Older string based version */
 CONST char *
-TclpGetCwd(interp, bufferPtr)
-    Tcl_Interp *interp;		/* If non-NULL, used for error reporting. */
-    Tcl_DString *bufferPtr;	/* Uninitialized or free DString filled
+TclpGetCwd(
+    Tcl_Interp *interp,		/* If non-NULL, used for error reporting. */
+    Tcl_DString *bufferPtr)	/* Uninitialized or free DString filled
 				 * with name of current directory. */
 {
     char buffer[MAXPATHLEN+1];
@@ -664,9 +664,9 @@ TclpGetCwd(interp, bufferPtr)
  */
 
 char *
-TclpReadlink(path, linkPtr)
-    CONST char *path;		/* Path of file to readlink (UTF-8). */
-    Tcl_DString *linkPtr;	/* Uninitialized or free DString filled
+TclpReadlink(
+    CONST char *path,		/* Path of file to readlink (UTF-8). */
+    Tcl_DString *linkPtr)	/* Uninitialized or free DString filled
 				 * with contents of link (UTF-8). */
 {
 #ifndef DJGPP
@@ -707,9 +707,9 @@ TclpReadlink(path, linkPtr)
  */
 
 int 
-TclpObjStat(pathPtr, bufPtr)
-    Tcl_Obj *pathPtr;		/* Path of file to stat */
-    Tcl_StatBuf *bufPtr;	/* Filled with results of stat call. */
+TclpObjStat(
+    Tcl_Obj *pathPtr,		/* Path of file to stat */
+    Tcl_StatBuf *bufPtr)	/* Filled with results of stat call. */
 {
     CONST char *path = Tcl_FSGetNativePath(pathPtr);
     if (path == NULL) {
@@ -723,10 +723,10 @@ TclpObjStat(pathPtr, bufPtr)
 #ifdef S_IFLNK
 
 Tcl_Obj* 
-TclpObjLink(pathPtr, toPtr, linkAction)
-    Tcl_Obj *pathPtr;
-    Tcl_Obj *toPtr;
-    int linkAction;
+TclpObjLink(
+    Tcl_Obj *pathPtr,
+    Tcl_Obj *toPtr,
+    int linkAction)
 {
     if (toPtr != NULL) {
 	CONST char *src = Tcl_FSGetNativePath(pathPtr);
@@ -810,8 +810,8 @@ TclpObjLink(pathPtr, toPtr, linkAction)
  *---------------------------------------------------------------------------
  */
 Tcl_Obj*
-TclpFilesystemPathType(pathObjPtr)
-    Tcl_Obj* pathObjPtr;
+TclpFilesystemPathType(
+    Tcl_Obj* pathObjPtr)
 {
     /* All native paths are of the same type */
     return NULL;
@@ -833,9 +833,9 @@ TclpFilesystemPathType(pathObjPtr)
  *---------------------------------------------------------------------------
  */
 int 
-TclpUtime(pathPtr, tval)
-    Tcl_Obj *pathPtr;      /* File to modify */
-    struct utimbuf *tval;  /* New modification date structure */
+TclpUtime(
+    Tcl_Obj *pathPtr,      /* File to modify */
+    struct utimbuf *tval)  /* New modification date structure */
 {
     return utime(Tcl_FSGetNativePath(pathPtr),tval);
 }

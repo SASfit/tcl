@@ -64,7 +64,7 @@ static void CleanupMemory _ANSI_ARGS_((ClientData));
  */
 
 unsigned long
-TclpGetSeconds()
+TclpGetSeconds(void)
 {
     return time((time_t *) NULL);
 }
@@ -89,7 +89,7 @@ TclpGetSeconds()
  */
 
 unsigned long
-TclpGetClicks()
+TclpGetClicks(void)
 {
     unsigned long now;
 
@@ -128,8 +128,8 @@ TclpGetClicks()
  */
 
 int
-TclpGetTimeZone(currentTime)
-    Tcl_WideInt currentTime;
+TclpGetTimeZone(
+    Tcl_WideInt currentTime)
 {
     int timeZone;
 
@@ -243,8 +243,8 @@ TclpGetTimeZone(currentTime)
  */
 
 void
-Tcl_GetTime(timePtr)
-    Tcl_Time *timePtr;		/* Location to store time information. */
+Tcl_GetTime(
+    Tcl_Time *timePtr)		/* Location to store time information. */
 {
     struct timeval tv;
     
@@ -272,9 +272,9 @@ Tcl_GetTime(timePtr)
  */
 
 struct tm *
-TclpGetDate(time, useGMT)
-    TclpTime_t time;
-    int useGMT;
+TclpGetDate(
+    TclpTime_t time,
+    int useGMT)
 {
     if (useGMT) {
 	return TclpGmtime(time);
@@ -301,12 +301,12 @@ TclpGetDate(time, useGMT)
  */
 
 size_t
-TclpStrftime(s, maxsize, format, t, useGMT)
-    char *s;
-    size_t maxsize;
-    CONST char *format;
-    CONST struct tm *t;
-    int useGMT;
+TclpStrftime(
+    char *s,
+    size_t maxsize,
+    CONST char *format,
+    CONST struct tm *t,
+    int useGMT)
 {
     if (format[0] == '%' && format[1] == 'Q') {
 	/* Format as a stardate */
@@ -339,8 +339,8 @@ TclpStrftime(s, maxsize, format, t, useGMT)
  */
 
 struct tm *
-TclpGmtime(tt)
-    TclpTime_t_CONST tt;
+TclpGmtime(
+    TclpTime_t_CONST tt)
 {
     CONST time_t *timePtr = (CONST time_t *) tt;
 				/* Pointer to the number of seconds
@@ -381,8 +381,8 @@ TclpGmtime(tt)
  */
 
 struct tm *
-TclpLocaltime(tt)
-    TclpTime_t_CONST tt;
+TclpLocaltime(
+    TclpTime_t_CONST tt)
 {
     CONST time_t *timePtr = (CONST time_t *) tt;
 				/* Pointer to the number of seconds
@@ -425,7 +425,7 @@ TclpLocaltime(tt)
  */
 
 static void
-SetTZIfNecessary()
+SetTZIfNecessary(void)
 {
     CONST char *newTZ = getenv("TZ");
 
@@ -464,8 +464,8 @@ SetTZIfNecessary()
  */
 
 static void
-CleanupMemory(ignored)
-    ClientData ignored;
+CleanupMemory(
+    ClientData ignored)
 {
     ckfree(lastTZ);
 }
