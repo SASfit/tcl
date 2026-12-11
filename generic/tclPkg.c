@@ -121,22 +121,22 @@ static CONST char *	PkgRequireCore(Tcl_Interp *interp, CONST char *name,
 
 #undef Tcl_PkgProvide
 int
-Tcl_PkgProvide(interp, name, version)
-     Tcl_Interp *interp;	/* Interpreter in which package is now
+Tcl_PkgProvide(
+     Tcl_Interp *interp,	/* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of package. */
-     CONST char *version;	/* Version string for package. */
+     CONST char *name,		/* Name of package. */
+     CONST char *version)	/* Version string for package. */
 {
     return Tcl_PkgProvideEx(interp, name, version, (ClientData) NULL);
 }
 
 int
-Tcl_PkgProvideEx(interp, name, version, clientData)
-     Tcl_Interp *interp;	/* Interpreter in which package is now
+Tcl_PkgProvideEx(
+     Tcl_Interp *interp,	/* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of package. */
-     CONST char *version;	/* Version string for package. */
-     ClientData clientData;     /* clientdata for this package (normally
+     CONST char *name,		/* Name of package. */
+     CONST char *version,	/* Version string for package. */
+     ClientData clientData)     /* clientdata for this package (normally
 				 * used for C callback function table) */
 {
     Package *pkgPtr;
@@ -212,13 +212,13 @@ Tcl_PkgProvideEx(interp, name, version, clientData)
  * Empty definition for Stubs when TIP 268 is not activated.
  */
 int
-Tcl_PkgRequireProc(interp,name,reqc,reqv,clientDataPtr)
-     Tcl_Interp *interp;	/* Interpreter in which package is now
+Tcl_PkgRequireProc(
+     Tcl_Interp *interp,	/* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of desired package. */
-     int reqc;                  /* Requirements constraining the desired version. */
-     Tcl_Obj *CONST reqv[];     /* 0 means to use the latest version available. */
-     ClientData *clientDataPtr;
+     CONST char *name,		/* Name of desired package. */
+     int reqc,                  /* Requirements constraining the desired version. */
+     Tcl_Obj *CONST reqv[],     /* 0 means to use the latest version available. */
+     ClientData *clientDataPtr)
 {
     return TCL_ERROR;
 }
@@ -226,13 +226,13 @@ Tcl_PkgRequireProc(interp,name,reqc,reqv,clientDataPtr)
 
 #undef Tcl_PkgRequire
 CONST char *
-Tcl_PkgRequire(interp, name, version, exact)
-    Tcl_Interp *interp;	        /* Interpreter in which package is now
+Tcl_PkgRequire(
+    Tcl_Interp *interp,	        /* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of desired package. */
-     CONST char *version;	/* Version string for desired version; NULL
+     CONST char *name,		/* Name of desired package. */
+     CONST char *version,	/* Version string for desired version; NULL
 				 * means use the latest version available. */
-     int exact;			/* Non-zero means that only the particular
+     int exact)			/* Non-zero means that only the particular
 				 * version given is acceptable. Zero means use
 				 * the latest compatible version. */
 {
@@ -240,17 +240,17 @@ Tcl_PkgRequire(interp, name, version, exact)
 }
 
 CONST char *
-Tcl_PkgRequireEx(interp, name, version, exact, clientDataPtr)
-     Tcl_Interp *interp;	/* Interpreter in which package is now
+Tcl_PkgRequireEx(
+     Tcl_Interp *interp,	/* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of desired package. */
-     CONST char *version;	/* Version string for desired version;
+     CONST char *name,		/* Name of desired package. */
+     CONST char *version,	/* Version string for desired version;
 				 * NULL means use the latest version
 				 * available. */
-     int exact;			/* Non-zero means that only the particular
+     int exact,			/* Non-zero means that only the particular
 				 * version given is acceptable. Zero means
 				 * use the latest compatible version. */
-     ClientData *clientDataPtr;	/* Used to return the client data for this
+     ClientData *clientDataPtr)	/* Used to return the client data for this
 				 * package. If it is NULL then the client
 				 * data is not returned. This is unchanged
 				 * if this call fails for any reason. */
@@ -831,14 +831,14 @@ PkgRequireCore(
 
 #undef Tcl_PkgPresent
 CONST char *
-Tcl_PkgPresent(interp, name, version, exact)
-     Tcl_Interp *interp;	/* Interpreter in which package is now
+Tcl_PkgPresent(
+     Tcl_Interp *interp,	/* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of desired package. */
-     CONST char *version;	/* Version string for desired version;
+     CONST char *name,		/* Name of desired package. */
+     CONST char *version,	/* Version string for desired version;
 				 * NULL means use the latest version
 				 * available. */
-     int exact;			/* Non-zero means that only the particular
+     int exact)			/* Non-zero means that only the particular
 				 * version given is acceptable. Zero means
 				 * use the latest compatible version. */
 {
@@ -846,17 +846,17 @@ Tcl_PkgPresent(interp, name, version, exact)
 }
 
 CONST char *
-Tcl_PkgPresentEx(interp, name, version, exact, clientDataPtr)
-     Tcl_Interp *interp;	/* Interpreter in which package is now
+Tcl_PkgPresentEx(
+     Tcl_Interp *interp,	/* Interpreter in which package is now
 				 * available. */
-     CONST char *name;		/* Name of desired package. */
-     CONST char *version;	/* Version string for desired version;
+     CONST char *name,		/* Name of desired package. */
+     CONST char *version,	/* Version string for desired version;
 				 * NULL means use the latest version
 				 * available. */
-     int exact;			/* Non-zero means that only the particular
+     int exact,			/* Non-zero means that only the particular
 				 * version given is acceptable. Zero means
 				 * use the latest compatible version. */
-     ClientData *clientDataPtr;	/* Used to return the client data for this
+     ClientData *clientDataPtr)	/* Used to return the client data for this
 				 * package. If it is NULL then the client
 				 * data is not returned. This is unchanged
 				 * if this call fails for any reason. */
@@ -909,11 +909,11 @@ Tcl_PkgPresentEx(interp, name, version, exact, clientDataPtr)
 
 /* ARGSUSED */
 int
-Tcl_PackageObjCmd(dummy, interp, objc, objv)
-     ClientData dummy;		/* Not used. */
-     Tcl_Interp *interp;	/* Current interpreter. */
-     int objc;			/* Number of arguments. */
-     Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_PackageObjCmd(
+     ClientData dummy,		/* Not used. */
+     Tcl_Interp *interp,	/* Current interpreter. */
+     int objc,			/* Number of arguments. */
+     Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     static CONST char *pkgOptions[] = {
 	"forget", "ifneeded", "names",
@@ -1395,9 +1395,9 @@ Tcl_PackageObjCmd(dummy, interp, objc, objv)
  */
 
 static Package *
-FindPackage(interp, name)
-     Tcl_Interp *interp;	/* Interpreter to use for package lookup. */
-     CONST char *name;		/* Name of package to fine. */
+FindPackage(
+     Tcl_Interp *interp,	/* Interpreter to use for package lookup. */
+     CONST char *name)		/* Name of package to fine. */
 {
     Interp *iPtr = (Interp *) interp;
     Tcl_HashEntry *hPtr;
@@ -1436,8 +1436,8 @@ FindPackage(interp, name)
  */
 
 void
-TclFreePackageInfo(iPtr)
-     Interp *iPtr;	/* Interpreter that is being deleted. */
+TclFreePackageInfo(
+     Interp *iPtr)	/* Interpreter that is being deleted. */
 {
     Package *pkgPtr;
     Tcl_HashSearch search;
@@ -1486,9 +1486,9 @@ TclFreePackageInfo(iPtr)
 
 #ifndef TCL_TIP268
 static int
-CheckVersion(interp, string)
-    Tcl_Interp *interp;		/* Used for error reporting. */
-    CONST char *string;		/* Supposedly a version number, which is
+CheckVersion(
+    Tcl_Interp *interp,		/* Used for error reporting. */
+    CONST char *string)		/* Supposedly a version number, which is
 				 * groups of decimal digits separated
 				 * by dots. */
 {
@@ -1515,13 +1515,13 @@ CheckVersion(interp, string)
 }
 #else
 static int
-CheckVersionAndConvert(interp, string, internal, stable)
-     Tcl_Interp *interp;	/* Used for error reporting. */
-     CONST char *string;	/* Supposedly a version number, which is
+CheckVersionAndConvert(
+     Tcl_Interp *interp,	/* Used for error reporting. */
+     CONST char *string,	/* Supposedly a version number, which is
 				 * groups of decimal digits separated by
 				 * dots. */
-     char** internal;    /* Internal normalized representation */
-     int* stable;      /* Flag: Version is (un)stable. */
+     char** internal,    /* Internal normalized representation */
+     int* stable)      /* Flag: Version is (un)stable. */
 {
     CONST char *p = string;
     char prevChar;
@@ -1631,11 +1631,11 @@ CheckVersionAndConvert(interp, string, internal, stable)
 
 #ifndef TCL_TIP268
 static int
-ComparePkgVersions(v1, v2, satPtr)
-    CONST char *v1;
-    CONST char *v2;		/* Versions strings, of form 2.1.3 (any
+ComparePkgVersions(
+    CONST char *v1,
+    CONST char *v2,		/* Versions strings, of form 2.1.3 (any
 				 * number of version numbers). */
-    int *satPtr;		/* If non-null, the word pointed to is
+    int *satPtr)		/* If non-null, the word pointed to is
 				 * filled in with a 0/1 value.  1 means
 				 * v1 "satisfies" v2:  v1 is greater than
 				 * or equal to v2 and both version numbers
@@ -1694,10 +1694,10 @@ ComparePkgVersions(v1, v2, satPtr)
 }
 #else
 static int
-CompareVersions(v1, v2, isMajorPtr)
-     CONST char *v1;	/* Versions strings, of form 2.1.3 (any number */
-     CONST char *v2;	/* of version numbers). */
-     int *isMajorPtr;   /* If non-null, the word pointed to is filled
+CompareVersions(
+     CONST char *v1,	/* Versions strings, of form 2.1.3 (any number */
+     CONST char *v2,	/* of version numbers). */
+     int *isMajorPtr)   /* If non-null, the word pointed to is filled
 			 * in with a 0/1 value. 1 means that the difference
 			 * occured in the first element. */
 {
@@ -1793,10 +1793,10 @@ CompareVersions(v1, v2, isMajorPtr)
  */
 
 static int
-CheckAllRequirements(interp, reqc, reqv)
-     Tcl_Interp* interp;
-     int reqc;                   /* Requirements to check. */
-     Tcl_Obj *CONST reqv[];
+CheckAllRequirements(
+     Tcl_Interp* interp,
+     int reqc,                   /* Requirements to check. */
+     Tcl_Obj *CONST reqv[])
 {
     int i;
     for (i = 0; i < reqc; i++) {
@@ -1826,9 +1826,9 @@ CheckAllRequirements(interp, reqc, reqv)
  */
 
 static int
-CheckRequirement(interp, string)
-     Tcl_Interp *interp;	/* Used for error reporting. */
-     CONST char *string;	/* Supposedly a requirement. */
+CheckRequirement(
+     Tcl_Interp *interp,	/* Used for error reporting. */
+     CONST char *string)	/* Supposedly a requirement. */
 {
     /* Syntax of requirement = version
      *                       = version-version
@@ -1888,10 +1888,10 @@ CheckRequirement(interp, string)
  */
 
 static void
-AddRequirementsToResult(interp, reqc, reqv)
-     Tcl_Interp* interp;
-     int reqc;		/* Requirements constraining the desired version. */
-     Tcl_Obj *CONST reqv[];	/* 0 means use the latest version available. */
+AddRequirementsToResult(
+     Tcl_Interp* interp,
+     int reqc,		/* Requirements constraining the desired version. */
+     Tcl_Obj *CONST reqv[])	/* 0 means use the latest version available. */
 {
     if (reqc > 0) {
 	int i;
@@ -1926,10 +1926,10 @@ AddRequirementsToResult(interp, reqc, reqv)
  */
 
 static void
-AddRequirementsToDString(dstring, reqc, reqv)
-     Tcl_DString* dstring;
-     int reqc;		/* Requirements constraining the desired version. */
-     Tcl_Obj *CONST reqv[];	/* 0 means use the latest version available. */
+AddRequirementsToDString(
+     Tcl_DString* dstring,
+     int reqc,		/* Requirements constraining the desired version. */
+     Tcl_Obj *CONST reqv[])	/* 0 means use the latest version available. */
 {
     if (reqc > 0) {
 	int i;
@@ -1963,12 +1963,12 @@ AddRequirementsToDString(dstring, reqc, reqv)
  */
 
 static int
-SomeRequirementSatisfied(availVersionI, reqc, reqv)
-     char *availVersionI;	/* Candidate version to check against the
+SomeRequirementSatisfied(
+     char *availVersionI,	/* Candidate version to check against the
 				 * requirements. */
-     int reqc;			/* Requirements constraining the desired
+     int reqc,			/* Requirements constraining the desired
 				 * version. */
-     Tcl_Obj *CONST reqv[];	/* 0 means use the latest version available. */
+     Tcl_Obj *CONST reqv[])	/* 0 means use the latest version available. */
 {
     int i;
 
@@ -2000,9 +2000,9 @@ SomeRequirementSatisfied(availVersionI, reqc, reqv)
  */
 
 static int
-RequirementSatisfied(havei, req)
-     char *havei; /* Version string, of candidate package we have */
-     CONST char *req;   /* Requirement string the candidate has to satisfy */
+RequirementSatisfied(
+     char *havei, /* Version string, of candidate package we have */
+     CONST char *req)   /* Requirement string the candidate has to satisfy */
 {
     /* The have candidate is already in internal rep. */
 

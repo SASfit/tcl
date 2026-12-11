@@ -62,9 +62,9 @@ Tcl_NotifierProcs tclOriginalNotifier = {
 #ifdef _WIN64
 #   define TclSockMinimumBuffersOld 0
 #else
-int TclSockMinimumBuffersOld(sock, size)
-    int sock;
-    int size;
+int TclSockMinimumBuffersOld(
+    int sock,
+    int size)
 {
     return TclSockMinimumBuffers((void *) (size_t) sock, size);
 }
@@ -91,7 +91,7 @@ TclpIsAtty(int fd)
 }
 
 int
-TclWinGetPlatformId()
+TclWinGetPlatformId(void)
 {
     /* Don't bother to determine the real platform on cygwin,
      * because VER_PLATFORM_WIN32_NT is the only supported platform */
@@ -99,12 +99,12 @@ TclWinGetPlatformId()
 }
 
 TclPlatformType *
-TclWinGetPlatform()
+TclWinGetPlatform(void)
 {
     return &tclPlatform;
 }
 
-void *TclWinGetTclInstance()
+void *TclWinGetTclInstance(void)
 {
     void *hInstance = NULL;
     GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,

@@ -212,13 +212,13 @@ static void		PrependSubExprTokens _ANSI_ARGS_((CONST char *op,
  */
 
 int
-Tcl_ParseExpr(interp, string, numBytes, parsePtr)
-    Tcl_Interp *interp;		/* Used for error reporting. */
-    CONST char *string;		/* The source string to parse. */
-    int numBytes;		/* Number of bytes in string. If < 0, the
+Tcl_ParseExpr(
+    Tcl_Interp *interp,		/* Used for error reporting. */
+    CONST char *string,		/* The source string to parse. */
+    int numBytes,		/* Number of bytes in string. If < 0, the
 				 * string consists of all bytes up to the
 				 * first null character. */
-    Tcl_Parse *parsePtr;	/* Structure to fill with information about
+    Tcl_Parse *parsePtr)	/* Structure to fill with information about
 				 * the parsed expression; any previous
 				 * information in the structure is
 				 * ignored. */
@@ -317,8 +317,8 @@ Tcl_ParseExpr(interp, string, numBytes, parsePtr)
  */
 
 static int
-ParseCondExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseCondExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -431,8 +431,8 @@ ParseCondExpr(infoPtr)
  */
 
 static int
-ParseLorExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseLorExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -491,8 +491,8 @@ ParseLorExpr(infoPtr)
  */
 
 static int
-ParseLandExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseLandExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -551,8 +551,8 @@ ParseLandExpr(infoPtr)
  */
 
 static int
-ParseBitOrExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseBitOrExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -612,8 +612,8 @@ ParseBitOrExpr(infoPtr)
  */
 
 static int
-ParseBitXorExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseBitXorExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -673,8 +673,8 @@ ParseBitXorExpr(infoPtr)
  */
 
 static int
-ParseBitAndExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseBitAndExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -734,8 +734,8 @@ ParseBitAndExpr(infoPtr)
  */
 
 static int
-ParseEqualityExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseEqualityExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -798,8 +798,8 @@ ParseEqualityExpr(infoPtr)
  */
 
 static int
-ParseRelationalExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseRelationalExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -866,8 +866,8 @@ ParseRelationalExpr(infoPtr)
  */
 
 static int
-ParseShiftExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseShiftExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -928,8 +928,8 @@ ParseShiftExpr(infoPtr)
  */
 
 static int
-ParseAddExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseAddExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -990,8 +990,8 @@ ParseAddExpr(infoPtr)
  */
 
 static int
-ParseMultiplyExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseMultiplyExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -1052,8 +1052,8 @@ ParseMultiplyExpr(infoPtr)
  */
 
 static int
-ParseUnaryExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParseUnaryExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -1115,8 +1115,8 @@ ParseUnaryExpr(infoPtr)
  */
 
 static int
-ParsePrimaryExpr(infoPtr)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+ParsePrimaryExpr(
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -1550,8 +1550,8 @@ ParsePrimaryExpr(infoPtr)
  */
 
 static int
-GetLexeme(infoPtr)
-    ParseInfo *infoPtr;		/* Holds state needed to parse the expr,
+GetLexeme(
+    ParseInfo *infoPtr)		/* Holds state needed to parse the expr,
 				 * including the resulting lexeme. */
 {
     register CONST char *src;	/* Points to current source char. */
@@ -1895,9 +1895,9 @@ GetLexeme(infoPtr)
  */
 
 int
-TclParseInteger(string, numBytes)
-    register CONST char *string;/* The string to examine. */
-    register int numBytes;	/* Max number of bytes to scan. */
+TclParseInteger(
+    register CONST char *string,/* The string to examine. */
+    register int numBytes)	/* Max number of bytes to scan. */
 {
     register CONST char *p = string;
 
@@ -1953,9 +1953,9 @@ TclParseInteger(string, numBytes)
  */
 
 static int
-ParseMaxDoubleLength(string, end)
-    register CONST char *string;/* The string to examine. */
-    CONST char *end;		/* Point to the first character past the end
+ParseMaxDoubleLength(
+    register CONST char *string,/* The string to examine. */
+    CONST char *end)		/* Point to the first character past the end
 				 * of the string we are examining. */
 {
     CONST char *p = string;
@@ -1998,17 +1998,17 @@ ParseMaxDoubleLength(string, end)
  */
 
 static void
-PrependSubExprTokens(op, opBytes, src, srcBytes, firstIndex, infoPtr)
-    CONST char *op;		/* Points to first byte of the operator
+PrependSubExprTokens(
+    CONST char *op,		/* Points to first byte of the operator
 				 * in the source script. */
-    int opBytes;		/* Number of bytes in the operator. */
-    CONST char *src;		/* Points to first byte of the subexpression
+    int opBytes,		/* Number of bytes in the operator. */
+    CONST char *src,		/* Points to first byte of the subexpression
 				 * in the source script. */
-    int srcBytes;		/* Number of bytes in subexpression's
+    int srcBytes,		/* Number of bytes in subexpression's
 				 * source. */
-    int firstIndex;		/* Index of first token already emitted for
+    int firstIndex,		/* Index of first token already emitted for
 				 * operator's first (or only) operand. */
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+    ParseInfo *infoPtr)		/* Holds the parse state for the
 				 * expression being parsed. */
 {
     Tcl_Parse *parsePtr = infoPtr->parsePtr;
@@ -2059,10 +2059,10 @@ PrependSubExprTokens(op, opBytes, src, srcBytes, firstIndex, infoPtr)
  */
 
 static void
-LogSyntaxError(infoPtr, extraInfo)
-    ParseInfo *infoPtr;		/* Holds the parse state for the
+LogSyntaxError(
+    ParseInfo *infoPtr,		/* Holds the parse state for the
 				 * expression being parsed. */
-    CONST char *extraInfo;	/* String to provide extra information
+    CONST char *extraInfo)	/* String to provide extra information
 				 * about the syntax error. */
 {
     int numBytes = (infoPtr->lastChar - infoPtr->originalExpr);

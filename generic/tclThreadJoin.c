@@ -79,9 +79,9 @@ static JoinableThread* firstThreadPtr;
  */
 
 int
-TclJoinThread(id, result)
-    Tcl_ThreadId id;     /* The id of the thread to wait upon. */
-    int*         result; /* Reference to a location for the result
+TclJoinThread(
+    Tcl_ThreadId id,     /* The id of the thread to wait upon. */
+    int*         result) /* Reference to a location for the result
 			  * of the thread we are waiting upon. */
 {
     /* Steps done here:
@@ -226,8 +226,8 @@ TclJoinThread(id, result)
  */
 
 VOID
-TclRememberJoinableThread(id)
-    Tcl_ThreadId id; /* The thread to remember as joinable */
+TclRememberJoinableThread(
+    Tcl_ThreadId id) /* The thread to remember as joinable */
 {
     JoinableThread* threadPtr;
 
@@ -265,9 +265,9 @@ TclRememberJoinableThread(id)
  */
 
 VOID
-TclSignalExitThread(id,result)
-    Tcl_ThreadId id;     /* Id of the thread signaling its exit */
-    int          result; /* The result from the thread */
+TclSignalExitThread(
+    Tcl_ThreadId id,     /* Id of the thread signaling its exit */
+    int          result) /* The result from the thread */
 {
     JoinableThread* threadPtr;
 

@@ -44,10 +44,10 @@ TclIntPlatStubs *tclIntPlatStubsPtr = NULL;
  */
 #undef Tcl_InitStubs
 CONST char *
-Tcl_InitStubs(interp, version, exact)
-    Tcl_Interp *interp;
-    CONST char *version;
-    int exact;
+Tcl_InitStubs(
+    Tcl_Interp *interp,
+    CONST char *version,
+    int exact)
 {
     Interp *iPtr = (Interp *) interp;
     CONST char *actualVersion = NULL;
