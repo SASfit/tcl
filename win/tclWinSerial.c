@@ -232,7 +232,7 @@ static Tcl_ChannelType serialChannelType = {
  */
 
 static ThreadSpecificData *
-SerialInit()
+SerialInit(void)
 {
     ThreadSpecificData *tsdPtr;
 
@@ -1380,10 +1380,10 @@ SerialWriterThread(LPVOID arg)
  */
 
 HANDLE
-TclWinSerialReopen(handle, name, access)
-    HANDLE handle;
-    CONST TCHAR *name;
-    DWORD access;
+TclWinSerialReopen(
+    HANDLE handle,
+    CONST TCHAR *name,
+    DWORD access)
 {
     SerialInit();
 
@@ -1418,10 +1418,10 @@ TclWinSerialReopen(handle, name, access)
  */
 
 Tcl_Channel
-TclWinOpenSerialChannel(handle, channelName, permissions)
-    HANDLE handle;
-    char *channelName;
-    int permissions;
+TclWinOpenSerialChannel(
+    HANDLE handle,
+    char *channelName,
+    int permissions)
 {
     SerialInfo *infoPtr;
     DWORD id;
@@ -1503,9 +1503,9 @@ TclWinOpenSerialChannel(handle, channelName, permissions)
  *----------------------------------------------------------------------
  */
 static void
-SerialErrorStr(error, dsPtr)
-    DWORD error;           /* Win32 serial error code */
-    Tcl_DString *dsPtr;    /* Where to store string */
+SerialErrorStr(
+    DWORD error,           /* Win32 serial error code */
+    Tcl_DString *dsPtr)    /* Where to store string */
 {
     if( (error & CE_RXOVER) != 0) {
                 Tcl_DStringAppendElement(dsPtr, "RXOVER");
@@ -1544,9 +1544,9 @@ SerialErrorStr(error, dsPtr)
  *----------------------------------------------------------------------
  */
 static void
-SerialModemStatusStr(status, dsPtr)
-    DWORD status;          /* Win32 modem status */
-    Tcl_DString *dsPtr;    /* Where to store string */
+SerialModemStatusStr(
+    DWORD status,          /* Win32 modem status */
+    Tcl_DString *dsPtr)    /* Where to store string */
 {
     Tcl_DStringAppendElement(dsPtr, "CTS");
     Tcl_DStringAppendElement(dsPtr, (status & MS_CTS_ON)  ?  "1" : "0");
@@ -1575,11 +1575,11 @@ SerialModemStatusStr(status, dsPtr)
  *----------------------------------------------------------------------
  */
 static int
-SerialSetOptionProc(instanceData, interp, optionName, value)
-    ClientData instanceData;	/* File state. */
-    Tcl_Interp *interp;		/* For error reporting - can be NULL. */
-    CONST char *optionName;	/* Which option to set? */
-    CONST char *value;		/* New value for option. */
+SerialSetOptionProc(
+    ClientData instanceData,	/* File state. */
+    Tcl_Interp *interp,		/* For error reporting - can be NULL. */
+    CONST char *optionName,	/* Which option to set? */
+    CONST char *value)		/* New value for option. */
 {
     SerialInfo *infoPtr;
     DCB dcb;
@@ -1921,11 +1921,11 @@ SerialSetOptionProc(instanceData, interp, optionName, value)
  *----------------------------------------------------------------------
  */
 static int
-SerialGetOptionProc(instanceData, interp, optionName, dsPtr)
-    ClientData instanceData;	/* File state. */
-    Tcl_Interp *interp;		/* For error reporting - can be NULL. */
-    CONST char *optionName;	/* Option to get. */
-    Tcl_DString *dsPtr;		/* Where to store value(s). */
+SerialGetOptionProc(
+    ClientData instanceData,	/* File state. */
+    Tcl_Interp *interp,		/* For error reporting - can be NULL. */
+    CONST char *optionName,	/* Option to get. */
+    Tcl_DString *dsPtr)		/* Where to store value(s). */
 {
     SerialInfo *infoPtr;
     DCB dcb;
@@ -2136,9 +2136,9 @@ SerialGetOptionProc(instanceData, interp, optionName, dsPtr)
  */
 
 static void
-SerialThreadActionProc (instanceData, action)
-     ClientData instanceData;
-     int action;
+SerialThreadActionProc(
+     ClientData instanceData,
+     int action)
 {
     SerialInfo *infoPtr = (SerialInfo *) instanceData;
 

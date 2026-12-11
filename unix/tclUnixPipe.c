@@ -115,9 +115,9 @@ static Tcl_ChannelType pipeChannelType = {
  */
 
 TclFile
-TclpMakeFile(channel, direction)
-    Tcl_Channel channel;	/* Channel to get file from. */
-    int direction;		/* Either TCL_READABLE or TCL_WRITABLE. */
+TclpMakeFile(
+    Tcl_Channel channel,	/* Channel to get file from. */
+    int direction)		/* Either TCL_READABLE or TCL_WRITABLE. */
 {
     ClientData data;
 
@@ -146,9 +146,9 @@ TclpMakeFile(channel, direction)
  */
 
 TclFile
-TclpOpenFile(fname, mode)
-    CONST char *fname;		/* The name of the file to open. */
-    int mode;			/* In what mode to open the file? */
+TclpOpenFile(
+    CONST char *fname,		/* The name of the file to open. */
+    int mode)			/* In what mode to open the file? */
 {
     int fd;
     CONST char *native;
@@ -198,8 +198,8 @@ TclpOpenFile(fname, mode)
  */
 
 TclFile
-TclpCreateTempFile(contents)
-    CONST char *contents;	/* String to write into temp file, or NULL. */
+TclpCreateTempFile(
+    CONST char *contents)	/* String to write into temp file, or NULL. */
 {
     char fileName[L_tmpnam + 9];
     CONST char *native;
@@ -252,7 +252,7 @@ TclpCreateTempFile(contents)
  */
 
 Tcl_Obj* 
-TclpTempFileName()
+TclpTempFileName(void)
 {
     char fileName[L_tmpnam + 9];
     Tcl_Obj *result = NULL;
@@ -334,10 +334,10 @@ DefaultTempDir(void)
  */
 
 int
-TclpCreatePipe(readPipe, writePipe)
-    TclFile *readPipe;		/* Location to store file handle for
+TclpCreatePipe(
+    TclFile *readPipe,		/* Location to store file handle for
 				 * read side of pipe. */
-    TclFile *writePipe;		/* Location to store file handle for
+    TclFile *writePipe)		/* Location to store file handle for
 				 * write side of pipe. */
 {
     int pipeIds[2];
@@ -371,8 +371,8 @@ TclpCreatePipe(readPipe, writePipe)
  */
 
 int
-TclpCloseFile(file)
-    TclFile file;	/* The file to close. */
+TclpCloseFile(
+    TclFile file)	/* The file to close. */
 {
     int fd = GetFd(file);
 
@@ -414,33 +414,32 @@ TclpCloseFile(file)
 
     /* ARGSUSED */
 int
-TclpCreateProcess(interp, argc, argv, inputFile, outputFile, errorFile, 
-	pidPtr)
-    Tcl_Interp *interp;		/* Interpreter in which to leave errors that
+TclpCreateProcess(
+    Tcl_Interp *interp,		/* Interpreter in which to leave errors that
 				 * occurred when creating the child process.
 				 * Error messages from the child process
 				 * itself are sent to errorFile. */
-    int argc;			/* Number of arguments in following array. */
-    CONST char **argv;		/* Array of argument strings in UTF-8.
+    int argc,			/* Number of arguments in following array. */
+    CONST char **argv,		/* Array of argument strings in UTF-8.
 				 * argv[0] contains the name of the executable
 				 * translated using Tcl_TranslateFileName
 				 * call).  Additional arguments have not been
 				 * converted. */
-    TclFile inputFile;		/* If non-NULL, gives the file to use as
+    TclFile inputFile,		/* If non-NULL, gives the file to use as
 				 * input for the child process.  If inputFile
 				 * file is not readable or is NULL, the child
 				 * will receive no standard input. */
-    TclFile outputFile;		/* If non-NULL, gives the file that
+    TclFile outputFile,		/* If non-NULL, gives the file that
 				 * receives output from the child process.  If
 				 * outputFile file is not writeable or is
 				 * NULL, output from the child will be
 				 * discarded. */
-    TclFile errorFile;		/* If non-NULL, gives the file that
+    TclFile errorFile,		/* If non-NULL, gives the file that
 				 * receives errors from the child process.  If
 				 * errorFile file is not writeable or is NULL,
 				 * errors from the child will be discarded.
 				 * errorFile may be the same as outputFile. */
-    Tcl_Pid *pidPtr;		/* If this procedure is successful, pidPtr
+    Tcl_Pid *pidPtr)		/* If this procedure is successful, pidPtr
 				 * is filled with the process id of the child
 				 * process. */
 {
@@ -610,7 +609,7 @@ TclpCreateProcess(interp, argc, argv, inputFile, outputFile, errorFile,
  */
  
 static void
-RestoreSignals()
+RestoreSignals(void)
 {
 #ifdef SIGABRT
     signal(SIGABRT, SIG_DFL);
@@ -685,9 +684,9 @@ RestoreSignals()
  */
 
 static int
-SetupStdFile(file, type)
-    TclFile file;		/* File to dup, or NULL. */
-    int type;			/* One of TCL_STDIN, TCL_STDOUT, TCL_STDERR */
+SetupStdFile(
+    TclFile file,		/* File to dup, or NULL. */
+    int type)			/* One of TCL_STDIN, TCL_STDOUT, TCL_STDERR */
 {
     Tcl_Channel channel;
     int fd;
@@ -763,13 +762,13 @@ SetupStdFile(file, type)
  */
 
 Tcl_Channel
-TclpCreateCommandChannel(readFile, writeFile, errorFile, numPids, pidPtr)
-    TclFile readFile;		/* If non-null, gives the file for reading. */
-    TclFile writeFile;		/* If non-null, gives the file for writing. */
-    TclFile errorFile;		/* If non-null, gives the file where errors
+TclpCreateCommandChannel(
+    TclFile readFile,		/* If non-null, gives the file for reading. */
+    TclFile writeFile,		/* If non-null, gives the file for writing. */
+    TclFile errorFile,		/* If non-null, gives the file where errors
 				 * can be read. */
-    int numPids;		/* The number of pids in the pid array. */
-    Tcl_Pid *pidPtr;		/* An array of process identifiers.
+    int numPids,		/* The number of pids in the pid array. */
+    Tcl_Pid *pidPtr)		/* An array of process identifiers.
                                  * Allocated by the caller, freed when
                                  * the channel is closed or the processes
                                  * are detached (in a background exec). */
@@ -841,9 +840,9 @@ TclpCreateCommandChannel(readFile, writeFile, errorFile, numPids, pidPtr)
  */
 
 void
-TclGetAndDetachPids(interp, chan)
-    Tcl_Interp *interp;
-    Tcl_Channel chan;
+TclGetAndDetachPids(
+    Tcl_Interp *interp,
+    Tcl_Channel chan)
 {
     PipeState *pipePtr;
     Tcl_ChannelType *chanTypePtr;
@@ -890,9 +889,9 @@ TclGetAndDetachPids(interp, chan)
 
 	/* ARGSUSED */
 static int
-PipeBlockModeProc(instanceData, mode)
-    ClientData instanceData;		/* Pipe state. */
-    int mode;				/* The mode to set. Can be one of
+PipeBlockModeProc(
+    ClientData instanceData,		/* Pipe state. */
+    int mode)				/* The mode to set. Can be one of
                                          * TCL_MODE_BLOCKING or
                                          * TCL_MODE_NONBLOCKING. */
 {
@@ -977,9 +976,9 @@ PipeBlockModeProc(instanceData, mode)
 
 	/* ARGSUSED */
 static int
-PipeCloseProc(instanceData, interp)
-    ClientData instanceData;	/* The pipe to close. */
-    Tcl_Interp *interp;		/* For error reporting. */
+PipeCloseProc(
+    ClientData instanceData,	/* The pipe to close. */
+    Tcl_Interp *interp)		/* For error reporting. */
 {
     PipeState *pipePtr;
     Tcl_Channel errChan;
@@ -1059,12 +1058,12 @@ PipeCloseProc(instanceData, interp)
  */
 
 static int
-PipeInputProc(instanceData, buf, toRead, errorCodePtr)
-    ClientData instanceData;		/* Pipe state. */
-    char *buf;				/* Where to store data read. */
-    int toRead;				/* How much space is available
+PipeInputProc(
+    ClientData instanceData,		/* Pipe state. */
+    char *buf,				/* Where to store data read. */
+    int toRead,				/* How much space is available
                                          * in the buffer? */
-    int *errorCodePtr;			/* Where to store error code. */
+    int *errorCodePtr)			/* Where to store error code. */
 {
     PipeState *psPtr = (PipeState *) instanceData;
     int bytesRead;			/* How many bytes were actually
@@ -1113,11 +1112,11 @@ PipeInputProc(instanceData, buf, toRead, errorCodePtr)
  */
 
 static int
-PipeOutputProc(instanceData, buf, toWrite, errorCodePtr)
-    ClientData instanceData;		/* Pipe state. */
-    CONST char *buf;			/* The data buffer. */
-    int toWrite;			/* How many bytes to write? */
-    int *errorCodePtr;			/* Where to store error code. */
+PipeOutputProc(
+    ClientData instanceData,		/* Pipe state. */
+    CONST char *buf,			/* The data buffer. */
+    int toWrite,			/* How many bytes to write? */
+    int *errorCodePtr)			/* Where to store error code. */
 {
     PipeState *psPtr = (PipeState *) instanceData;
     int written;
@@ -1159,9 +1158,9 @@ PipeOutputProc(instanceData, buf, toWrite, errorCodePtr)
  */
 
 static void
-PipeWatchProc(instanceData, mask)
-    ClientData instanceData;		/* The pipe state. */
-    int mask;				/* Events of interest; an OR-ed
+PipeWatchProc(
+    ClientData instanceData,		/* The pipe state. */
+    int mask)				/* Events of interest; an OR-ed
                                          * combination of TCL_READABLE,
                                          * TCL_WRITABEL and TCL_EXCEPTION. */
 {
@@ -1209,10 +1208,10 @@ PipeWatchProc(instanceData, mask)
  */
 
 static int
-PipeGetHandleProc(instanceData, direction, handlePtr)
-    ClientData instanceData;	/* The pipe state. */
-    int direction;		/* TCL_READABLE or TCL_WRITABLE */
-    ClientData *handlePtr;	/* Where to store the handle.  */
+PipeGetHandleProc(
+    ClientData instanceData,	/* The pipe state. */
+    int direction,		/* TCL_READABLE or TCL_WRITABLE */
+    ClientData *handlePtr)	/* Where to store the handle.  */
 {
     PipeState *psPtr = (PipeState *) instanceData;
 
@@ -1244,10 +1243,10 @@ PipeGetHandleProc(instanceData, direction, handlePtr)
  */
 
 Tcl_Pid
-Tcl_WaitPid(pid, statPtr, options)
-    Tcl_Pid pid;
-    int *statPtr;
-    int options;
+Tcl_WaitPid(
+    Tcl_Pid pid,
+    int *statPtr,
+    int options)
 {
     int result;
     pid_t real_pid;
@@ -1280,11 +1279,11 @@ Tcl_WaitPid(pid, statPtr, options)
 
 	/* ARGSUSED */
 int
-Tcl_PidObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST *objv;	/* Argument strings. */
+Tcl_PidObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST *objv)	/* Argument strings. */
 {
     Tcl_Channel chan;
     Tcl_ChannelType *chanTypePtr;
@@ -1333,7 +1332,7 @@ Tcl_PidObjCmd(dummy, interp, objc, objv)
  */
 
 void
-TclpFinalizePipes()
+TclpFinalizePipes(void)
 {
 }
 

@@ -180,26 +180,25 @@ Tcl_ObjType tclArraySearchType = {
  *----------------------------------------------------------------------
  */
 Var *
-TclLookupVar(interp, part1, part2, flags, msg, createPart1, createPart2,
-        arrayPtrPtr)
-    Tcl_Interp *interp;		/* Interpreter to use for lookup. */
-    CONST char *part1;	        /* If part2 isn't NULL, this is the name of
+TclLookupVar(
+    Tcl_Interp *interp,		/* Interpreter to use for lookup. */
+    CONST char *part1,	        /* If part2 isn't NULL, this is the name of
 				 * an array. Otherwise, this
 				 * is a full variable name that could
 				 * include a parenthesized array element. */
-    CONST char *part2;		/* Name of element within array, or NULL. */
-    int flags;			/* Only TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
+    CONST char *part2,		/* Name of element within array, or NULL. */
+    int flags,			/* Only TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
 				 * and TCL_LEAVE_ERR_MSG bits matter. */
-    CONST char *msg;			/* Verb to use in error messages, e.g.
+    CONST char *msg,			/* Verb to use in error messages, e.g.
 				 * "read" or "set". Only needed if
 				 * TCL_LEAVE_ERR_MSG is set in flags. */
-    int createPart1;		/* If 1, create hash table entry for part 1
+    int createPart1,		/* If 1, create hash table entry for part 1
 				 * of name, if it doesn't already exist. If
 				 * 0, return error if it doesn't exist. */
-    int createPart2;		/* If 1, create hash table entry for part 2
+    int createPart2,		/* If 1, create hash table entry for part 2
 				 * of name, if it doesn't already exist. If
 				 * 0, return error if it doesn't exist. */
-    Var **arrayPtrPtr;		/* If the name refers to an element of an
+    Var **arrayPtrPtr)		/* If the name refers to an element of an
 				 * array, *arrayPtrPtr gets filled in with
 				 * address of array variable. Otherwise
 				 * this is set to NULL. */
@@ -332,26 +331,25 @@ TclLookupVar(interp, part1, part2, flags, msg, createPart1, createPart2,
  *----------------------------------------------------------------------
  */
 Var *
-TclObjLookupVar(interp, part1Ptr, part2, flags, msg, createPart1, createPart2,
-        arrayPtrPtr)
-    Tcl_Interp *interp;		/* Interpreter to use for lookup. */
-    register Tcl_Obj *part1Ptr;	/* If part2 isn't NULL, this is the name 
+TclObjLookupVar(
+    Tcl_Interp *interp,		/* Interpreter to use for lookup. */
+    register Tcl_Obj *part1Ptr,	/* If part2 isn't NULL, this is the name 
 				 * of an array. Otherwise, this is a full 
 				 * variable name that could include a parenthesized 
 				 * array element. */
-    CONST char *part2;		/* Name of element within array, or NULL. */
-    int flags;		        /* Only TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
+    CONST char *part2,		/* Name of element within array, or NULL. */
+    int flags,		        /* Only TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
 				 * and TCL_LEAVE_ERR_MSG bits matter. */
-    CONST char *msg;		/* Verb to use in error messages, e.g.
+    CONST char *msg,		/* Verb to use in error messages, e.g.
 				 * "read" or "set". Only needed if
 				 * TCL_LEAVE_ERR_MSG is set in flags. */
-    CONST int createPart1;	/* If 1, create hash table entry for part 1
+    CONST int createPart1,	/* If 1, create hash table entry for part 1
 				 * of name, if it doesn't already exist. If
 				 * 0, return error if it doesn't exist. */
-    CONST int createPart2;	/* If 1, create hash table entry for part 2
+    CONST int createPart2,	/* If 1, create hash table entry for part 2
 				 * of name, if it doesn't already exist. If
 				 * 0, return error if it doesn't exist. */
-    Var **arrayPtrPtr;		/* If the name refers to an element of an
+    Var **arrayPtrPtr)		/* If the name refers to an element of an
 				 * array, *arrayPtrPtr gets filled in with
 				 * address of array variable. Otherwise
 				 * this is set to NULL. */
@@ -660,18 +658,18 @@ TclObjLookupVar(interp, part1Ptr, part2, flags, msg, createPart1, createPart2,
  */
 
 Var *
-TclLookupSimpleVar(interp, varName, flags, create, errMsgPtr, indexPtr)
-    Tcl_Interp *interp;		/* Interpreter to use for lookup. */
-    CONST char *varName;        /* This is a simple variable name that could
+TclLookupSimpleVar(
+    Tcl_Interp *interp,		/* Interpreter to use for lookup. */
+    CONST char *varName,        /* This is a simple variable name that could
 				 * representa scalar or an array. */
-    int flags;		        /* Only TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
+    int flags,		        /* Only TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
 				 * LOOKUP_FOR_UPVAR and TCL_LEAVE_ERR_MSG bits 
 				 * matter. */
-    CONST int create;		/* If 1, create hash table entry for varname,
+    CONST int create,		/* If 1, create hash table entry for varname,
 				 * if it doesn't already exist. If 0, return 
 				 * error if it doesn't exist. */
-    CONST char **errMsgPtr;
-    int *indexPtr;
+    CONST char **errMsgPtr,
+    int *indexPtr)
 {    
     Interp *iPtr = (Interp *) interp;
     CallFrame *varFramePtr = iPtr->varFramePtr;
@@ -903,22 +901,22 @@ TclLookupSimpleVar(interp, varName, flags, create, errMsgPtr, indexPtr)
  */
 
 Var *
-TclLookupArrayElement(interp, arrayName, elName, flags, msg, createArray, createElem, arrayPtr)
-    Tcl_Interp *interp;		/* Interpreter to use for lookup. */
-    CONST char *arrayName;	        /* This is the name of the array. */
-    CONST char *elName;		/* Name of element within array. */
-    CONST int flags;		/* Only TCL_LEAVE_ERR_MSG bit matters. */
-    CONST char *msg;			/* Verb to use in error messages, e.g.
+TclLookupArrayElement(
+    Tcl_Interp *interp,		/* Interpreter to use for lookup. */
+    CONST char *arrayName,	        /* This is the name of the array. */
+    CONST char *elName,		/* Name of element within array. */
+    CONST int flags,		/* Only TCL_LEAVE_ERR_MSG bit matters. */
+    CONST char *msg,			/* Verb to use in error messages, e.g.
 				 * "read" or "set". Only needed if
 				 * TCL_LEAVE_ERR_MSG is set in flags. */
-    CONST int createArray;	/* If 1, transform arrayName to be an array
+    CONST int createArray,	/* If 1, transform arrayName to be an array
 				 * if it isn't one yet and the transformation 
 				 * is possible. If 0, return error if it 
 				 * isn't already an array. */
-    CONST int createElem;	/* If 1, create hash table entry for the 
+    CONST int createElem,	/* If 1, create hash table entry for the 
 				 * element, if it doesn't already exist. If
 				 * 0, return error if it doesn't exist. */
-    Var *arrayPtr;	        /* Pointer to the array's Var structure. */
+    Var *arrayPtr)	        /* Pointer to the array's Var structure. */
 {
     Tcl_HashEntry *hPtr;
     int new;
@@ -1008,11 +1006,11 @@ TclLookupArrayElement(interp, arrayName, elName, flags, msg, createArray, create
 
 #undef Tcl_GetVar
 CONST char *
-Tcl_GetVar(interp, varName, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which varName is
+Tcl_GetVar(
+    Tcl_Interp *interp,		/* Command interpreter in which varName is
 				 * to be looked up. */
-    CONST char *varName;	/* Name of a variable in interp. */
-    int flags;			/* OR-ed combination of TCL_GLOBAL_ONLY,
+    CONST char *varName,	/* Name of a variable in interp. */
+    int flags)			/* OR-ed combination of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY or TCL_LEAVE_ERR_MSG
 				 * bits. */
 {
@@ -1043,14 +1041,14 @@ Tcl_GetVar(interp, varName, flags)
  */
 
 CONST char *
-Tcl_GetVar2(interp, part1, part2, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+Tcl_GetVar2(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be looked up. */
-    CONST char *part1;		/* Name of an array (if part2 is non-NULL)
+    CONST char *part1,		/* Name of an array (if part2 is non-NULL)
 				 * or the name of a variable. */
-    CONST char *part2;		/* If non-NULL, gives the name of an element
+    CONST char *part2,		/* If non-NULL, gives the name of an element
 				 * in the array part1. */
-    int flags;			/* OR-ed combination of TCL_GLOBAL_ONLY,
+    int flags)			/* OR-ed combination of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY and TCL_LEAVE_ERR_MSG
                                  * bits. */
 {
@@ -1087,14 +1085,14 @@ Tcl_GetVar2(interp, part1, part2, flags)
  */
 
 Tcl_Obj *
-Tcl_GetVar2Ex(interp, part1, part2, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+Tcl_GetVar2Ex(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be looked up. */
-    CONST char *part1;		/* Name of an array (if part2 is non-NULL)
+    CONST char *part1,		/* Name of an array (if part2 is non-NULL)
 				 * or the name of a variable. */
-    CONST char *part2;		/* If non-NULL, gives the name of an element
+    CONST char *part2,		/* If non-NULL, gives the name of an element
 				 * in the array part1. */
-    int flags;			/* OR-ed combination of TCL_GLOBAL_ONLY,
+    int flags)			/* OR-ed combination of TCL_GLOBAL_ONLY,
 				 * and TCL_LEAVE_ERR_MSG bits. */
 {
     Var *varPtr, *arrayPtr;
@@ -1134,16 +1132,16 @@ Tcl_GetVar2Ex(interp, part1, part2, flags)
  */
 
 Tcl_Obj *
-Tcl_ObjGetVar2(interp, part1Ptr, part2Ptr, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+Tcl_ObjGetVar2(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be looked up. */
-    register Tcl_Obj *part1Ptr;	/* Points to an object holding the name of
+    register Tcl_Obj *part1Ptr,	/* Points to an object holding the name of
 				 * an array (if part2 is non-NULL) or the
 				 * name of a variable. */
-    register Tcl_Obj *part2Ptr;	/* If non-null, points to an object holding
+    register Tcl_Obj *part2Ptr,	/* If non-null, points to an object holding
 				 * the name of an element in the array
 				 * part1Ptr. */
-    int flags;			/* OR-ed combination of TCL_GLOBAL_ONLY and
+    int flags)			/* OR-ed combination of TCL_GLOBAL_ONLY and
 				 * TCL_LEAVE_ERR_MSG bits. */
 {
     Var *varPtr, *arrayPtr;
@@ -1187,17 +1185,17 @@ Tcl_ObjGetVar2(interp, part1Ptr, part2Ptr, flags)
  */
 
 Tcl_Obj *
-TclPtrGetVar(interp, varPtr, arrayPtr, part1, part2, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+TclPtrGetVar(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be looked up. */
-    register Var *varPtr;       /* The variable to be read.*/
-    Var *arrayPtr;              /* NULL for scalar variables, pointer to
+    register Var *varPtr,       /* The variable to be read.*/
+    Var *arrayPtr,              /* NULL for scalar variables, pointer to
 				 * the containing array otherwise. */
-    CONST char *part1;		/* Name of an array (if part2 is non-NULL)
+    CONST char *part1,		/* Name of an array (if part2 is non-NULL)
 				 * or the name of a variable. */
-    CONST char *part2;		/* If non-NULL, gives the name of an element
+    CONST char *part2,		/* If non-NULL, gives the name of an element
 				 * in the array part1. */
-    CONST int flags;		/* OR-ed combination of TCL_GLOBAL_ONLY,
+    CONST int flags)		/* OR-ed combination of TCL_GLOBAL_ONLY,
 				 * and TCL_LEAVE_ERR_MSG bits. */
 {
     Interp *iPtr = (Interp *) interp;
@@ -1267,11 +1265,11 @@ TclPtrGetVar(interp, varPtr, arrayPtr, part1, part2, flags)
 
 	/* ARGSUSED */
 int
-Tcl_SetObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;			/* Not used. */
-    register Tcl_Interp *interp;	/* Current interpreter. */
-    int objc;				/* Number of arguments. */
-    Tcl_Obj *CONST objv[];		/* Argument objects. */
+Tcl_SetObjCmd(
+    ClientData dummy,			/* Not used. */
+    register Tcl_Interp *interp,	/* Current interpreter. */
+    int objc,				/* Number of arguments. */
+    Tcl_Obj *CONST objv[])		/* Argument objects. */
 {
     Tcl_Obj *varValueObj;
 
@@ -1323,12 +1321,12 @@ Tcl_SetObjCmd(dummy, interp, objc, objv)
 
 #undef Tcl_SetVar
 CONST char *
-Tcl_SetVar(interp, varName, newValue, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which varName is
+Tcl_SetVar(
+    Tcl_Interp *interp,		/* Command interpreter in which varName is
 				 * to be looked up. */
-    CONST char *varName;	/* Name of a variable in interp. */
-    CONST char *newValue;	/* New value for varName. */
-    int flags;			/* Various flags that tell how to set value:
+    CONST char *varName,	/* Name of a variable in interp. */
+    CONST char *newValue,	/* New value for varName. */
+    int flags)			/* Various flags that tell how to set value:
 				 * any of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY, TCL_APPEND_VALUE,
 				 * TCL_LIST_ELEMENT, TCL_LEAVE_ERR_MSG. */
@@ -1364,16 +1362,16 @@ Tcl_SetVar(interp, varName, newValue, flags)
  */
 
 CONST char *
-Tcl_SetVar2(interp, part1, part2, newValue, flags)
-    Tcl_Interp *interp;         /* Command interpreter in which variable is
+Tcl_SetVar2(
+    Tcl_Interp *interp,         /* Command interpreter in which variable is
                                  * to be looked up. */
-    CONST char *part1;          /* If part2 is NULL, this is name of scalar
+    CONST char *part1,          /* If part2 is NULL, this is name of scalar
                                  * variable. Otherwise it is the name of
                                  * an array. */
-    CONST char *part2;		/* Name of an element within an array, or
+    CONST char *part2,		/* Name of an element within an array, or
 				 * NULL. */
-    CONST char *newValue;       /* New value for variable. */
-    int flags;                  /* Various flags that tell how to set value:
+    CONST char *newValue,       /* New value for variable. */
+    int flags)                  /* Various flags that tell how to set value:
 				 * any of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY, TCL_APPEND_VALUE,
 				 * TCL_LIST_ELEMENT, or TCL_LEAVE_ERR_MSG */
@@ -1437,15 +1435,15 @@ Tcl_SetVar2(interp, part1, part2, newValue, flags)
  */
 
 Tcl_Obj *
-Tcl_SetVar2Ex(interp, part1, part2, newValuePtr, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+Tcl_SetVar2Ex(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be found. */
-    CONST char *part1;		/* Name of an array (if part2 is non-NULL)
+    CONST char *part1,		/* Name of an array (if part2 is non-NULL)
 				 * or the name of a variable. */
-    CONST char *part2;		/* If non-NULL, gives the name of an element
+    CONST char *part2,		/* If non-NULL, gives the name of an element
 				 * in the array part1. */
-    Tcl_Obj *newValuePtr;	/* New value for variable. */
-    int flags;			/* Various flags that tell how to set value:
+    Tcl_Obj *newValuePtr,	/* New value for variable. */
+    int flags)			/* Various flags that tell how to set value:
 				 * any of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY, TCL_APPEND_VALUE,
 				 * TCL_LIST_ELEMENT or TCL_LEAVE_ERR_MSG. */
@@ -1490,17 +1488,17 @@ Tcl_SetVar2Ex(interp, part1, part2, newValuePtr, flags)
  */
 
 Tcl_Obj *
-Tcl_ObjSetVar2(interp, part1Ptr, part2Ptr, newValuePtr, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+Tcl_ObjSetVar2(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be found. */
-    register Tcl_Obj *part1Ptr;	/* Points to an object holding the name of
+    register Tcl_Obj *part1Ptr,	/* Points to an object holding the name of
 				 * an array (if part2 is non-NULL) or the
 				 * name of a variable. */
-    register Tcl_Obj *part2Ptr;	/* If non-null, points to an object holding
+    register Tcl_Obj *part2Ptr,	/* If non-null, points to an object holding
 				 * the name of an element in the array
 				 * part1Ptr. */
-    Tcl_Obj *newValuePtr;	/* New value for variable. */
-    int flags;			/* Various flags that tell how to set value:
+    Tcl_Obj *newValuePtr,	/* New value for variable. */
+    int flags)			/* Various flags that tell how to set value:
 				 * any of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY, TCL_APPEND_VALUE,
 				 * TCL_LIST_ELEMENT, or TCL_LEAVE_ERR_MSG. */
@@ -1552,17 +1550,17 @@ Tcl_ObjSetVar2(interp, part1Ptr, part2Ptr, newValuePtr, flags)
  */
 
 Tcl_Obj *
-TclPtrSetVar(interp, varPtr, arrayPtr, part1, part2, newValuePtr, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+TclPtrSetVar(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be looked up. */
-    register Var *varPtr;
-    Var *arrayPtr;
-    CONST char *part1;		/* Name of an array (if part2 is non-NULL)
+    register Var *varPtr,
+    Var *arrayPtr,
+    CONST char *part1,		/* Name of an array (if part2 is non-NULL)
 				 * or the name of a variable. */
-    CONST char *part2;		/* If non-NULL, gives the name of an element
+    CONST char *part2,		/* If non-NULL, gives the name of an element
 				 * in the array part1. */
-    Tcl_Obj *newValuePtr;	/* New value for variable. */
-    CONST int flags;		/* OR-ed combination of TCL_GLOBAL_ONLY,
+    Tcl_Obj *newValuePtr,	/* New value for variable. */
+    CONST int flags)		/* OR-ed combination of TCL_GLOBAL_ONLY,
 				 * and TCL_LEAVE_ERR_MSG bits. */
 {
     Interp *iPtr = (Interp *) interp;
@@ -1764,17 +1762,17 @@ TclPtrSetVar(interp, varPtr, arrayPtr, part1, part2, newValuePtr, flags)
  */
 
 Tcl_Obj *
-TclIncrVar2(interp, part1Ptr, part2Ptr, incrAmount, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+TclIncrVar2(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be found. */
-    Tcl_Obj *part1Ptr;		/* Points to an object holding the name of
+    Tcl_Obj *part1Ptr,		/* Points to an object holding the name of
 				 * an array (if part2 is non-NULL) or the
 				 * name of a variable. */
-    Tcl_Obj *part2Ptr;		/* If non-null, points to an object holding
+    Tcl_Obj *part2Ptr,		/* If non-null, points to an object holding
 				 * the name of an element in the array
 				 * part1Ptr. */
-    long incrAmount;		/* Amount to be added to variable. */
-    int flags;                  /* Various flags that tell how to incr value:
+    long incrAmount,		/* Amount to be added to variable. */
+    int flags)                  /* Various flags that tell how to incr value:
 				 * any of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY, TCL_APPEND_VALUE,
 				 * TCL_LIST_ELEMENT, TCL_LEAVE_ERR_MSG. */
@@ -1823,19 +1821,19 @@ TclIncrVar2(interp, part1Ptr, part2Ptr, incrAmount, flags)
  */
 
 Tcl_Obj *
-TclPtrIncrVar(interp, varPtr, arrayPtr, part1, part2, incrAmount, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which variable is
+TclPtrIncrVar(
+    Tcl_Interp *interp,		/* Command interpreter in which variable is
 				 * to be found. */
-    Var *varPtr;
-    Var *arrayPtr;
-    CONST char *part1;		/* Points to an object holding the name of
+    Var *varPtr,
+    Var *arrayPtr,
+    CONST char *part1,		/* Points to an object holding the name of
 				 * an array (if part2 is non-NULL) or the
 				 * name of a variable. */
-    CONST char *part2;		/* If non-null, points to an object holding
+    CONST char *part2,		/* If non-null, points to an object holding
 				 * the name of an element in the array
 				 * part1Ptr. */
-    CONST long incrAmount;	/* Amount to be added to variable. */
-    CONST int flags;            /* Various flags that tell how to incr value:
+    CONST long incrAmount,	/* Amount to be added to variable. */
+    CONST int flags)            /* Various flags that tell how to incr value:
 				 * any of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY, TCL_APPEND_VALUE,
 				 * TCL_LIST_ELEMENT, TCL_LEAVE_ERR_MSG. */
@@ -1922,13 +1920,13 @@ TclPtrIncrVar(interp, varPtr, arrayPtr, part1, part2, incrAmount, flags)
 
 #undef Tcl_UnsetVar
 int
-Tcl_UnsetVar(interp, varName, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which varName is
+Tcl_UnsetVar(
+    Tcl_Interp *interp,		/* Command interpreter in which varName is
 				 * to be looked up. */
-    CONST char *varName;	/* Name of a variable in interp.  May be
+    CONST char *varName,	/* Name of a variable in interp.  May be
 				 * either a scalar name or an array name
 				 * or an element in an array. */
-    int flags;			/* OR-ed combination of any of
+    int flags)			/* OR-ed combination of any of
 				 * TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY or
 				 * TCL_LEAVE_ERR_MSG. */
 {
@@ -1957,12 +1955,12 @@ Tcl_UnsetVar(interp, varName, flags)
  */
 
 int
-Tcl_UnsetVar2(interp, part1, part2, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which varName is
+Tcl_UnsetVar2(
+    Tcl_Interp *interp,		/* Command interpreter in which varName is
 				 * to be looked up. */
-    CONST char *part1;		/* Name of variable or array. */
-    CONST char *part2;		/* Name of element within array or NULL. */
-    int flags;			/* OR-ed combination of any of
+    CONST char *part1,		/* Name of variable or array. */
+    CONST char *part2,		/* Name of element within array or NULL. */
+    int flags)			/* OR-ed combination of any of
 				 * TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
 				 * TCL_LEAVE_ERR_MSG. */
 {
@@ -2002,12 +2000,12 @@ Tcl_UnsetVar2(interp, part1, part2, flags)
  */
 
 int
-TclObjUnsetVar2(interp, part1Ptr, part2, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which varName is
+TclObjUnsetVar2(
+    Tcl_Interp *interp,		/* Command interpreter in which varName is
 				 * to be looked up. */
-    Tcl_Obj *part1Ptr;		/* Name of variable or array. */
-    CONST char *part2;		/* Name of element within array or NULL. */
-    int flags;			/* OR-ed combination of any of
+    Tcl_Obj *part1Ptr,		/* Name of variable or array. */
+    CONST char *part2,		/* Name of element within array or NULL. */
+    int flags)			/* OR-ed combination of any of
 				 * TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
 				 * TCL_LEAVE_ERR_MSG. */
 {
@@ -2090,13 +2088,13 @@ TclObjUnsetVar2(interp, part1Ptr, part2, flags)
  */
 
 static void
-UnsetVarStruct(varPtr, arrayPtr, iPtr, part1, part2, flags)
-    Var *varPtr;
-    Var *arrayPtr;
-    Interp *iPtr;
-    CONST char *part1;
-    CONST char *part2;
-    int flags;
+UnsetVarStruct(
+    Var *varPtr,
+    Var *arrayPtr,
+    Interp *iPtr,
+    CONST char *part1,
+    CONST char *part2,
+    int flags)
 {
     Var dummyVar;
     Var *dummyVarPtr;
@@ -2227,18 +2225,18 @@ UnsetVarStruct(varPtr, arrayPtr, iPtr, part1, part2, flags)
 
 #undef Tcl_TraceVar
 int
-Tcl_TraceVar(interp, varName, flags, proc, clientData)
-    Tcl_Interp *interp;		/* Interpreter in which variable is
+Tcl_TraceVar(
+    Tcl_Interp *interp,		/* Interpreter in which variable is
 				 * to be traced. */
-    CONST char *varName;	/* Name of variable;  may end with "(index)"
+    CONST char *varName,	/* Name of variable;  may end with "(index)"
 				 * to signify an array reference. */
-    int flags;			/* OR-ed collection of bits, including any
+    int flags,			/* OR-ed collection of bits, including any
 				 * of TCL_TRACE_READS, TCL_TRACE_WRITES,
 				 * TCL_TRACE_UNSETS, TCL_GLOBAL_ONLY, and
 				 * TCL_NAMESPACE_ONLY. */
-    Tcl_VarTraceProc *proc;	/* Procedure to call when specified ops are
+    Tcl_VarTraceProc *proc,	/* Procedure to call when specified ops are
 				 * invoked upon varName. */
-    ClientData clientData;	/* Arbitrary argument to pass to proc. */
+    ClientData clientData)	/* Arbitrary argument to pass to proc. */
 {
     return Tcl_TraceVar2(interp, varName, (char *) NULL, 
 	    flags, proc, clientData);
@@ -2266,20 +2264,20 @@ Tcl_TraceVar(interp, varName, flags, proc, clientData)
  */
 
 int
-Tcl_TraceVar2(interp, part1, part2, flags, proc, clientData)
-    Tcl_Interp *interp;		/* Interpreter in which variable is
+Tcl_TraceVar2(
+    Tcl_Interp *interp,		/* Interpreter in which variable is
 				 * to be traced. */
-    CONST char *part1;		/* Name of scalar variable or array. */
-    CONST char *part2;		/* Name of element within array;  NULL means
+    CONST char *part1,		/* Name of scalar variable or array. */
+    CONST char *part2,		/* Name of element within array;  NULL means
 				 * trace applies to scalar variable or array
 				 * as-a-whole. */
-    int flags;			/* OR-ed collection of bits, including any
+    int flags,			/* OR-ed collection of bits, including any
 				 * of TCL_TRACE_READS, TCL_TRACE_WRITES,
 				 * TCL_TRACE_UNSETS, TCL_GLOBAL_ONLY,
 				 * and TCL_NAMESPACE_ONLY. */
-    Tcl_VarTraceProc *proc;	/* Procedure to call when specified ops are
+    Tcl_VarTraceProc *proc,	/* Procedure to call when specified ops are
 				 * invoked upon varName. */
-    ClientData clientData;	/* Arbitrary argument to pass to proc. */
+    ClientData clientData)	/* Arbitrary argument to pass to proc. */
 {
     Var *varPtr, *arrayPtr;
     register VarTrace *tracePtr;
@@ -2346,17 +2344,17 @@ Tcl_TraceVar2(interp, part1, part2, flags, proc, clientData)
 
 #undef Tcl_UntraceVar
 void
-Tcl_UntraceVar(interp, varName, flags, proc, clientData)
-    Tcl_Interp *interp;		/* Interpreter containing variable. */
-    CONST char *varName;	/* Name of variable; may end with "(index)"
+Tcl_UntraceVar(
+    Tcl_Interp *interp,		/* Interpreter containing variable. */
+    CONST char *varName,	/* Name of variable; may end with "(index)"
 				 * to signify an array reference. */
-    int flags;			/* OR-ed collection of bits describing
+    int flags,			/* OR-ed collection of bits describing
 				 * current trace, including any of
 				 * TCL_TRACE_READS, TCL_TRACE_WRITES,
 				 * TCL_TRACE_UNSETS, TCL_GLOBAL_ONLY
 				 * and TCL_NAMESPACE_ONLY. */
-    Tcl_VarTraceProc *proc;	/* Procedure assocated with trace. */
-    ClientData clientData;	/* Arbitrary argument to pass to proc. */
+    Tcl_VarTraceProc *proc,	/* Procedure assocated with trace. */
+    ClientData clientData)	/* Arbitrary argument to pass to proc. */
 {
     Tcl_UntraceVar2(interp, varName, (char *) NULL, flags, proc, clientData);
 }
@@ -2380,19 +2378,19 @@ Tcl_UntraceVar(interp, varName, flags, proc, clientData)
  */
 
 void
-Tcl_UntraceVar2(interp, part1, part2, flags, proc, clientData)
-    Tcl_Interp *interp;		/* Interpreter containing variable. */
-    CONST char *part1;		/* Name of variable or array. */
-    CONST char *part2;		/* Name of element within array;  NULL means
+Tcl_UntraceVar2(
+    Tcl_Interp *interp,		/* Interpreter containing variable. */
+    CONST char *part1,		/* Name of variable or array. */
+    CONST char *part2,		/* Name of element within array;  NULL means
 				 * trace applies to scalar variable or array
 				 * as-a-whole. */
-    int flags;			/* OR-ed collection of bits describing
+    int flags,			/* OR-ed collection of bits describing
 				 * current trace, including any of
 				 * TCL_TRACE_READS, TCL_TRACE_WRITES,
 				 * TCL_TRACE_UNSETS, TCL_GLOBAL_ONLY,
 				 * and TCL_NAMESPACE_ONLY. */
-    Tcl_VarTraceProc *proc;	/* Procedure assocated with trace. */
-    ClientData clientData;	/* Arbitrary argument to pass to proc. */
+    Tcl_VarTraceProc *proc,	/* Procedure assocated with trace. */
+    ClientData clientData)	/* Arbitrary argument to pass to proc. */
 {
     register VarTrace *tracePtr;
     VarTrace *prevPtr;
@@ -2492,14 +2490,14 @@ Tcl_UntraceVar2(interp, part1, part2, flags, proc, clientData)
 
 #undef Tcl_VarTraceInfo
 ClientData
-Tcl_VarTraceInfo(interp, varName, flags, proc, prevClientData)
-    Tcl_Interp *interp;		/* Interpreter containing variable. */
-    CONST char *varName;	/* Name of variable;  may end with "(index)"
+Tcl_VarTraceInfo(
+    Tcl_Interp *interp,		/* Interpreter containing variable. */
+    CONST char *varName,	/* Name of variable;  may end with "(index)"
 				 * to signify an array reference. */
-    int flags;			/* OR-ed combo or TCL_GLOBAL_ONLY,
+    int flags,			/* OR-ed combo or TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY (can be 0). */
-    Tcl_VarTraceProc *proc;	/* Procedure assocated with trace. */
-    ClientData prevClientData;	/* If non-NULL, gives last value returned
+    Tcl_VarTraceProc *proc,	/* Procedure assocated with trace. */
+    ClientData prevClientData)	/* If non-NULL, gives last value returned
 				 * by this procedure, so this call will
 				 * return the next trace after that one.
 				 * If NULL, this call will return the
@@ -2527,16 +2525,16 @@ Tcl_VarTraceInfo(interp, varName, flags, proc, prevClientData)
  */
 
 ClientData
-Tcl_VarTraceInfo2(interp, part1, part2, flags, proc, prevClientData)
-    Tcl_Interp *interp;		/* Interpreter containing variable. */
-    CONST char *part1;		/* Name of variable or array. */
-    CONST char *part2;		/* Name of element within array;  NULL means
+Tcl_VarTraceInfo2(
+    Tcl_Interp *interp,		/* Interpreter containing variable. */
+    CONST char *part1,		/* Name of variable or array. */
+    CONST char *part2,		/* Name of element within array;  NULL means
 				 * trace applies to scalar variable or array
 				 * as-a-whole. */
-    int flags;			/* OR-ed combination of TCL_GLOBAL_ONLY,
+    int flags,			/* OR-ed combination of TCL_GLOBAL_ONLY,
 				 * TCL_NAMESPACE_ONLY. */
-    Tcl_VarTraceProc *proc;	/* Procedure assocated with trace. */
-    ClientData prevClientData;	/* If non-NULL, gives last value returned
+    Tcl_VarTraceProc *proc,	/* Procedure assocated with trace. */
+    ClientData prevClientData)	/* If non-NULL, gives last value returned
 				 * by this procedure, so this call will
 				 * return the next trace after that one.
 				 * If NULL, this call will return the
@@ -2594,11 +2592,11 @@ Tcl_VarTraceInfo2(interp, part1, part2, flags, proc, prevClientData)
 
 	/* ARGSUSED */
 int
-Tcl_UnsetObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_UnsetObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     register int i, flags = TCL_LEAVE_ERR_MSG;
     register char *name;
@@ -2664,11 +2662,11 @@ Tcl_UnsetObjCmd(dummy, interp, objc, objv)
 
 	/* ARGSUSED */
 int
-Tcl_AppendObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_AppendObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Var *varPtr, *arrayPtr;
     char *part1;
@@ -2734,11 +2732,11 @@ Tcl_AppendObjCmd(dummy, interp, objc, objv)
 
 	/* ARGSUSED */
 int
-Tcl_LappendObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_LappendObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Obj *varValuePtr, *newValuePtr;
     register List *listRepPtr;
@@ -2918,11 +2916,11 @@ Tcl_LappendObjCmd(dummy, interp, objc, objv)
 
 	/* ARGSUSED */
 int
-Tcl_ArrayObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_ArrayObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     /*
      * The list of constants below should match the arrayOptions string array
@@ -3431,10 +3429,10 @@ Tcl_ArrayObjCmd(dummy, interp, objc, objv)
  */
 
 int
-TclArraySet(interp, arrayNameObj, arrayElemObj)
-    Tcl_Interp *interp;		/* Current interpreter. */
-    Tcl_Obj *arrayNameObj;	/* The array name. */
-    Tcl_Obj *arrayElemObj;	/* The array elements list.  If this is
+TclArraySet(
+    Tcl_Interp *interp,		/* Current interpreter. */
+    Tcl_Obj *arrayNameObj,	/* The array name. */
+    Tcl_Obj *arrayElemObj)	/* The array elements list.  If this is
 				 * NULL, create an empty array. */
 {
     Var *varPtr, *arrayPtr;
@@ -3553,20 +3551,20 @@ TclArraySet(interp, arrayNameObj, arrayElemObj)
  */
 
 static int
-ObjMakeUpvar(interp, framePtr, otherP1Ptr, otherP2, otherFlags, myName, myFlags, index)
-    Tcl_Interp *interp;		/* Interpreter containing variables. Used
+ObjMakeUpvar(
+    Tcl_Interp *interp,		/* Interpreter containing variables. Used
 			         * for error messages, too. */
-    CallFrame *framePtr;	/* Call frame containing "other" variable.
+    CallFrame *framePtr,	/* Call frame containing "other" variable.
 				 * NULL means use global :: context. */
-    Tcl_Obj *otherP1Ptr;
-    CONST char *otherP2;	/* Two-part name of variable in framePtr. */
-    CONST int otherFlags;	/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
+    Tcl_Obj *otherP1Ptr,
+    CONST char *otherP2,	/* Two-part name of variable in framePtr. */
+    CONST int otherFlags,	/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
 				 * indicates scope of "other" variable. */
-    CONST char *myName;		/* Name of variable which will refer to
+    CONST char *myName,		/* Name of variable which will refer to
 				 * otherP1/otherP2. Must be a scalar. */
-    int myFlags;		/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
+    int myFlags,		/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
 				 * indicates scope of myName. */
-    int index;                  /* If the variable to be linked is an indexed
+    int index)                  /* If the variable to be linked is an indexed
 				 * scalar, this is its index. Otherwise, -1. */
 {
     Interp *iPtr = (Interp *) interp;
@@ -3698,16 +3696,16 @@ ObjMakeUpvar(interp, framePtr, otherP1Ptr, otherP2, otherFlags, myName, myFlags,
 
 #undef Tcl_UpVar
 int
-Tcl_UpVar(interp, frameName, varName, localName, flags)
-    Tcl_Interp *interp;		/* Command interpreter in which varName is
+Tcl_UpVar(
+    Tcl_Interp *interp,		/* Command interpreter in which varName is
 				 * to be looked up. */
-    CONST char *frameName;	/* Name of the frame containing the source
+    CONST char *frameName,	/* Name of the frame containing the source
 				 * variable, such as "1" or "#0". */
-    CONST char *varName;	/* Name of a variable in interp to link to.
+    CONST char *varName,	/* Name of a variable in interp to link to.
 				 * May be either a scalar name or an
 				 * element in an array. */
-    CONST char *localName;	/* Name of link variable. */
-    int flags;			/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
+    CONST char *localName,	/* Name of link variable. */
+    int flags)			/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
 				 * indicates scope of localName. */
 {
     return Tcl_UpVar2(interp, frameName, varName, NULL, localName, flags);
@@ -3735,16 +3733,16 @@ Tcl_UpVar(interp, frameName, varName, localName, flags)
  */
 
 int
-Tcl_UpVar2(interp, frameName, part1, part2, localName, flags)
-    Tcl_Interp *interp;		/* Interpreter containing variables.  Used
+Tcl_UpVar2(
+    Tcl_Interp *interp,		/* Interpreter containing variables.  Used
 				 * for error messages too. */
-    CONST char *frameName;	/* Name of the frame containing the source
+    CONST char *frameName,	/* Name of the frame containing the source
 				 * variable, such as "1" or "#0". */
-    CONST char *part1;
-    CONST char *part2;		/* Two parts of source variable name to
+    CONST char *part1,
+    CONST char *part2,		/* Two parts of source variable name to
 				 * link to. */
-    CONST char *localName;	/* Name of link variable. */
-    int flags;			/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
+    CONST char *localName,	/* Name of link variable. */
+    int flags)			/* 0, TCL_GLOBAL_ONLY or TCL_NAMESPACE_ONLY:
 				 * indicates scope of localName. */
 {
     int result;
@@ -3784,11 +3782,11 @@ Tcl_UpVar2(interp, frameName, part1, part2, localName, flags)
  */
 
 void
-Tcl_GetVariableFullName(interp, variable, objPtr)
-    Tcl_Interp *interp;	        /* Interpreter containing the variable. */
-    Tcl_Var variable;		/* Token for the variable returned by a
+Tcl_GetVariableFullName(
+    Tcl_Interp *interp,	        /* Interpreter containing the variable. */
+    Tcl_Var variable,		/* Token for the variable returned by a
 				 * previous call to Tcl_FindNamespaceVar. */
-    Tcl_Obj *objPtr;		/* Points to the object onto which the
+    Tcl_Obj *objPtr)		/* Points to the object onto which the
 				 * variable's full name is appended. */
 {
     Interp *iPtr = (Interp *) interp;
@@ -3836,11 +3834,11 @@ Tcl_GetVariableFullName(interp, variable, objPtr)
  */
 
 int
-Tcl_GlobalObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_GlobalObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Interp *iPtr = (Interp *) interp;
     register Tcl_Obj *objPtr;
@@ -3936,11 +3934,11 @@ Tcl_GlobalObjCmd(dummy, interp, objc, objv)
  */
 
 int
-Tcl_VariableObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_VariableObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Interp *iPtr = (Interp *) interp;
     char *varName, *tail, *cp;
@@ -4065,11 +4063,11 @@ Tcl_VariableObjCmd(dummy, interp, objc, objv)
 
 	/* ARGSUSED */
 int
-Tcl_UpvarObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_UpvarObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     CallFrame *framePtr;
     char *frameSpec, *localName;
@@ -4134,10 +4132,10 @@ Tcl_UpvarObjCmd(dummy, interp, objc, objv)
  */
 
 static void
-DisposeTraceResult(flags, result)
-    int flags;			/* Indicates type of result to determine
+DisposeTraceResult(
+    int flags,			/* Indicates type of result to determine
 				 * proper disposal method */
-    char *result;		/* The result returned from a trace
+    char *result)		/* The result returned from a trace
 				 * procedure to be disposed */
 {
     if (flags & TCL_TRACE_RESULT_DYNAMIC) {
@@ -4172,20 +4170,20 @@ DisposeTraceResult(flags, result)
  */
 
 static int
-CallVarTraces(iPtr, arrayPtr, varPtr, part1, part2, flags, leaveErrMsg)
-    Interp *iPtr;		/* Interpreter containing variable. */
-    register Var *arrayPtr;	/* Pointer to array variable that contains
+CallVarTraces(
+    Interp *iPtr,		/* Interpreter containing variable. */
+    register Var *arrayPtr,	/* Pointer to array variable that contains
 				 * the variable, or NULL if the variable
 				 * isn't an element of an array. */
-    Var *varPtr;		/* Variable whose traces are to be
+    Var *varPtr,		/* Variable whose traces are to be
 				 * invoked. */
-    CONST char *part1;
-    CONST char *part2;		/* Variable's two-part name. */
-    int flags;			/* Flags passed to trace procedures:
+    CONST char *part1,
+    CONST char *part2,		/* Variable's two-part name. */
+    int flags,			/* Flags passed to trace procedures:
 				 * indicates what's happening to variable,
 				 * plus other stuff like TCL_GLOBAL_ONLY,
 				 * or TCL_NAMESPACE_ONLY. */
-    CONST int leaveErrMsg;	/* If true, and one of the traces indicates an
+    CONST int leaveErrMsg)	/* If true, and one of the traces indicates an
 				 * error, then leave an error message and stack
 				 * trace information in *iPTr. */
 {
@@ -4392,7 +4390,7 @@ CallVarTraces(iPtr, arrayPtr, varPtr, part1, part2, flags, leaveErrMsg)
  */
 
 static Var *
-NewVar()
+NewVar(void)
 {
     register Var *varPtr;
 
@@ -4430,9 +4428,9 @@ NewVar()
  */
 
 static int
-SetArraySearchObj(interp, objPtr)
-    Tcl_Interp *interp;
-    Tcl_Obj *objPtr;
+SetArraySearchObj(
+    Tcl_Interp *interp,
+    Tcl_Obj *objPtr)
 {
     char *string;
     char *end;
@@ -4495,12 +4493,12 @@ SetArraySearchObj(interp, objPtr)
  */
 
 static ArraySearch *
-ParseSearchId(interp, varPtr, varName, handleObj)
-    Tcl_Interp *interp;		/* Interpreter containing variable. */
-    CONST Var *varPtr;		/* Array variable search is for. */
-    CONST char *varName;	/* Name of array variable that search is
+ParseSearchId(
+    Tcl_Interp *interp,		/* Interpreter containing variable. */
+    CONST Var *varPtr,		/* Array variable search is for. */
+    CONST char *varName,	/* Name of array variable that search is
 				 * supposed to be for. */
-    Tcl_Obj *handleObj;		/* Object containing id of search. Must have
+    Tcl_Obj *handleObj)		/* Object containing id of search. Must have
 				 * form "search-num-var" where "num" is a
 				 * decimal number and "var" is a variable
 				 * name. */
@@ -4572,8 +4570,8 @@ ParseSearchId(interp, varPtr, varName, handleObj)
  */
 
 static void
-DeleteSearches(arrayVarPtr)
-    register Var *arrayVarPtr;		/* Variable whose searches are
+DeleteSearches(
+    register Var *arrayVarPtr)		/* Variable whose searches are
 					 * to be deleted. */
 {
     ArraySearch *searchPtr;
@@ -4604,8 +4602,8 @@ DeleteSearches(arrayVarPtr)
  */
 
 void
-TclDeleteNamespaceVars(nsPtr)
-    Namespace *nsPtr;
+TclDeleteNamespaceVars(
+    Namespace *nsPtr)
 {
     Tcl_HashTable *tablePtr = &nsPtr->varTable;
     Tcl_Interp *interp = nsPtr->interp;
@@ -4675,9 +4673,9 @@ TclDeleteNamespaceVars(nsPtr)
  */
 
 void
-TclDeleteVars(iPtr, tablePtr)
-    Interp *iPtr;		/* Interpreter to which variables belong. */
-    Tcl_HashTable *tablePtr;	/* Hash table containing variables to
+TclDeleteVars(
+    Interp *iPtr,		/* Interpreter to which variables belong. */
+    Tcl_HashTable *tablePtr)	/* Hash table containing variables to
 				 * delete. */
 {
     Tcl_Interp *interp = (Tcl_Interp *) iPtr;
@@ -4823,9 +4821,9 @@ TclDeleteVars(iPtr, tablePtr)
  */
 
 void
-TclDeleteCompiledLocalVars(iPtr, framePtr)
-    Interp *iPtr;		/* Interpreter to which variables belong. */
-    CallFrame *framePtr;	/* Procedure call frame containing
+TclDeleteCompiledLocalVars(
+    Interp *iPtr,		/* Interpreter to which variables belong. */
+    CallFrame *framePtr)	/* Procedure call frame containing
 				 * compiler-assigned local variables to
 				 * delete. */
 {
@@ -4927,12 +4925,12 @@ TclDeleteCompiledLocalVars(iPtr, framePtr)
  */
 
 static void
-DeleteArray(iPtr, arrayName, varPtr, flags)
-    Interp *iPtr;			/* Interpreter containing array. */
-    CONST char *arrayName;	        /* Name of array (used for trace
+DeleteArray(
+    Interp *iPtr,			/* Interpreter containing array. */
+    CONST char *arrayName,	        /* Name of array (used for trace
 					 * callbacks). */
-    Var *varPtr;			/* Pointer to variable structure. */
-    int flags;				/* Flags to pass to CallVarTraces:
+    Var *varPtr,			/* Pointer to variable structure. */
+    int flags)				/* Flags to pass to CallVarTraces:
 					 * TCL_TRACE_UNSETS and sometimes
 					 * TCL_NAMESPACE_ONLY, or
 					 * TCL_GLOBAL_ONLY. */
@@ -5016,10 +5014,10 @@ DeleteArray(iPtr, arrayName, varPtr, flags)
  */
 
 static void
-CleanupVar(varPtr, arrayPtr)
-    Var *varPtr;		/* Pointer to variable that may be a
+CleanupVar(
+    Var *varPtr,		/* Pointer to variable that may be a
 				 * candidate for being expunged. */
-    Var *arrayPtr;		/* Array that contains the variable, or
+    Var *arrayPtr)		/* Array that contains the variable, or
 				 * NULL if this variable isn't an array
 				 * element. */
 {
@@ -5062,13 +5060,13 @@ CleanupVar(varPtr, arrayPtr)
  */
 
 static void
-VarErrMsg(interp, part1, part2, operation, reason)
-    Tcl_Interp *interp;         /* Interpreter in which to record message. */
-    CONST char *part1;
-    CONST char *part2;		/* Variable's two-part name. */
-    CONST char *operation;      /* String describing operation that failed,
+VarErrMsg(
+    Tcl_Interp *interp,         /* Interpreter in which to record message. */
+    CONST char *part1,
+    CONST char *part2,		/* Variable's two-part name. */
+    CONST char *operation,      /* String describing operation that failed,
                                  * e.g. "read", "set", or "unset". */
-    CONST char *reason;         /* String describing why operation failed. */
+    CONST char *reason)         /* String describing why operation failed. */
 {
     Tcl_ResetResult(interp);
     Tcl_AppendResult(interp, "can't ", operation, " \"", part1,
@@ -5098,9 +5096,9 @@ VarErrMsg(interp, part1, part2, operation, reason)
  */
 
 Var *
-TclVarTraceExists(interp, varName)
-    Tcl_Interp *interp;		/* The interpreter */
-    CONST char *varName;	/* The variable name */
+TclVarTraceExists(
+    Tcl_Interp *interp,		/* The interpreter */
+    CONST char *varName)	/* The variable name */
 {
     Var *varPtr;
     Var *arrayPtr;
@@ -5158,8 +5156,8 @@ TclVarTraceExists(interp, varName)
 */
 
 static void 
-FreeLocalVarName(objPtr)
-    Tcl_Obj *objPtr;
+FreeLocalVarName(
+    Tcl_Obj *objPtr)
 {
     register Proc *procPtr = (Proc *) objPtr->internalRep.twoPtrValue.ptr1;
     procPtr->refCount--;
@@ -5169,9 +5167,9 @@ FreeLocalVarName(objPtr)
 }
 
 static void
-DupLocalVarName(srcPtr, dupPtr)
-    Tcl_Obj *srcPtr;
-    Tcl_Obj *dupPtr;
+DupLocalVarName(
+    Tcl_Obj *srcPtr,
+    Tcl_Obj *dupPtr)
 {
     register Proc *procPtr = (Proc *) srcPtr->internalRep.twoPtrValue.ptr1;
 
@@ -5182,8 +5180,8 @@ DupLocalVarName(srcPtr, dupPtr)
 }
 
 static void
-UpdateLocalVarName(objPtr)
-    Tcl_Obj *objPtr;
+UpdateLocalVarName(
+    Tcl_Obj *objPtr)
 {
     Proc *procPtr = (Proc *) objPtr->internalRep.twoPtrValue.ptr1;
     unsigned int index = PTR2UINT(objPtr->internalRep.twoPtrValue.ptr2);
@@ -5222,8 +5220,8 @@ UpdateLocalVarName(objPtr)
 */
 
 static void 
-FreeNsVarName(objPtr)
-    Tcl_Obj *objPtr;
+FreeNsVarName(
+    Tcl_Obj *objPtr)
 {
     register Var *varPtr = (Var *) objPtr->internalRep.twoPtrValue.ptr2;
 
@@ -5241,9 +5239,9 @@ FreeNsVarName(objPtr)
 }
 
 static void
-DupNsVarName(srcPtr, dupPtr)
-    Tcl_Obj *srcPtr;
-    Tcl_Obj *dupPtr;
+DupNsVarName(
+    Tcl_Obj *srcPtr,
+    Tcl_Obj *dupPtr)
 {
     Namespace *nsPtr = (Namespace *) srcPtr->internalRep.twoPtrValue.ptr1;
     register Var *varPtr = (Var *) srcPtr->internalRep.twoPtrValue.ptr2;
@@ -5266,8 +5264,8 @@ DupNsVarName(srcPtr, dupPtr)
  */
 
 static void 
-FreeParsedVarName(objPtr)
-    Tcl_Obj *objPtr;
+FreeParsedVarName(
+    Tcl_Obj *objPtr)
 {
     register Tcl_Obj *arrayPtr =
 	    (Tcl_Obj *) objPtr->internalRep.twoPtrValue.ptr1;
@@ -5280,9 +5278,9 @@ FreeParsedVarName(objPtr)
 }
 
 static void
-DupParsedVarName(srcPtr, dupPtr)
-    Tcl_Obj *srcPtr;
-    Tcl_Obj *dupPtr;
+DupParsedVarName(
+    Tcl_Obj *srcPtr,
+    Tcl_Obj *dupPtr)
 {
     register Tcl_Obj *arrayPtr =
 	    (Tcl_Obj *) srcPtr->internalRep.twoPtrValue.ptr1;
@@ -5305,8 +5303,8 @@ DupParsedVarName(srcPtr, dupPtr)
 }
 
 static void
-UpdateParsedVarName(objPtr)
-    Tcl_Obj *objPtr;
+UpdateParsedVarName(
+    Tcl_Obj *objPtr)
 {
     Tcl_Obj *arrayPtr = (Tcl_Obj *) objPtr->internalRep.twoPtrValue.ptr1;
     char *part2 = (char *) objPtr->internalRep.twoPtrValue.ptr2;

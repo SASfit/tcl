@@ -236,7 +236,7 @@ long tclMacOSXDarwinRelease = 0;
  */
 
 void
-TclpInitPlatform()
+TclpInitPlatform(void)
 {
     tclPlatform = TCL_PLATFORM_UNIX;
 
@@ -339,8 +339,8 @@ TclpInitPlatform()
  */
 
 int
-TclpInitLibraryPath(path)
-CONST char *path;		/* Path to the executable in native 
+TclpInitLibraryPath(
+CONST char *path)		/* Path to the executable in native 
 				 * multi-byte encoding. */
 {
 #define LIBRARY_SIZE	    32
@@ -570,7 +570,7 @@ CONST char *path;		/* Path to the executable in native
  */
 
 void
-TclpSetInitialEncodings()
+TclpSetInitialEncodings(void)
 {
 	CONST char *encoding = NULL;
 	int i, setSysEncCode = TCL_ERROR;
@@ -816,8 +816,8 @@ TclpSetInitialEncodings()
  */
 
 void
-TclpSetVariables(interp)
-    Tcl_Interp *interp;
+TclpSetVariables(
+    Tcl_Interp *interp)
 {
 #ifdef __CYGWIN__
     SYSTEM_INFO sysInfo;
@@ -1022,10 +1022,10 @@ TclpSetVariables(interp)
  */
 
 int
-TclpFindVariable(name, lengthPtr)
-    CONST char *name;		/* Name of desired environment variable
+TclpFindVariable(
+    CONST char *name,		/* Name of desired environment variable
 				 * (native). */
-    int *lengthPtr;		/* Used to return length of name (for
+    int *lengthPtr)		/* Used to return length of name (for
 				 * successful searches) or number of non-NULL
 				 * entries in environ (for unsuccessful
 				 * searches). */
@@ -1078,8 +1078,8 @@ TclpFindVariable(name, lengthPtr)
  */
 
 int
-Tcl_Init(interp)
-    Tcl_Interp *interp;		/* Interpreter to initialize. */
+Tcl_Init(
+    Tcl_Interp *interp)		/* Interpreter to initialize. */
 {
     Tcl_Obj *pathPtr;
 
@@ -1118,8 +1118,8 @@ Tcl_Init(interp)
  */
 
 void
-Tcl_SourceRCFile(interp)
-    Tcl_Interp *interp;		/* Interpreter to source rc file into. */
+Tcl_SourceRCFile(
+    Tcl_Interp *interp)		/* Interpreter to source rc file into. */
 {
     Tcl_DString temp;
     CONST char *fileName;
@@ -1179,7 +1179,7 @@ Tcl_SourceRCFile(interp)
  */
 
 int
-TclpCheckStackSpace()
+TclpCheckStackSpace(void)
 {
     /*
      * This function is unimplemented on Unix platforms.

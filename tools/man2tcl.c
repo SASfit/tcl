@@ -88,9 +88,9 @@ static void		QuoteText(char *string, int count);
  */
 
 int
-main(argc, argv)
-    int argc;			/* Number of command-line arguments. */
-    char **argv;		/* Values of command-line arguments. */
+main(
+    int argc,			/* Number of command-line arguments. */
+    char **argv)		/* Values of command-line arguments. */
 {
     FILE *f;
 #define MAX_LINE_SIZE 1000
@@ -189,8 +189,8 @@ main(argc, argv)
  */
 
 static void
-DoMacro(line)
-    char *line;			/* The line of text that contains the
+DoMacro(
+    char *line)			/* The line of text that contains the
 				 * macro invocation. */
 {
     char *p, *end;
@@ -281,8 +281,8 @@ DoMacro(line)
  */
 
 static void
-DoText(line)
-    char *line;			/* The line of text. */
+DoText(
+    char *line)			/* The line of text. */
 {
     char *p, *end;
 
@@ -391,9 +391,9 @@ DoText(line)
  */
 
 static void
-QuoteText(string, count)
-    char *string;		/* The line of text. */
-    int count;			/* Number of characters to write from string. */
+QuoteText(
+    char *string,		/* The line of text. */
+    int count)			/* Number of characters to write from string. */
 {
     if (count == 0) {
 	if (writeOutput) {

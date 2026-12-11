@@ -245,7 +245,7 @@ static Tcl_ChannelType pipeChannelType = {
  */
 
 static void
-PipeInit()
+PipeInit(void)
 {
     ThreadSpecificData *tsdPtr;
 
@@ -289,7 +289,7 @@ PipeInit()
  */
 
 void
-TclpFinalizePipes()
+TclpFinalizePipes(void)
 {    
     ThreadSpecificData *tsdPtr;
 
@@ -471,8 +471,8 @@ TclWinMakeFile(
  */
 
 static int
-TempFileName(name)
-    WCHAR name[MAX_PATH];	/* Buffer in which name for temporary 
+TempFileName(
+    WCHAR name[MAX_PATH])	/* Buffer in which name for temporary 
 				 * file gets stored. */
 {
     TCHAR *prefix;
@@ -512,9 +512,9 @@ TempFileName(name)
  */
 
 TclFile
-TclpMakeFile(channel, direction)
-    Tcl_Channel channel;	/* Channel to get file from. */
-    int direction;		/* Either TCL_READABLE or TCL_WRITABLE. */
+TclpMakeFile(
+    Tcl_Channel channel,	/* Channel to get file from. */
+    int direction)		/* Either TCL_READABLE or TCL_WRITABLE. */
 {
     HANDLE handle;
 
@@ -544,9 +544,9 @@ TclpMakeFile(channel, direction)
  */
 
 TclFile
-TclpOpenFile(path, mode)
-    CONST char *path;		/* The name of the file to open. */
-    int mode;			/* In what mode to open the file? */
+TclpOpenFile(
+    CONST char *path,		/* The name of the file to open. */
+    int mode)			/* In what mode to open the file? */
 {
     HANDLE handle;
     DWORD accessMode, createMode, shareMode, flags;
@@ -665,8 +665,8 @@ TclpOpenFile(path, mode)
  */
 
 TclFile
-TclpCreateTempFile(contents)
-    CONST char *contents;	/* String to write into temp file, or NULL. */
+TclpCreateTempFile(
+    CONST char *contents)	/* String to write into temp file, or NULL. */
 {
     WCHAR name[MAX_PATH];
     CONST char *native;
@@ -756,7 +756,7 @@ TclpCreateTempFile(contents)
  */
 
 Tcl_Obj* 
-TclpTempFileName()
+TclpTempFileName(void)
 {
     WCHAR fileName[MAX_PATH];
 
@@ -1301,7 +1301,7 @@ TclpCreateProcess(
  */
 
 static BOOL
-HasConsole()
+HasConsole(void)
 {
     HANDLE handle;
     
@@ -1353,10 +1353,10 @@ HasConsole()
  */
 
 static int
-ApplicationType(interp, originalName, fullName)
-    Tcl_Interp *interp;		/* Interp, for error message. */
-    const char *originalName;	/* Name of the application to find. */
-    char fullName[];		/* Filled with complete path to 
+ApplicationType(
+    Tcl_Interp *interp,		/* Interp, for error message. */
+    const char *originalName,	/* Name of the application to find. */
+    char fullName[])		/* Filled with complete path to 
 				 * application. */
 {
     int applType, i, nameLen, found;
@@ -2611,9 +2611,9 @@ Tcl_WaitPid(
  */
 
 void
-TclWinAddProcess(hProcess, id)
-    HANDLE hProcess;           /* Handle to process */
-    DWORD id;                  /* Global process identifier */
+TclWinAddProcess(
+    HANDLE hProcess,           /* Handle to process */
+    DWORD id)                  /* Global process identifier */
 {
     ProcInfo *procPtr = (ProcInfo *) ckalloc(sizeof(ProcInfo));
 
@@ -3036,9 +3036,9 @@ PipeWriterThread(LPVOID arg)
  */
 
 static void
-PipeThreadActionProc (instanceData, action)
-     ClientData instanceData;
-     int action;
+PipeThreadActionProc(
+     ClientData instanceData,
+     int action)
 {
     PipeInfo *infoPtr = (PipeInfo *) instanceData;
 

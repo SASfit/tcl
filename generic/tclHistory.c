@@ -37,11 +37,11 @@
  */
 
 int
-Tcl_RecordAndEval(interp, cmd, flags)
-    Tcl_Interp *interp;		/* Token for interpreter in which command
+Tcl_RecordAndEval(
+    Tcl_Interp *interp,		/* Token for interpreter in which command
 				 * will be executed. */
-    CONST char *cmd;		/* Command to record. */
-    int flags;			/* Additional flags.  TCL_NO_EVAL means
+    CONST char *cmd,		/* Command to record. */
+    int flags)			/* Additional flags.  TCL_NO_EVAL means
 				 * only record: don't execute command.
 				 * TCL_EVAL_GLOBAL means use Tcl_GlobalEval
 				 * instead of Tcl_Eval. */
@@ -103,12 +103,12 @@ Tcl_RecordAndEval(interp, cmd, flags)
  */
 
 int
-Tcl_RecordAndEvalObj(interp, cmdPtr, flags)
-    Tcl_Interp *interp;		/* Token for interpreter in which command
+Tcl_RecordAndEvalObj(
+    Tcl_Interp *interp,		/* Token for interpreter in which command
 				 * will be executed. */
-    Tcl_Obj *cmdPtr;		/* Points to object holding the command to
+    Tcl_Obj *cmdPtr,		/* Points to object holding the command to
 				 * record and execute. */
-    int flags;			/* Additional flags. TCL_NO_EVAL means
+    int flags)			/* Additional flags. TCL_NO_EVAL means
 				 * record only: don't execute the command.
 				 * TCL_EVAL_GLOBAL means evaluate the
 				 * script in global variable context instead

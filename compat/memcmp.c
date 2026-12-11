@@ -41,10 +41,10 @@ int		memcmp _ANSI_ARGS_((CONST VOID *s1,
  */
 
 int
-memcmp(s1, s2, n)
-    CONST VOID *s1;			/* First string. */
-    CONST VOID *s2;			/* Second string. */
-    size_t      n;                      /* Length to compare. */
+memcmp(
+    CONST VOID *s1,			/* First string. */
+    CONST VOID *s2,			/* Second string. */
+    size_t      n)                      /* Length to compare. */
 {
     CONST unsigned char *ptr1 = (CONST unsigned char *) s1;
     CONST unsigned char *ptr2 = (CONST unsigned char *) s2;
