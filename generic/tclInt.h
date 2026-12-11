@@ -51,6 +51,46 @@
 #endif
 
 /*
+ * Macros used to cast between pointers and integers (e.g. when storing an int
+ * in ClientData), on 64-bit architectures they avoid gcc warning about "cast
+ * to/from pointer from/to integer of different size".
+ *
+ * Backport from Tcl 8.5/8.6 (generic/tclInt.h). Upstream detects intptr_t and
+ * uintptr_t with configure (HAVE_INTPTR_T, HAVE_UINTPTR_T); here <stdint.h>
+ * is used with any C99 (or later) compiler and MSVC 2010 or later.
+ */
+
+#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L)) \
+	|| (defined(_MSC_VER) && (_MSC_VER >= 1600))
+#   include <stdint.h>
+#   ifndef HAVE_INTPTR_T
+#	define HAVE_INTPTR_T 1
+#   endif
+#   ifndef HAVE_UINTPTR_T
+#	define HAVE_UINTPTR_T 1
+#   endif
+#endif
+
+#if !defined(INT2PTR) && !defined(PTR2INT)
+#   if defined(HAVE_INTPTR_T) || defined(intptr_t)
+#	define INT2PTR(p) ((void *)(intptr_t)(p))
+#	define PTR2INT(p) ((int)(intptr_t)(p))
+#   else
+#	define INT2PTR(p) ((void *)(p))
+#	define PTR2INT(p) ((int)(p))
+#   endif
+#endif
+#if !defined(UINT2PTR) && !defined(PTR2UINT)
+#   if defined(HAVE_UINTPTR_T) || defined(uintptr_t)
+#	define UINT2PTR(p) ((void *)(uintptr_t)(p))
+#	define PTR2UINT(p) ((unsigned int)(uintptr_t)(p))
+#   else
+#	define UINT2PTR(p) ((void *)(p))
+#	define PTR2UINT(p) ((unsigned int)(p))
+#   endif
+#endif
+
+/*
  * Ensure WORDS_BIGENDIAN is defined correcly:
  * Needs to happen here in addition to configure to work with fat compiles on
  * Darwin (where configure runs only once for multiple architectures).
