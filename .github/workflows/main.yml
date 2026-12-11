@@ -1,262 +1,63 @@
 name: build & package
 
-# Controls when the action will run.
+# TEMPORARY verification workflow (branch knr/all-verify, not for merging):
+# build main and the converted tree with the same compiler and compare the
+# machine code of all object files.
 on:
-  # Triggers the workflow on push or pull request events but only for the main branch
-  push:
-    branches: [main]
-    tags: ['v*.*.*']
-  pull_request:
-    branches: [main]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A new push to a branch or pull request cancels its still running older
-# run, which frees the scarce runners (at most 5 concurrent macOS jobs on the
-# Free plan). Runs for release tags are never cancelled.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref_type != 'tag' }}
-
 jobs:
-  Build:
-    # convert this to a matrix if builds differ between platforms
+  Compare:
     strategy:
-      # let the other platforms finish if one fails, for diagnostics
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-22.04
-          - ubuntu-22.04-arm
-          - windows-2022
-          - windows-11-arm
-          - macos-15        # arm64 (macos-14 was retired on 2026-11-02)
-          - macos-15-intel  # x86_64 (macos-13 was retired on 2025-12-04)
-        mode: [release, debug]
-        # macOS debug packages only for releases (tags): macOS runners are
-        # scarce (at most 5 concurrent jobs on the Free plan); the release
-        # build runs the same build and tests
-        exclude:
-          - os: ${{ github.ref_type != 'tag' && 'macos-15' || 'none' }}
-            mode: debug
-          - os: ${{ github.ref_type != 'tag' && 'macos-15-intel' || 'none' }}
-            mode: debug
+        os: [windows-2022, windows-11-arm, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: ${{ startsWith(matrix.os, 'windows') && 'msys2 {0}' || 'bash' }}
     steps:
-      - name: Checking out the repo
-        uses: actions/checkout@v6
-
-      - name: Set TAG_NAME env var
-        # only for tags: branch names can contain '/' (e.g. '3/merge' for
-        # pull requests), which breaks the package file name
-        if: ${{ github.ref_type == 'tag' }}
-        shell: sh
-        run: echo "TAG_NAME=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
-
-      - name: Set PKG_NAME env var
-        shell: sh
-        run: echo "PKG_NAME=tcl" >> $GITHUB_ENV
-
-## Windows ##
-
-      - name: Setup MSYS2 in Windows (arm64)
-        if: ${{ matrix.os == 'windows-11-arm' }}
-        uses: msys2/setup-msys2@v2
+      - uses: actions/checkout@v6
         with:
-          msystem: CLANGARM64
-          pacboy: |
-            make: diffutils: patch: clang
-
-      - name: Setup MSYS2 in Windows (x86)
+          path: conv
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: base
+      - name: Setup MSYS2 (x86)
         if: ${{ matrix.os == 'windows-2022' }}
         uses: msys2/setup-msys2@v2
         with:
           msystem: CLANG64
           pacboy: |
-            make: diffutils: patch: clang
-
-      - name: Building in Windows
-        if: ${{ startsWith(matrix.os, 'windows') }}
-        shell: msys2 {0}
-        env:
-          BUILD_MODE: ${{ matrix.mode }}
-        run: |
-          (cd "$(dirname "$(which clang)")" && ln -s clang gcc && ln -s clang++ g++)
-          sh build.sh
-
-## Linux/Ubuntu ##
-
-      - name: Show info on Ubuntu
-        if: ${{ startsWith(matrix.os, 'ubuntu') }}
-        run: dpkg -l | grep -E ' gcc| clang'
-
-      - name: Building in Linux
-        if: ${{ startsWith(matrix.os, 'ubuntu') }}
-        env:
-          BUILD_MODE: ${{ matrix.mode }}
-          CC: clang-15
-          CXX: clang++-15
-        run: sh build.sh
-
-## macOS ##
-
-      - name: Building in macOS
-        if: ${{ startsWith(matrix.os, 'macos') }}
-        env:
-          BUILD_MODE: ${{ matrix.mode }}
-        run: sh build.sh
-
-## General ##
-
-      - name: Upload log for debugging configure step
-        if: always()
-        uses: actions/upload-artifact@v6
+            make: diffutils: patch: clang: llvm:
+      - name: Setup MSYS2 (arm64)
+        if: ${{ matrix.os == 'windows-11-arm' }}
+        uses: msys2/setup-msys2@v2
         with:
-          name: config-log_${{ matrix.os }}_${{ matrix.mode }}
-          path: config.log
-
-      - name: Quick test
-        shell: sh
-        run: |
-            TCLSH=$(find ./$PKG_NAME/bin/ -type f -name 'tclsh8.4*')
-            echo "puts hello_world; exit;" | $TCLSH
-
-## Tests ##
-# The SASfit specific tests (tests/sasfit-*.test) are required on all
-# platforms, and so is the full Tcl test suite.
-# Tests skipped in CI (TCL_TEST_SKIP, see test.sh):
-#   http-4.15: expects a quick DNS failure for a non-existent host, which
-#              does not happen on GitHub runners (not related to Tcl)
-#   macOS only:
-#   socket-5.1, socket-5.3: expect that a normal user cannot open a server
-#              socket on a privileged port (< 1024); macOS allows this since
-#              10.14 Mojave (OS policy, not related to Tcl)
-#   clock-2.5: expects 'after 10' to take at most 60 ms; timing on the
-#              shared macOS runners is not reliable enough for this
-#   timer-2.1, timer-6.5: expect a 300 ms timer not to have fired after a
-#              blocking 'after 200' (100 ms margin). Measured on the macOS
-#              runners: 'after 200' takes 201-289 ms, so these fail too often
-#              even with the retry (failed twice in a row in 2 attempts of the
-#              v8.4.21-sasfit.4 tag build on macos-15-intel)
-# On macOS, failed tests are run once more (TCL_TEST_RETRY_FAILED, see
-# test.sh): the shared macOS (especially Intel) runners stall sometimes, so
-# timer tests with small margins fail randomly (e.g. timer-2.1, timer-6.5
-# wait 200 ms and expect a 300 ms timer not to have fired yet). A test that
-# fails twice still fails the job; unstable tests are listed in the log.
-
-      - name: SASfit tests (Windows)
-        if: ${{ startsWith(matrix.os, 'windows') }}
-        shell: msys2 {0}
-        run: sh test.sh 'sasfit-*.test'
-
-      - name: SASfit tests
-        if: ${{ !startsWith(matrix.os, 'windows') }}
-        shell: sh
-        run: sh test.sh 'sasfit-*.test'
-
-      - name: Full test suite (Windows)
-        # normally 2-5 minutes; a hanging test must not block the job for hours
-        timeout-minutes: 20
-        if: ${{ startsWith(matrix.os, 'windows') }}
-        env:
-          # filesystem-7.1: needs the dde package as a DLL, but Tcl is built
-          #   statically here (no DLLs)
-          # fCmd-30.3: expects C:/pagefile.sys, which exists only on some
-          #   runner machines (environment)
-          # fileName-20.7, fileName-20.8: known Tcl 8.4 bug on Windows: glob
-          #   does not prefix names starting with '~' with './' (Tcl bug
-          #   2806250, fixed upstream in 8.5+ in TclNewFSPathObj; backport
-          #   still open, see README.sasfit.md)
-          # platform-3.1 (ARM64 only): checks x86 CPUID data, CPUID is not
-          #   available on ARM (see TclWinCPUID)
-          TCL_TEST_SKIP: ${{ matrix.os == 'windows-11-arm' && 'http-4.15 filesystem-7.1 fCmd-30.3 fileName-20.7 fileName-20.8 platform-3.1' || 'http-4.15 filesystem-7.1 fCmd-30.3 fileName-20.7 fileName-20.8' }}
-        shell: msys2 {0}
-        run: sh test.sh
-
-      - name: Full test suite
-        if: ${{ !startsWith(matrix.os, 'windows') }}
-        # normally 2-5 minutes; a hanging test must not block the job for hours
-        timeout-minutes: 20
-        env:
-          TCL_TEST_SKIP: ${{ startsWith(matrix.os, 'macos') && 'http-4.15 socket-5.1 socket-5.3 clock-2.5 timer-2.1 timer-6.5' || 'http-4.15' }}
-          TCL_TEST_RETRY_FAILED: ${{ startsWith(matrix.os, 'macos') && '1' || '' }}
-        shell: sh
-        run: sh test.sh
-
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: test-results_${{ matrix.os }}_${{ matrix.mode }}
-          path: test-results*.log
-
-      - name: Upload package for publishing job
-        uses: actions/upload-artifact@v6
-        with:
-          name: package_${{ matrix.os }}_${{ matrix.mode }}
-          path: |
-              *.tar.xz
-
-  # Build and test with the newest GCC versions, no packages are published.
-  # GCC 15 compiles C23 by default, which removed unprototyped functions.
-  Compilers:
-    strategy:
-      fail-fast: false
-      matrix:
-        image: ['gcc:14', 'gcc:15']
-    runs-on: ubuntu-latest
-    container: ${{ matrix.image }}
-    steps:
-      - name: Checking out the repo
-        uses: actions/checkout@v6
-
-      - name: Install xz if missing
-        run: command -v xz || (apt-get update && apt-get install -y --no-install-recommends xz-utils)
-
-      - name: Building
+          msystem: CLANGARM64
+          pacboy: |
+            make: diffutils: patch: clang: llvm:
+      - name: Build both trees
         env:
           BUILD_MODE: release
-          CC: gcc
-          CXX: g++
-        run: sh build.sh
-
-      - name: Upload log for debugging configure step
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: config-log_${{ strategy.job-index }}_compilers
-          path: config.log
-
-      - name: SASfit tests
-        run: sh test.sh 'sasfit-*.test'
-
-      - name: Full test suite
-        timeout-minutes: 20
-        env:
-          TCL_TEST_SKIP: http-4.15  # depends on the runner's DNS, see above
-        run: sh test.sh
-
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: test-results_${{ strategy.job-index }}_compilers
-          path: test-results.log
-
-  Publish:
-    needs: [Build, Compilers]
-    runs-on: 'ubuntu-latest'
-    steps:
-      - name: Download package artifacts
-        uses: actions/download-artifact@v7
-        with:
-          pattern: package_*
-          merge-multiple: true
-          path: dist
-
-      - name: Release
-        uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
-        with:
-          files: dist/*.tar.xz
+        run: |
+          if [ -n "$MSYSTEM" ]; then (cd "$(dirname "$(which clang)")" && ln -sf clang gcc && ln -sf clang++ g++); fi
+          for t in base conv; do (cd $t && sh build.sh > ../build-$t.log 2>&1 && make tcltest >> ../build-$t.log 2>&1) || { echo "$t build failed"; tail -30 build-$t.log; exit 1; }; done
+      - name: Compare object code
+        run: |
+          OD=objdump; command -v llvm-objdump >/dev/null && OD=llvm-objdump
+          same=0; differ=""
+          for o in base/*.o; do
+            f=$(basename "$o")
+            [ -f "conv/$f" ] || { differ="$differ $f(missing)"; continue; }
+            if cmp -s <($OD -d --no-show-raw-insn "$o" | tail -n +3) <($OD -d --no-show-raw-insn "conv/$f" | tail -n +3); then same=$((same+1)); else differ="$differ $f"; fi
+          done
+          echo "identical: $same"; echo "differing:${differ:- none}"
+          for f in $differ; do case $f in *missing*) continue;; esac
+            echo "=== $f (normalized diff, first lines)"
+            diff <($OD -d --no-show-raw-insn base/$f | tail -n +3 | sed -E 's/^ *[0-9a-f]+:\s*//; s/[0-9a-f]+ <([^>+]+)(\+0x[0-9a-f]+)?>/<\1>/g') \
+                 <($OD -d --no-show-raw-insn conv/$f | tail -n +3 | sed -E 's/^ *[0-9a-f]+:\s*//; s/[0-9a-f]+ <([^>+]+)(\+0x[0-9a-f]+)?>/<\1>/g') | grep '^[<>]' | head -20
+          done
+          echo "K&R warnings base: $(grep -cE 'old-style|non-prototype' build-base.log) conv: $(grep -cE 'old-style|non-prototype' build-conv.log)"
+          ls base/*.o | wc -l
