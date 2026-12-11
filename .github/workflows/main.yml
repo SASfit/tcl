@@ -44,7 +44,8 @@ jobs:
           CC: ${{ startsWith(matrix.os, 'windows') && 'clang' || '' }}
         run: |
           if [ -n "$MSYSTEM" ]; then (cd "$(dirname "$(which clang)")" && ln -sf clang gcc && ln -sf clang++ g++); fi
-          for t in base conv; do (cd $t && sh build.sh > ../build-$t.log 2>&1 && make tcltest >> ../build-$t.log 2>&1) || { echo "$t build failed"; tail -30 build-$t.log; exit 1; }; done
+          which clang gcc; clang --version | head -2
+          for t in base conv; do (cd $t && sh build.sh > ../build-$t.log 2>&1 && make tcltest >> ../build-$t.log 2>&1) || { echo "$t build failed"; tail -30 build-$t.log; grep -B2 -A25 'cross-compile' $t/config.log | head -60; exit 1; }; done
       - name: Compare object code
         run: |
           OD=objdump; command -v llvm-objdump >/dev/null && OD=llvm-objdump
