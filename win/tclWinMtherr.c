@@ -36,8 +36,8 @@
  */
 
 int
-_matherr(xPtr)
-    struct exception *xPtr;	/* Describes error that occurred. */
+_matherr(
+    struct exception *xPtr)	/* Describes error that occurred. */
 {
     if ((xPtr->type == DOMAIN)
 #ifdef __BORLANDC__
