@@ -170,7 +170,7 @@ Tcl_ObjType tclNsNameType = {
  */
 
 void
-TclInitNamespaceSubsystem()
+TclInitNamespaceSubsystem(void)
 {
     /*
      * Does nothing for now.
@@ -194,8 +194,8 @@ TclInitNamespaceSubsystem()
  */
 
 Tcl_Namespace *
-Tcl_GetCurrentNamespace(interp)
-    register Tcl_Interp *interp; /* Interpreter whose current namespace is
+Tcl_GetCurrentNamespace(
+    register Tcl_Interp *interp) /* Interpreter whose current namespace is
 				  * being queried. */
 {
     register Interp *iPtr = (Interp *) interp;
@@ -226,8 +226,8 @@ Tcl_GetCurrentNamespace(interp)
  */
 
 Tcl_Namespace *
-Tcl_GetGlobalNamespace(interp)
-    register Tcl_Interp *interp; /* Interpreter whose global namespace 
+Tcl_GetGlobalNamespace(
+    register Tcl_Interp *interp) /* Interpreter whose global namespace 
 				  * should be returned. */
 {
     register Interp *iPtr = (Interp *) interp;
@@ -255,10 +255,10 @@ Tcl_GetGlobalNamespace(interp)
  */
 
 int
-Tcl_PushCallFrame(interp, callFramePtr, namespacePtr, isProcCallFrame)
-    Tcl_Interp *interp;		 /* Interpreter in which the new call frame
+Tcl_PushCallFrame(
+    Tcl_Interp *interp,		 /* Interpreter in which the new call frame
 				  * is to be pushed. */
-    Tcl_CallFrame *callFramePtr; /* Points to a call frame structure to
+    Tcl_CallFrame *callFramePtr, /* Points to a call frame structure to
 				  * push. Storage for this has already been
 				  * allocated by the caller; typically this
 				  * is the address of a CallFrame structure
@@ -268,11 +268,11 @@ Tcl_PushCallFrame(interp, callFramePtr, namespacePtr, isProcCallFrame)
 				  * later with Tcl_PopCallFrame, and it is
 				  * responsible for freeing the frame's
 				  * storage. */
-    Tcl_Namespace *namespacePtr; /* Points to the namespace in which the
+    Tcl_Namespace *namespacePtr, /* Points to the namespace in which the
 				  * frame will execute. If NULL, the
 				  * interpreter's current namespace will
 				  * be used. */
-    int isProcCallFrame;	 /* If nonzero, the frame represents a
+    int isProcCallFrame)	 /* If nonzero, the frame represents a
 				  * called Tcl procedure and may have local
 				  * vars. Vars will ordinarily be looked up
 				  * in the frame. If new variables are
@@ -344,8 +344,8 @@ Tcl_PushCallFrame(interp, callFramePtr, namespacePtr, isProcCallFrame)
  */
 
 void
-Tcl_PopCallFrame(interp)
-    Tcl_Interp* interp;		/* Interpreter with call frame to pop. */
+Tcl_PopCallFrame(
+    Tcl_Interp* interp)		/* Interpreter with call frame to pop. */
 {
     register Interp *iPtr = (Interp *) interp;
     register CallFrame *framePtr = iPtr->framePtr;
@@ -408,16 +408,16 @@ Tcl_PopCallFrame(interp)
  */
 
 Tcl_Namespace *
-Tcl_CreateNamespace(interp, name, clientData, deleteProc)
-    Tcl_Interp *interp;             /* Interpreter in which a new namespace
+Tcl_CreateNamespace(
+    Tcl_Interp *interp,             /* Interpreter in which a new namespace
 				     * is being created. Also used for
 				     * error reporting. */
-    CONST char *name;               /* Name for the new namespace. May be a
+    CONST char *name,               /* Name for the new namespace. May be a
 				     * qualified name with names of ancestor
 				     * namespaces separated by "::"s. */
-    ClientData clientData;	    /* One-word value to store with
+    ClientData clientData,	    /* One-word value to store with
 				     * namespace. */
-    Tcl_NamespaceDeleteProc *deleteProc;
+    Tcl_NamespaceDeleteProc *deleteProc)
     				    /* Procedure called to delete client
 				     * data when the namespace is deleted.
 				     * NULL if no procedure should be
@@ -573,8 +573,8 @@ Tcl_CreateNamespace(interp, name, clientData, deleteProc)
  */
 
 void
-Tcl_DeleteNamespace(namespacePtr)
-    Tcl_Namespace *namespacePtr;   /* Points to the namespace to delete. */
+Tcl_DeleteNamespace(
+    Tcl_Namespace *namespacePtr)   /* Points to the namespace to delete. */
 {
     register Namespace *nsPtr = (Namespace *) namespacePtr;
     Interp *iPtr = (Interp *) nsPtr->interp;
@@ -682,8 +682,8 @@ Tcl_DeleteNamespace(namespacePtr)
  */
 
 void
-TclTeardownNamespace(nsPtr)
-    register Namespace *nsPtr;	/* Points to the namespace to be dismantled
+TclTeardownNamespace(
+    register Namespace *nsPtr)	/* Points to the namespace to be dismantled
 				 * and unlinked from its parent. */
 {
     Interp *iPtr = (Interp *) nsPtr->interp;
@@ -839,8 +839,8 @@ TclTeardownNamespace(nsPtr)
  */
 
 static void
-NamespaceFree(nsPtr)
-    register Namespace *nsPtr;	/* Points to the namespace to free. */
+NamespaceFree(
+    register Namespace *nsPtr)	/* Points to the namespace to free. */
 {
     /*
      * Most of the namespace's contents are freed when the namespace is
@@ -878,17 +878,17 @@ NamespaceFree(nsPtr)
  */
 
 int
-Tcl_Export(interp, namespacePtr, pattern, resetListFirst)
-    Tcl_Interp *interp;		 /* Current interpreter. */
-    Tcl_Namespace *namespacePtr; /* Points to the namespace from which 
+Tcl_Export(
+    Tcl_Interp *interp,		 /* Current interpreter. */
+    Tcl_Namespace *namespacePtr, /* Points to the namespace from which 
 				  * commands are to be exported. NULL for
                                   * the current namespace. */
-    CONST char *pattern;         /* String pattern indicating which commands
+    CONST char *pattern,         /* String pattern indicating which commands
                                   * to export. This pattern may not include
 				  * any namespace qualifiers; only commands
 				  * in the specified namespace may be
 				  * exported. */
-    int resetListFirst;		 /* If nonzero, resets the namespace's
+    int resetListFirst)		 /* If nonzero, resets the namespace's
 				  * export list before appending. */
 {
 #define INIT_EXPORT_PATTERNS 5    
@@ -1014,12 +1014,12 @@ Tcl_Export(interp, namespacePtr, pattern, resetListFirst)
  */
 
 int
-Tcl_AppendExportList(interp, namespacePtr, objPtr)
-    Tcl_Interp *interp;		 /* Interpreter used for error reporting. */
-    Tcl_Namespace *namespacePtr; /* Points to the namespace whose export
+Tcl_AppendExportList(
+    Tcl_Interp *interp,		 /* Interpreter used for error reporting. */
+    Tcl_Namespace *namespacePtr, /* Points to the namespace whose export
 				  * pattern list is appended onto objPtr.
 				  * NULL for the current namespace. */
-    Tcl_Obj *objPtr;		 /* Points to the Tcl object onto which the
+    Tcl_Obj *objPtr)		 /* Points to the Tcl object onto which the
 				  * export pattern list is appended. */
 {
     Namespace *nsPtr;
@@ -1076,16 +1076,16 @@ Tcl_AppendExportList(interp, namespacePtr, objPtr)
  */
 
 int
-Tcl_Import(interp, namespacePtr, pattern, allowOverwrite)
-    Tcl_Interp *interp;		 /* Current interpreter. */
-    Tcl_Namespace *namespacePtr; /* Points to the namespace into which the
+Tcl_Import(
+    Tcl_Interp *interp,		 /* Current interpreter. */
+    Tcl_Namespace *namespacePtr, /* Points to the namespace into which the
 				  * commands are to be imported. NULL for
                                   * the current namespace. */
-    CONST char *pattern;         /* String pattern indicating which commands
+    CONST char *pattern,         /* String pattern indicating which commands
                                   * to import. This pattern should be
 				  * qualified by the name of the namespace
 				  * from which to import the command(s). */
-    int allowOverwrite;		 /* If nonzero, allow existing commands to
+    int allowOverwrite)		 /* If nonzero, allow existing commands to
 				  * be overwritten by imported commands.
 				  * If 0, return an error if an imported
 				  * cmd conflicts with an existing one. */
@@ -1331,12 +1331,12 @@ Tcl_Import(interp, namespacePtr, pattern, allowOverwrite)
  */
 
 int
-Tcl_ForgetImport(interp, namespacePtr, pattern)
-    Tcl_Interp *interp;		 /* Current interpreter. */
-    Tcl_Namespace *namespacePtr; /* Points to the namespace from which
+Tcl_ForgetImport(
+    Tcl_Interp *interp,		 /* Current interpreter. */
+    Tcl_Namespace *namespacePtr, /* Points to the namespace from which
 				  * previously imported commands should be
 				  * removed. NULL for current namespace. */
-    CONST char *pattern;	 /* String pattern indicating which imported
+    CONST char *pattern)	 /* String pattern indicating which imported
 				  * commands to remove. */
 {
     Namespace *nsPtr, *sourceNsPtr, *dummyPtr;
@@ -1451,8 +1451,8 @@ Tcl_ForgetImport(interp, namespacePtr, pattern)
  */
 
 Tcl_Command
-TclGetOriginalCommand(command)
-    Tcl_Command command;	/* The imported command for which the
+TclGetOriginalCommand(
+    Tcl_Command command)	/* The imported command for which the
 				 * original command should be returned. */
 {
     register Command *cmdPtr = (Command *) command;
@@ -1489,12 +1489,12 @@ TclGetOriginalCommand(command)
  */
 
 static int
-InvokeImportedCmd(clientData, interp, objc, objv)
-    ClientData clientData;	/* Points to the imported command's
+InvokeImportedCmd(
+    ClientData clientData,	/* Points to the imported command's
 				 * ImportedCmdData structure. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* The argument objects. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* The argument objects. */
 {
     register ImportedCmdData *dataPtr = (ImportedCmdData *) clientData;
     register Command *realCmdPtr = dataPtr->realCmdPtr;
@@ -1525,8 +1525,8 @@ InvokeImportedCmd(clientData, interp, objc, objv)
  */
 
 static void
-DeleteImportedCmd(clientData)
-    ClientData clientData;	/* Points to the imported command's
+DeleteImportedCmd(
+    ClientData clientData)	/* Points to the imported command's
 				 * ImportedCmdData structure. */
 {
     ImportedCmdData *dataPtr = (ImportedCmdData *) clientData;
@@ -1637,28 +1637,27 @@ DeleteImportedCmd(clientData)
  */
 
 int
-TclGetNamespaceForQualName(interp, qualName, cxtNsPtr, flags,
-	nsPtrPtr, altNsPtrPtr, actualCxtPtrPtr, simpleNamePtr)
-    Tcl_Interp *interp;		 /* Interpreter in which to find the
+TclGetNamespaceForQualName(
+    Tcl_Interp *interp,		 /* Interpreter in which to find the
 				  * namespace containing qualName. */
-    CONST char *qualName;	 /* A namespace-qualified name of an
+    CONST char *qualName,	 /* A namespace-qualified name of an
 				  * command, variable, or namespace. */
-    Namespace *cxtNsPtr;	 /* The namespace in which to start the
+    Namespace *cxtNsPtr,	 /* The namespace in which to start the
 				  * search for qualName's namespace. If NULL
 				  * start from the current namespace.
 				  * Ignored if TCL_GLOBAL_ONLY is set. */
-    int flags;			 /* Flags controlling the search: an OR'd
+    int flags,			 /* Flags controlling the search: an OR'd
 				  * combination of TCL_GLOBAL_ONLY,
 				  * TCL_NAMESPACE_ONLY,
 				  * CREATE_NS_IF_UNKNOWN, and
 				  * FIND_ONLY_NS. */
-    Namespace **nsPtrPtr;	 /* Address where procedure stores a pointer
+    Namespace **nsPtrPtr,	 /* Address where procedure stores a pointer
 				  * to containing namespace if qualName is
 				  * found starting from *cxtNsPtr or, if
 				  * TCL_GLOBAL_ONLY is set, if qualName is
 				  * found in the global :: namespace. NULL
 				  * is stored otherwise. */
-    Namespace **altNsPtrPtr;	 /* Address where procedure stores a pointer
+    Namespace **altNsPtrPtr,	 /* Address where procedure stores a pointer
 				  * to containing namespace if qualName is
 				  * found starting from the global ::
 				  * namespace. NULL is stored if qualName
@@ -1666,13 +1665,13 @@ TclGetNamespaceForQualName(interp, qualName, cxtNsPtr, flags,
 				  * TCL_GLOBAL_ONLY, TCL_NAMESPACE_ONLY,
 				  * CREATE_NS_IF_UNKNOWN, FIND_ONLY_NS flag
 				  * is set. */
-    Namespace **actualCxtPtrPtr; /* Address where procedure stores a pointer
+    Namespace **actualCxtPtrPtr, /* Address where procedure stores a pointer
 				  * to the actual namespace from which the
 				  * search started. This is either cxtNsPtr,
 				  * the :: namespace if TCL_GLOBAL_ONLY was
 				  * specified, or the current namespace if
 				  * cxtNsPtr was NULL. */
-    CONST char **simpleNamePtr;	 /* Address where procedure stores the
+    CONST char **simpleNamePtr)	 /* Address where procedure stores the
 				  * simple name at end of the qualName, or
 				  * NULL if qualName is "::" or the flag
 				  * FIND_ONLY_NS was specified. */
@@ -1899,20 +1898,20 @@ TclGetNamespaceForQualName(interp, qualName, cxtNsPtr, flags,
  */
 
 Tcl_Namespace *
-Tcl_FindNamespace(interp, name, contextNsPtr, flags)
-    Tcl_Interp *interp;		 /* The interpreter in which to find the
+Tcl_FindNamespace(
+    Tcl_Interp *interp,		 /* The interpreter in which to find the
 				  * namespace. */
-    CONST char *name;		 /* Namespace name. If it starts with "::",
+    CONST char *name,		 /* Namespace name. If it starts with "::",
 				  * will be looked up in global namespace.
 				  * Else, looked up first in contextNsPtr
 				  * (current namespace if contextNsPtr is
 				  * NULL), then in global namespace. */
-    Tcl_Namespace *contextNsPtr; /* Ignored if TCL_GLOBAL_ONLY flag is set
+    Tcl_Namespace *contextNsPtr, /* Ignored if TCL_GLOBAL_ONLY flag is set
 				  * or if the name starts with "::".
 				  * Otherwise, points to namespace in which
 				  * to resolve name; if NULL, look up name
 				  * in the current namespace. */
-    register int flags;		 /* Flags controlling namespace lookup: an
+    register int flags)		 /* Flags controlling namespace lookup: an
 				  * OR'd combination of TCL_GLOBAL_ONLY and
 				  * TCL_LEAVE_ERR_MSG flags. */
 {
@@ -1958,19 +1957,19 @@ Tcl_FindNamespace(interp, name, contextNsPtr, flags)
  */
 
 Tcl_Command
-Tcl_FindCommand(interp, name, contextNsPtr, flags)
-    Tcl_Interp *interp;         /* The interpreter in which to find the
+Tcl_FindCommand(
+    Tcl_Interp *interp,         /* The interpreter in which to find the
 				  * command and to report errors. */
-    CONST char *name;	         /* Command's name. If it starts with "::",
+    CONST char *name,	         /* Command's name. If it starts with "::",
 				  * will be looked up in global namespace.
 				  * Else, looked up first in contextNsPtr
 				  * (current namespace if contextNsPtr is
 				  * NULL), then in global namespace. */
-    Tcl_Namespace *contextNsPtr; /* Ignored if TCL_GLOBAL_ONLY flag set.
+    Tcl_Namespace *contextNsPtr, /* Ignored if TCL_GLOBAL_ONLY flag set.
 				  * Otherwise, points to namespace in which
 				  * to resolve name. If NULL, look up name
 				  * in the current namespace. */
-    int flags;                   /* An OR'd combination of flags:
+    int flags)                   /* An OR'd combination of flags:
 				  * TCL_GLOBAL_ONLY (look up name only in
 				  * global namespace), TCL_NAMESPACE_ONLY
 				  * (look up only in contextNsPtr, or the
@@ -2091,19 +2090,19 @@ Tcl_FindCommand(interp, name, contextNsPtr, flags)
  */
 
 Tcl_Var
-Tcl_FindNamespaceVar(interp, name, contextNsPtr, flags)
-    Tcl_Interp *interp;		 /* The interpreter in which to find the
+Tcl_FindNamespaceVar(
+    Tcl_Interp *interp,		 /* The interpreter in which to find the
 				  * variable. */
-    CONST char *name;		 /* Variable's name. If it starts with "::",
+    CONST char *name,		 /* Variable's name. If it starts with "::",
 				  * will be looked up in global namespace.
 				  * Else, looked up first in contextNsPtr
 				  * (current namespace if contextNsPtr is
 				  * NULL), then in global namespace. */
-    Tcl_Namespace *contextNsPtr; /* Ignored if TCL_GLOBAL_ONLY flag set.
+    Tcl_Namespace *contextNsPtr, /* Ignored if TCL_GLOBAL_ONLY flag set.
 				  * Otherwise, points to namespace in which
 				  * to resolve name. If NULL, look up name
 				  * in the current namespace. */
-    int flags;			 /* An OR'd combination of flags:
+    int flags)			 /* An OR'd combination of flags:
 				  * TCL_GLOBAL_ONLY (look up name only in
 				  * global namespace), TCL_NAMESPACE_ONLY
 				  * (look up only in contextNsPtr, or the
@@ -2231,9 +2230,9 @@ Tcl_FindNamespaceVar(interp, name, contextNsPtr, flags)
  */
 
 void
-TclResetShadowedCmdRefs(interp, newCmdPtr)
-    Tcl_Interp *interp;	       /* Interpreter containing the new command. */
-    Command *newCmdPtr;	       /* Points to the new command. */
+TclResetShadowedCmdRefs(
+    Tcl_Interp *interp,	       /* Interpreter containing the new command. */
+    Command *newCmdPtr)	       /* Points to the new command. */
 {
     char *cmdName;
     Tcl_HashEntry *hPtr;
@@ -2380,11 +2379,11 @@ TclResetShadowedCmdRefs(interp, newCmdPtr)
  */
 
 static int
-GetNamespaceFromObj(interp, objPtr, nsPtrPtr)
-    Tcl_Interp *interp;		/* The current interpreter. */
-    Tcl_Obj *objPtr;		/* The object to be resolved as the name
+GetNamespaceFromObj(
+    Tcl_Interp *interp,		/* The current interpreter. */
+    Tcl_Obj *objPtr,		/* The object to be resolved as the name
 				 * of a namespace. */
-    Tcl_Namespace **nsPtrPtr;	/* Result namespace pointer goes here. */
+    Tcl_Namespace **nsPtrPtr)	/* Result namespace pointer goes here. */
 {
     Interp *iPtr = (Interp *) interp;
     register ResolvedNsName *resNamePtr;
@@ -2501,11 +2500,11 @@ GetNamespaceFromObj(interp, objPtr, nsPtrPtr)
  */
 
 int
-Tcl_NamespaceObjCmd(clientData, interp, objc, objv)
-    ClientData clientData;		/* Arbitrary value passed to cmd. */
-    Tcl_Interp *interp;			/* Current interpreter. */
-    register int objc;			/* Number of arguments. */
-    register Tcl_Obj *CONST objv[];	/* Argument objects. */
+Tcl_NamespaceObjCmd(
+    ClientData clientData,		/* Arbitrary value passed to cmd. */
+    Tcl_Interp *interp,			/* Current interpreter. */
+    register int objc,			/* Number of arguments. */
+    register Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     static CONST char *subCmds[] = {
 	"children", "code", "current", "delete",
@@ -2608,11 +2607,11 @@ Tcl_NamespaceObjCmd(clientData, interp, objc, objv)
  */
 
 static int
-NamespaceChildrenCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceChildrenCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Namespace *namespacePtr;
     Namespace *nsPtr, *childNsPtr;
@@ -2716,11 +2715,11 @@ NamespaceChildrenCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceCodeCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceCodeCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Namespace *currNsPtr;
     Tcl_Obj *listPtr, *objPtr;
@@ -2803,11 +2802,11 @@ NamespaceCodeCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceCurrentCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceCurrentCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     register Namespace *currNsPtr;
 
@@ -2867,11 +2866,11 @@ NamespaceCurrentCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceDeleteCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceDeleteCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Namespace *namespacePtr;
     char *name;
@@ -2943,11 +2942,11 @@ NamespaceDeleteCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceEvalCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceEvalCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Namespace *namespacePtr;
     CallFrame frame;
@@ -3059,11 +3058,11 @@ NamespaceEvalCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceExistsCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceExistsCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Namespace *namespacePtr;
 
@@ -3121,11 +3120,11 @@ NamespaceExistsCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceExportCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceExportCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     int firstArg, i;
 
@@ -3203,11 +3202,11 @@ NamespaceExportCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceForgetCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceForgetCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     char *pattern;
     register int i, result;
@@ -3265,11 +3264,11 @@ NamespaceForgetCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceImportCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceImportCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     int allowOverwrite = 0;
     char *string, *pattern;
@@ -3349,11 +3348,11 @@ NamespaceImportCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceInscopeCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceInscopeCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Namespace *namespacePtr;
     Tcl_CallFrame frame;
@@ -3464,11 +3463,11 @@ NamespaceInscopeCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceOriginCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceOriginCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Command command, origCommand;
 
@@ -3521,11 +3520,11 @@ NamespaceOriginCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceParentCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceParentCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     Tcl_Namespace *nsPtr;
     int result;
@@ -3586,11 +3585,11 @@ NamespaceParentCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceQualifiersCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceQualifiersCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     register char *name, *p;
     int length;
@@ -3653,11 +3652,11 @@ NamespaceQualifiersCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceTailCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj *CONST objv[];	/* Argument objects. */
+NamespaceTailCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj *CONST objv[])	/* Argument objects. */
 {
     register char *name, *p;
 
@@ -3711,11 +3710,11 @@ NamespaceTailCmd(dummy, interp, objc, objv)
  */
 
 static int
-NamespaceWhichCmd(dummy, interp, objc, objv)
-    ClientData dummy;                   /* Not used. */
-    Tcl_Interp *interp;                 /* Current interpreter. */
-    int objc;                           /* Number of arguments. */
-    Tcl_Obj *CONST objv[];              /* Argument objects. */
+NamespaceWhichCmd(
+    ClientData dummy,                   /* Not used. */
+    Tcl_Interp *interp,                 /* Current interpreter. */
+    int objc,                           /* Number of arguments. */
+    Tcl_Obj *CONST objv[])              /* Argument objects. */
 {
     register char *arg;
     Tcl_Command cmd;
@@ -3791,8 +3790,8 @@ NamespaceWhichCmd(dummy, interp, objc, objv)
  */
 
 static void
-FreeNsNameInternalRep(objPtr)
-    register Tcl_Obj *objPtr;   /* nsName object with internal
+FreeNsNameInternalRep(
+    register Tcl_Obj *objPtr)   /* nsName object with internal
                                  * representation to free */
 {
     register ResolvedNsName *resNamePtr =
@@ -3844,9 +3843,9 @@ FreeNsNameInternalRep(objPtr)
  */
 
 static void
-DupNsNameInternalRep(srcPtr, copyPtr)
-    Tcl_Obj *srcPtr;                /* Object with internal rep to copy. */
-    register Tcl_Obj *copyPtr;      /* Object with internal rep to set. */
+DupNsNameInternalRep(
+    Tcl_Obj *srcPtr,                /* Object with internal rep to copy. */
+    register Tcl_Obj *copyPtr)      /* Object with internal rep to set. */
 {
     register ResolvedNsName *resNamePtr =
         (ResolvedNsName *) srcPtr->internalRep.otherValuePtr;
@@ -3882,11 +3881,11 @@ DupNsNameInternalRep(srcPtr, copyPtr)
  */
 
 static int
-SetNsNameFromAny(interp, objPtr)
-    Tcl_Interp *interp;		/* Points to the namespace in which to
+SetNsNameFromAny(
+    Tcl_Interp *interp,		/* Points to the namespace in which to
 				 * resolve name. Also used for error
 				 * reporting if not NULL. */
-    register Tcl_Obj *objPtr;	/* The object to convert. */
+    register Tcl_Obj *objPtr)	/* The object to convert. */
 {
     register Tcl_ObjType *oldTypePtr = objPtr->typePtr;
     char *name;
@@ -3971,8 +3970,8 @@ SetNsNameFromAny(interp, objPtr)
  */
 
 static void
-UpdateStringOfNsName(objPtr)
-    register Tcl_Obj *objPtr; /* nsName object with string rep to update. */
+UpdateStringOfNsName(
+    register Tcl_Obj *objPtr) /* nsName object with string rep to update. */
 {
     ResolvedNsName *resNamePtr =
         (ResolvedNsName *) objPtr->internalRep.otherValuePtr;

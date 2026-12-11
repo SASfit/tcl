@@ -101,8 +101,8 @@ static char *          tclPreInitScript = NULL;
  */
 
 char *
-TclSetPreInitScript (string)
-    char *string;		/* Pointer to a script. */
+TclSetPreInitScript(
+    char *string)		/* Pointer to a script. */
 {
     char *prevString = tclPreInitScript;
     tclPreInitScript = string;
