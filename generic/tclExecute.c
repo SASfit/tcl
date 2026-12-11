@@ -478,8 +478,8 @@ BuiltinFunc tclBuiltinFuncTable[] = {
  */
 
 static void
-InitByteCodeExecution(interp)
-    Tcl_Interp *interp;		/* Interpreter for which the Tcl variable
+InitByteCodeExecution(
+    Tcl_Interp *interp)		/* Interpreter for which the Tcl variable
 				 * "tcl_traceExec" is linked to control
 				 * instruction tracing. */
 {
@@ -520,8 +520,8 @@ InitByteCodeExecution(interp)
 #define TCL_STACK_INITIAL_SIZE 2000
 
 ExecEnv *
-TclCreateExecEnv(interp)
-    Tcl_Interp *interp;		/* Interpreter for which the execution
+TclCreateExecEnv(
+    Tcl_Interp *interp)		/* Interpreter for which the execution
 				 * environment is being created. */
 {
     ExecEnv *eePtr = (ExecEnv *) ckalloc(sizeof(ExecEnv));
@@ -578,8 +578,8 @@ TclCreateExecEnv(interp)
  */
 
 void
-TclDeleteExecEnv(eePtr)
-    ExecEnv *eePtr;		/* Execution environment to free. */
+TclDeleteExecEnv(
+    ExecEnv *eePtr)		/* Execution environment to free. */
 {
     if (eePtr->stackPtr[-1] == (Tcl_Obj *) ((char *) 1)) {
 	ckfree((char *) (eePtr->stackPtr-1));
@@ -610,7 +610,7 @@ TclDeleteExecEnv(eePtr)
  */
 
 void
-TclFinalizeExecution()
+TclFinalizeExecution(void)
 {
     Tcl_MutexLock(&execMutex);
     execInitialized = 0;
@@ -635,8 +635,8 @@ TclFinalizeExecution()
  */
 
 static void
-GrowEvaluationStack(eePtr)
-    register ExecEnv *eePtr; /* Points to the ExecEnv with an evaluation
+GrowEvaluationStack(
+    register ExecEnv *eePtr) /* Points to the ExecEnv with an evaluation
 			      * stack to enlarge. */
 {
     /*
@@ -709,12 +709,12 @@ GrowEvaluationStack(eePtr)
  */
 
 int
-Tcl_ExprObj(interp, objPtr, resultPtrPtr)
-    Tcl_Interp *interp;		/* Context in which to evaluate the
+Tcl_ExprObj(
+    Tcl_Interp *interp,		/* Context in which to evaluate the
 				 * expression. */
-    register Tcl_Obj *objPtr;	/* Points to Tcl object containing
+    register Tcl_Obj *objPtr,	/* Points to Tcl object containing
 				 * expression to evaluate. */
-    Tcl_Obj **resultPtrPtr;	/* Where the Tcl_Obj* that is the expression
+    Tcl_Obj **resultPtrPtr)	/* Where the Tcl_Obj* that is the expression
 				 * result is stored if no errors occur. */
 {
     Interp *iPtr = (Interp *) interp;
@@ -961,16 +961,14 @@ FreeExprCodeInternalRep(
  */
 
 int
+TclCompEvalObj(
+    Tcl_Interp *interp,
 #ifndef TCL_TIP280
-TclCompEvalObj(interp, objPtr)
+    Tcl_Obj *objPtr)
 #else
-TclCompEvalObj(interp, objPtr, invoker, word)
-#endif
-    Tcl_Interp *interp;
-    Tcl_Obj *objPtr;
-#ifdef TCL_TIP280
-    CONST CmdFrame* invoker; /* Frame of the command doing the eval  */
-    int             word;    /* Index of the word which is in objPtr */
+    Tcl_Obj *objPtr,
+    CONST CmdFrame* invoker, /* Frame of the command doing the eval  */
+    int             word)    /* Index of the word which is in objPtr */
 #endif
 {
     register Interp *iPtr = (Interp *) interp;
@@ -1152,9 +1150,9 @@ TclCompEvalObj(interp, objPtr, invoker, word)
  */
  
 static int
-TclExecuteByteCode(interp, codePtr)
-    Tcl_Interp *interp;		/* Token for command interpreter. */
-    ByteCode *codePtr;		/* The bytecode sequence to interpret. */
+TclExecuteByteCode(
+    Tcl_Interp *interp,		/* Token for command interpreter. */
+    ByteCode *codePtr)		/* The bytecode sequence to interpret. */
 {
     Interp *iPtr = (Interp *) interp;
     ExecEnv *eePtr = iPtr->execEnvPtr;
@@ -4534,8 +4532,8 @@ TclExecuteByteCode(interp, codePtr)
  */
 
 static void
-PrintByteCodeInfo(codePtr)
-    register ByteCode *codePtr;	/* The bytecode whose summary is printed
+PrintByteCodeInfo(
+    register ByteCode *codePtr)	/* The bytecode whose summary is printed
 				 * to stdout. */
 {
     Proc *procPtr = codePtr->procPtr;
@@ -4599,15 +4597,15 @@ PrintByteCodeInfo(codePtr)
 
 #ifdef TCL_COMPILE_DEBUG
 static void
-ValidatePcAndStackTop(codePtr, pc, stackTop, stackLowerBound)
-    register ByteCode *codePtr; /* The bytecode whose summary is printed
+ValidatePcAndStackTop(
+    register ByteCode *codePtr, /* The bytecode whose summary is printed
 				 * to stdout. */
-    unsigned char *pc;		/* Points to first byte of a bytecode
+    unsigned char *pc,		/* Points to first byte of a bytecode
 				 * instruction. The program counter. */
-    int stackTop;		/* Current stack top. Must be between
+    int stackTop,		/* Current stack top. Must be between
 				 * stackLowerBound and stackUpperBound
 				 * (inclusive). */
-    int stackLowerBound;	/* Smallest legal value for stackTop. */
+    int stackLowerBound)	/* Smallest legal value for stackTop. */
 {
     int stackUpperBound = stackLowerBound +  codePtr->maxStackDepth;	
                                 /* Greatest legal value for stackTop. */
@@ -4668,12 +4666,12 @@ ValidatePcAndStackTop(codePtr, pc, stackTop, stackLowerBound)
  */
 
 static void
-IllegalExprOperandType(interp, pc, opndPtr)
-    Tcl_Interp *interp;		/* Interpreter to which error information
+IllegalExprOperandType(
+    Tcl_Interp *interp,		/* Interpreter to which error information
 				 * pertains. */
-    unsigned char *pc;		/* Points to the instruction being executed
+    unsigned char *pc,		/* Points to the instruction being executed
 				 * when the illegal type was found. */
-    Tcl_Obj *opndPtr;		/* Points to the operand holding the value
+    Tcl_Obj *opndPtr)		/* Points to the operand holding the value
 				 * with the illegal type. */
 {
     unsigned char opCode = *pc;
@@ -4812,8 +4810,8 @@ IllegalExprOperandType(interp, pc, opndPtr)
 
 #ifdef TCL_TIP280
 void
-TclGetSrcInfoForPc (cfPtr)
-     CmdFrame* cfPtr;
+TclGetSrcInfoForPc(
+     CmdFrame* cfPtr)
 {
     ByteCode* codePtr = (ByteCode*) cfPtr->data.tebc.codePtr;
 
@@ -4868,14 +4866,14 @@ TclGetSrcInfoForPc (cfPtr)
 #endif
 
 static char *
-GetSrcInfoForPc(pc, codePtr, lengthPtr)
-    unsigned char *pc;		/* The program counter value for which to
+GetSrcInfoForPc(
+    unsigned char *pc,		/* The program counter value for which to
 				 * return the closest command's source info.
 				 * This points to a bytecode instruction
 				 * in codePtr's code. */
-    ByteCode *codePtr;		/* The bytecode sequence in which to look
+    ByteCode *codePtr,		/* The bytecode sequence in which to look
 				 * up the command source for the pc. */
-    int *lengthPtr;		/* If non-NULL, the location where the
+    int *lengthPtr)		/* If non-NULL, the location where the
 				 * length of the command's source should be
 				 * stored. If NULL, no length is stored. */
 {
@@ -4991,16 +4989,16 @@ GetSrcInfoForPc(pc, codePtr, lengthPtr)
  */
 
 static ExceptionRange *
-GetExceptRangeForPc(pc, catchOnly, codePtr)
-    unsigned char *pc;		/* The program counter value for which to
+GetExceptRangeForPc(
+    unsigned char *pc,		/* The program counter value for which to
 				 * search for a closest enclosing exception
 				 * range. This points to a bytecode
 				 * instruction in codePtr's code. */
-    int catchOnly;		/* If 0, consider either loop or catch
+    int catchOnly,		/* If 0, consider either loop or catch
 				 * ExceptionRanges in search. If nonzero
 				 * consider only catch ranges (and ignore
 				 * any closer loop ranges). */
-    ByteCode* codePtr;		/* Points to the ByteCode in which to search
+    ByteCode* codePtr)		/* Points to the ByteCode in which to search
 				 * for the enclosing ExceptionRange. */
 {
     ExceptionRange *rangeArrayPtr;
@@ -5055,8 +5053,8 @@ GetExceptRangeForPc(pc, catchOnly, codePtr)
 
 #ifdef TCL_COMPILE_DEBUG
 static char *
-GetOpcodeName(pc)
-    unsigned char *pc;		/* Points to the instruction whose name
+GetOpcodeName(
+    unsigned char *pc)		/* Points to the instruction whose name
 				 * should be returned. */
 {
     unsigned char opCode = *pc;
@@ -5086,10 +5084,10 @@ GetOpcodeName(pc)
  */
 
 static int
-VerifyExprObjType(interp, objPtr)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+VerifyExprObjType(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    Tcl_Obj *objPtr;		/* Points to the object to type check. */
+    Tcl_Obj *objPtr)		/* Points to the object to type check. */
 {
     if (IS_NUMERIC_TYPE(objPtr->typePtr)) {
 	return TCL_OK;
@@ -5144,12 +5142,12 @@ VerifyExprObjType(interp, objPtr)
  */
 
 static int
-ExprUnaryFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprUnaryFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Contains the address of a procedure that
+    ClientData clientData)	/* Contains the address of a procedure that
 				 * takes one double argument and returns a
 				 * double result. */
 {
@@ -5208,12 +5206,12 @@ ExprUnaryFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprBinaryFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprBinaryFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Contains the address of a procedure that
+    ClientData clientData)	/* Contains the address of a procedure that
 				 * takes two double arguments and
 				 * returns a double result. */
 {
@@ -5276,12 +5274,12 @@ ExprBinaryFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprAbsFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprAbsFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5392,12 +5390,12 @@ ExprAbsFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprDoubleFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprDoubleFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5442,12 +5440,12 @@ ExprDoubleFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprIntFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprIntFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5521,12 +5519,12 @@ ExprIntFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprWideFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprWideFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5600,12 +5598,12 @@ ExprWideFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprRandFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprRandFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5701,12 +5699,12 @@ ExprRandFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprRoundFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprRoundFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5797,12 +5795,12 @@ ExprRoundFunc(interp, eePtr, clientData)
 }
 
 static int
-ExprSrandFunc(interp, eePtr, clientData)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprSrandFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    ClientData clientData;	/* Ignored. */
+    ClientData clientData)	/* Ignored. */
 {
     Tcl_Obj **stackPtr;        /* Cached evaluation stack base pointer. */
     register int stackTop;	/* Cached top index of evaluation stack. */
@@ -5888,14 +5886,14 @@ ExprSrandFunc(interp, eePtr, clientData)
  */
 
 static int
-ExprCallMathFunc(interp, eePtr, objc, objv)
-    Tcl_Interp *interp;		/* The interpreter in which to execute the
+ExprCallMathFunc(
+    Tcl_Interp *interp,		/* The interpreter in which to execute the
 				 * function. */
-    ExecEnv *eePtr;		/* Points to the environment for executing
+    ExecEnv *eePtr,		/* Points to the environment for executing
 				 * the function. */
-    int objc;			/* Number of arguments. The function name is
+    int objc,			/* Number of arguments. The function name is
 				 * the 0-th argument. */
-    Tcl_Obj **objv;		/* The array of arguments. The function name
+    Tcl_Obj **objv)		/* The array of arguments. The function name
 				 * is objv[0]. */
 {
     Interp *iPtr = (Interp *) interp;
@@ -6064,9 +6062,9 @@ ExprCallMathFunc(interp, eePtr, objc, objv)
  */
 
 void
-TclExprFloatError(interp, value)
-    Tcl_Interp *interp;		/* Where to store error message. */
-    double value;		/* Value returned after error;  used to
+TclExprFloatError(
+    Tcl_Interp *interp,		/* Where to store error message. */
+    double value)		/* Value returned after error;  used to
 				 * distinguish underflows from overflows. */
 {
     char *s;
@@ -6115,8 +6113,8 @@ TclExprFloatError(interp, value)
  */
 
 int
-TclLog2(value)
-    register int value;		/* The integer for which to compute the
+TclLog2(
+    register int value)		/* The integer for which to compute the
 				 * log base 2. */
 {
     register int n = value;
@@ -6147,11 +6145,11 @@ TclLog2(value)
  */
 
 static int
-EvalStatsCmd(unused, interp, objc, objv)
-    ClientData unused;		/* Unused. */
-    Tcl_Interp *interp;		/* The current interpreter. */
-    int objc;			/* The number of arguments. */
-    Tcl_Obj *CONST objv[];	/* The argument strings. */
+EvalStatsCmd(
+    ClientData unused,		/* Unused. */
+    Tcl_Interp *interp,		/* The current interpreter. */
+    int objc,			/* The number of arguments. */
+    Tcl_Obj *CONST objv[])	/* The argument strings. */
 {
     Interp *iPtr = (Interp *) interp;
     LiteralTable *globalTablePtr = &(iPtr->literalTable);
@@ -6551,8 +6549,8 @@ EvalStatsCmd(unused, interp, objc, objv)
  */
 
 static CONST char *
-StringForResultCode(result)
-    int result;			/* The Tcl result code for which to
+StringForResultCode(
+    int result)			/* The Tcl result code for which to
 				 * generate a string. */
 {
     static char buf[TCL_INTEGER_SPACE];
