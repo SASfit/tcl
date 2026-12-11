@@ -718,10 +718,10 @@ static CONST chr graphCharTable[] = {
  ^ static celt element(struct vars *, CONST chr *, CONST chr *);
  */
 static celt
-element(v, startp, endp)
-    struct vars *v;			/* context */
-    CONST chr *startp;			/* points to start of name */
-    CONST chr *endp;				/* points just past end of name */
+element(
+    struct vars *v,			/* context */
+    CONST chr *startp,			/* points to start of name */
+    CONST chr *endp)				/* points just past end of name */
 {
     CONST struct cname *cn;
     size_t len;
@@ -769,11 +769,11 @@ element(v, startp, endp)
  ^ static struct cvec *range(struct vars *, celt, celt, int);
  */
 static struct cvec *
-range(v, a, b, cases)
-    struct vars *v;			/* context */
-    celt a;				/* range start */
-    celt b;				/* range end, might equal a */
-    int cases;				/* case-independent? */
+range(
+    struct vars *v,			/* context */
+    celt a,				/* range start */
+    celt b,				/* range end, might equal a */
+    int cases)				/* case-independent? */
 {
     int nchrs;
     struct cvec *cv;
@@ -826,8 +826,9 @@ range(v, a, b, cases)
  ^ static int before(celt, celt);
  */
 static int			/* predicate */
-before(x, y)
-    celt x, y;				/* collating elements */
+before(
+    celt x,
+    celt y)				/* collating elements */
 {
     if (x < y) {
 	return 1;
@@ -841,11 +842,11 @@ before(x, y)
  ^ static struct cvec *eclass(struct vars *, celt, int);
  */
 static struct cvec *
-eclass(v, c, cases)
-    struct vars *v;			/* context */
-    celt c;				/* Collating element representing
+eclass(
+    struct vars *v,			/* context */
+    celt c,				/* Collating element representing
 					 * the equivalence class. */
-    int cases;				/* all cases? */
+    int cases)				/* all cases? */
 {
     struct cvec *cv;
 
@@ -883,11 +884,11 @@ eclass(v, c, cases)
  ^ static struct cvec *cclass(struct vars *, CONST chr *, CONST chr *, int);
  */
 static struct cvec *
-cclass(v, startp, endp, cases)
-    struct vars *v;			/* context */
-    CONST chr *startp;		/* where the name starts */
-    CONST chr *endp;		/* just past the end of the name */
-    int cases;				/* case-independent? */
+cclass(
+    struct vars *v,			/* context */
+    CONST chr *startp,		/* where the name starts */
+    CONST chr *endp,		/* just past the end of the name */
+    int cases)				/* case-independent? */
 {
     size_t len;
     struct cvec *cv = NULL;
@@ -1119,9 +1120,9 @@ cclass(v, startp, endp, cases)
  ^ static struct cvec *allcases(struct vars *, pchr);
  */
 static struct cvec *
-allcases(v, pc)
-    struct vars *v;			/* context */
-    pchr pc;				/* character to get case equivs of */
+allcases(
+    struct vars *v,			/* context */
+    pchr pc)				/* character to get case equivs of */
 {
     struct cvec *cv;
     chr c = (chr)pc;
@@ -1153,9 +1154,10 @@ allcases(v, pc)
  ^ static int cmp(CONST chr *, CONST chr *, size_t);
  */
 static int				/* 0 for equal, nonzero for unequal */
-cmp(x, y, len)
-    CONST chr *x, *y;			/* strings to compare */
-    size_t len;				/* exact length of comparison */
+cmp(
+    CONST chr *x,
+    CONST chr *y,			/* strings to compare */
+    size_t len)				/* exact length of comparison */
 {
     return memcmp(VS(x), VS(y), len*sizeof(chr));
 }
@@ -1169,9 +1171,10 @@ cmp(x, y, len)
  ^ static int casecmp(CONST chr *, CONST chr *, size_t);
  */
 static int				/* 0 for equal, nonzero for unequal */
-casecmp(x, y, len)
-    CONST chr *x, *y;			/* strings to compare */
-    size_t len;				/* exact length of comparison */
+casecmp(
+    CONST chr *x,
+    CONST chr *y,			/* strings to compare */
+    size_t len)				/* exact length of comparison */
 {
     for (; len > 0; len--, x++, y++) {
 	if ((*x!=*y) && (Tcl_UniCharToLower(*x) != Tcl_UniCharToLower(*y))) {

@@ -35,10 +35,10 @@
  ^ static struct cvec *newcvec(int, int, int);
  */
 static struct cvec *
-newcvec(nchrs, nranges, nmcces)
-    int nchrs;				/* to hold this many chrs... */
-    int nranges;			/* ... and this many ranges... */
-    int nmcces;				/* ... and this many MCCEs */
+newcvec(
+    int nchrs,				/* to hold this many chrs... */
+    int nranges,			/* ... and this many ranges... */
+    int nmcces)				/* ... and this many MCCEs */
 {
     size_t n;
     size_t nc;
@@ -65,8 +65,8 @@ newcvec(nchrs, nranges, nmcces)
  ^ static struct cvec *clearcvec(struct cvec *);
  */
 static struct cvec *
-clearcvec(cv)
-    struct cvec *cv;			/* character vector */
+clearcvec(
+    struct cvec *cv)			/* character vector */
 {
     int i;
 
@@ -88,9 +88,9 @@ clearcvec(cv)
  ^ static VOID addchr(struct cvec *, pchr);
  */
 static VOID
-addchr(cv, c)
-    struct cvec *cv;			/* character vector */
-    pchr c;				/* character to add */
+addchr(
+    struct cvec *cv,			/* character vector */
+    pchr c)				/* character to add */
 {
     assert(cv->nchrs < cv->chrspace - cv->nmccechrs);
     cv->chrs[cv->nchrs++] = (chr)c;
@@ -101,10 +101,10 @@ addchr(cv, c)
  ^ static VOID addrange(struct cvec *, pchr, pchr);
  */
 static VOID
-addrange(cv, from, to)
-    struct cvec *cv;			/* character vector */
-    pchr from;				/* first character of range */
-    pchr to;				/* last character of range */
+addrange(
+    struct cvec *cv,			/* character vector */
+    pchr from,				/* first character of range */
+    pchr to)				/* last character of range */
 {
     assert(cv->nranges < cv->rangespace);
     cv->ranges[cv->nranges*2] = (chr)from;
@@ -117,9 +117,9 @@ addrange(cv, from, to)
  ^ static int haschr(struct cvec *, pchr);
  */
 static int				/* predicate */
-haschr(cv, c)
-    struct cvec *cv;			/* character vector */
-    pchr c;				/* character to test for */
+haschr(
+    struct cvec *cv,			/* character vector */
+    pchr c)				/* character to test for */
 {
     int i;
     chr *p;
@@ -142,10 +142,10 @@ haschr(cv, c)
  ^ static struct cvec *getcvec(struct vars *, int, int);
  */
 static struct cvec *
-getcvec(v, nchrs, nranges)
-    struct vars *v;			/* context */
-    int nchrs;				/* to hold this many chrs... */
-    int nranges;			/* ... and this many ranges... */
+getcvec(
+    struct vars *v,			/* context */
+    int nchrs,				/* to hold this many chrs... */
+    int nranges)			/* ... and this many ranges... */
 {
     if (v->cv != NULL && nchrs <= v->cv->chrspace &&
 	    nranges <= v->cv->rangespace) {
@@ -168,8 +168,8 @@ getcvec(v, nchrs, nranges)
  ^ static VOID freecvec(struct cvec *);
  */
 static VOID
-freecvec(cv)
-    struct cvec *cv;			/* character vector */
+freecvec(
+    struct cvec *cv)			/* character vector */
 {
     FREE(cv);
 }
