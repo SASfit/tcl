@@ -48,11 +48,11 @@ static int		FormatClock _ANSI_ARGS_((Tcl_Interp *interp,
  */
 
 int
-Tcl_ClockObjCmd (client, interp, objc, objv)
-    ClientData client;			/* Not used. */
-    Tcl_Interp *interp;			/* Current interpreter. */
-    int objc;				/* Number of arguments. */
-    Tcl_Obj *CONST objv[];		/* Argument values. */
+Tcl_ClockObjCmd(
+    ClientData client,			/* Not used. */
+    Tcl_Interp *interp,			/* Current interpreter. */
+    int objc,				/* Number of arguments. */
+    Tcl_Obj *CONST objv[])		/* Argument values. */
 {
     Tcl_Obj *resultPtr;
     int index;
@@ -251,11 +251,11 @@ Tcl_ClockObjCmd (client, interp, objc, objv)
  */
 
 static int
-FormatClock(interp, clockVal, useGMT, format)
-    Tcl_Interp *interp;			/* Current interpreter. */
-    Tcl_WideInt clockVal;	       	/* Time in seconds. */
-    int useGMT;				/* Boolean */
-    char *format;			/* Format string */
+FormatClock(
+    Tcl_Interp *interp,			/* Current interpreter. */
+    Tcl_WideInt clockVal,	       	/* Time in seconds. */
+    int useGMT,				/* Boolean */
+    char *format)			/* Format string */
 {
     struct tm *timeDataPtr;
     Tcl_DString buffer, uniBuffer;
