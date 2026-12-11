@@ -1268,7 +1268,7 @@ AliasCreate(interp, slaveInterp, masterInterp, namePtr, targetNamePtr,
     masterPtr = &((InterpInfo *) ((Interp *) masterInterp)->interpInfo)->master;
     do {
         hPtr = Tcl_CreateHashEntry(&masterPtr->targetTable,
-                (char *) aliasCounter, &new);
+                (char *) INT2PTR(aliasCounter), &new);
 	aliasCounter++;
     } while (new == 0);
     Tcl_MutexUnlock(&cntMutex);

@@ -403,7 +403,7 @@ TclObjLookupVar(interp, part1Ptr, part2, flags, msg, createPart1, createPart2,
     
     if (typePtr == &tclLocalVarNameType) {
 	Proc *procPtr = (Proc *) part1Ptr->internalRep.twoPtrValue.ptr1;
-	int localIndex = (int) part1Ptr->internalRep.twoPtrValue.ptr2;
+	int localIndex = PTR2INT(part1Ptr->internalRep.twoPtrValue.ptr2);
 	int useLocal;
 
 	useLocal = ((varFramePtr != NULL) && varFramePtr->isProcCallFrame
@@ -550,7 +550,7 @@ TclObjLookupVar(interp, part1Ptr, part2, flags, msg, createPart1, createPart2,
 	part1Ptr->typePtr = &tclLocalVarNameType;
 	procPtr->refCount++;
 	part1Ptr->internalRep.twoPtrValue.ptr1 = (VOID *) procPtr;
-	part1Ptr->internalRep.twoPtrValue.ptr2 = (VOID *) index;
+	part1Ptr->internalRep.twoPtrValue.ptr2 = INT2PTR(index);
 #if 0
     /*
      * TEMPORARYLY DISABLED tclNsVarNameType
@@ -5186,7 +5186,7 @@ UpdateLocalVarName(objPtr)
     Tcl_Obj *objPtr;
 {
     Proc *procPtr = (Proc *) objPtr->internalRep.twoPtrValue.ptr1;
-    unsigned int index = (unsigned int) objPtr->internalRep.twoPtrValue.ptr2;
+    unsigned int index = PTR2UINT(objPtr->internalRep.twoPtrValue.ptr2);
     CompiledLocal *localPtr = procPtr->firstLocalPtr;
     unsigned int nameLen;
 

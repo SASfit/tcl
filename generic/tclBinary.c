@@ -1657,7 +1657,7 @@ ScanNumber(buffer, type, numberCachePtrPtr)
 		register Tcl_HashEntry *hPtr;
 		int isNew;
 
-		hPtr = Tcl_CreateHashEntry(tablePtr, (char *)value, &isNew);
+		hPtr = Tcl_CreateHashEntry(tablePtr, (char *) INT2PTR(value), &isNew);
 		if (!isNew) {
 		    return (Tcl_Obj *) Tcl_GetHashValue(hPtr);
 		}
