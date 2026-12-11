@@ -1322,7 +1322,7 @@ TclWinOpenConsoleChannel(handle, channelName, permissions)
      * handles (stdin/stdout/stderr for instance).
      */
 
-    wsprintfA(channelName, "file%lx", (int) infoPtr);
+    sprintf(channelName, "file%" TCL_LL_MODIFIER "x", (Tcl_WideUInt) (size_t) infoPtr);
     
     infoPtr->channel = Tcl_CreateChannel(&consoleChannelType, channelName,
             (ClientData) infoPtr, permissions);
