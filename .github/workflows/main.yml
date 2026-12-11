@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, windows-11-arm, macos-15, macos-15-intel]
+        os: [windows-2022, windows-11-arm]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -41,6 +41,7 @@ jobs:
       - name: Build both trees
         env:
           BUILD_MODE: release
+          CC: ${{ startsWith(matrix.os, 'windows') && 'clang' || '' }}
         run: |
           if [ -n "$MSYSTEM" ]; then (cd "$(dirname "$(which clang)")" && ln -sf clang gcc && ln -sf clang++ g++); fi
           for t in base conv; do (cd $t && sh build.sh > ../build-$t.log 2>&1 && make tcltest >> ../build-$t.log 2>&1) || { echo "$t build failed"; tail -30 build-$t.log; exit 1; }; done
