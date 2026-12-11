@@ -81,8 +81,8 @@ static void		StdinProc _ANSI_ARGS_((ClientData clientData,
  *
  *----------------------------------------------------------------------
  */
-void TclSetStartupScriptPath(pathPtr)
-    Tcl_Obj *pathPtr;
+void TclSetStartupScriptPath(
+    Tcl_Obj *pathPtr)
 {
     if (tclStartupScriptPath != NULL) {
 	Tcl_DecrRefCount(tclStartupScriptPath);
@@ -110,7 +110,7 @@ void TclSetStartupScriptPath(pathPtr)
  *
  *----------------------------------------------------------------------
  */
-Tcl_Obj *TclGetStartupScriptPath()
+Tcl_Obj *TclGetStartupScriptPath(void)
 {
     return tclStartupScriptPath;
 }
@@ -133,8 +133,8 @@ Tcl_Obj *TclGetStartupScriptPath()
  *
  *----------------------------------------------------------------------
  */
-void TclSetStartupScriptFileName(fileName)
-    CONST char *fileName;
+void TclSetStartupScriptFileName(
+    CONST char *fileName)
 {
     Tcl_Obj *pathPtr = Tcl_NewStringObj(fileName,-1);
     TclSetStartupScriptPath(pathPtr);
@@ -157,7 +157,7 @@ void TclSetStartupScriptFileName(fileName)
  *
  *----------------------------------------------------------------------
  */
-CONST char *TclGetStartupScriptFileName()
+CONST char *TclGetStartupScriptFileName(void)
 {
     Tcl_Obj *pathPtr = TclGetStartupScriptPath();
 
@@ -189,10 +189,10 @@ CONST char *TclGetStartupScriptFileName()
  */
 
 void
-Tcl_Main(argc, argv, appInitProc)
-    int argc;			/* Number of arguments. */
-    char **argv;		/* Array of argument strings. */
-    Tcl_AppInitProc *appInitProc;
+Tcl_Main(
+    int argc,			/* Number of arguments. */
+    char **argv,		/* Array of argument strings. */
+    Tcl_AppInitProc *appInitProc)
 				/* Application-specific initialization
 				 * procedure to call after most
 				 * initialization but before starting to
@@ -536,8 +536,8 @@ Tcl_Main(argc, argv, appInitProc)
  */
 
 void
-Tcl_SetMainLoop(proc)
-    Tcl_MainLoopProc *proc;
+Tcl_SetMainLoop(
+    Tcl_MainLoopProc *proc)
 {
     mainLoopProc = proc;
 }
@@ -564,9 +564,9 @@ Tcl_SetMainLoop(proc)
 
     /* ARGSUSED */
 static void
-StdinProc(clientData, mask)
-    ClientData clientData;		/* The state of interactive cmd line */
-    int mask;				/* Not used. */
+StdinProc(
+    ClientData clientData,		/* The state of interactive cmd line */
+    int mask)				/* Not used. */
 {
     InteractiveState *isPtr = (InteractiveState *) clientData;
     Tcl_Channel chan = isPtr->input;
@@ -674,9 +674,9 @@ StdinProc(clientData, mask)
  */
 
 static void
-Prompt(interp, promptPtr)
-    Tcl_Interp *interp;			/* Interpreter to use for prompting. */
-    PromptType *promptPtr;		/* Points to type of prompt to print.
+Prompt(
+    Tcl_Interp *interp,			/* Interpreter to use for prompting. */
+    PromptType *promptPtr)		/* Points to type of prompt to print.
 					 * Filled with PROMPT_NONE after a
 					 * prompt is printed. */
 {

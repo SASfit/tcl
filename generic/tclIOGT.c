@@ -243,10 +243,10 @@ struct TransformChannelData {
 
 	/* ARGSUSED */
 int
-TclChannelTransform(interp, chan, cmdObjPtr)
-    Tcl_Interp	*interp;	/* Interpreter for result. */
-    Tcl_Channel chan;		/* Channel to transform. */
-    Tcl_Obj	*cmdObjPtr;	/* Script to use for transform. */
+TclChannelTransform(
+    Tcl_Interp	*interp,	/* Interpreter for result. */
+    Tcl_Channel chan,		/* Channel to transform. */
+    Tcl_Obj	*cmdObjPtr)	/* Script to use for transform. */
 {
     Channel			*chanPtr;	/* The actual channel. */
     ChannelState		*statePtr;	/* state info for channel */
@@ -359,16 +359,16 @@ TclChannelTransform(interp, chan, cmdObjPtr)
  */
 
 static int
-ExecuteCallback (dataPtr, interp, op, buf, bufLen, transmit, preserve)
-    TransformChannelData* dataPtr;  /* Transformation with the callback */
-    Tcl_Interp*           interp;   /* Current interpreter, possibly NULL */
-    unsigned char*        op;       /* Operation invoking the callback */
-    unsigned char*        buf;      /* Buffer to give to the script. */
-    int			  bufLen;   /* Ands its length */
-    int                   transmit; /* Flag, determines whether the result
+ExecuteCallback(
+    TransformChannelData* dataPtr,  /* Transformation with the callback */
+    Tcl_Interp*           interp,   /* Current interpreter, possibly NULL */
+    unsigned char*        op,       /* Operation invoking the callback */
+    unsigned char*        buf,      /* Buffer to give to the script. */
+    int			  bufLen,   /* Ands its length */
+    int                   transmit, /* Flag, determines whether the result
 				     * of the callback is sent to the
 				     * underlying channel or not. */
-    int                   preserve; /* Flag. If true the procedure will
+    int                   preserve) /* Flag. If true the procedure will
 				     * preserver the result state of all
 				     * accessed interpreters. */
 {
@@ -525,9 +525,9 @@ ExecuteCallback (dataPtr, interp, op, buf, bufLen, transmit, preserve)
  */
 
 static int
-TransformBlockModeProc (instanceData, mode)
-    ClientData  instanceData; /* State of transformation */
-    int         mode;         /* New blocking mode */
+TransformBlockModeProc(
+    ClientData  instanceData, /* State of transformation */
+    int         mode)         /* New blocking mode */
 {
     TransformChannelData* dataPtr = (TransformChannelData*) instanceData;
 
@@ -558,9 +558,9 @@ TransformBlockModeProc (instanceData, mode)
  */
 
 static int
-TransformCloseProc (instanceData, interp)
-    ClientData  instanceData;
-    Tcl_Interp* interp;
+TransformCloseProc(
+    ClientData  instanceData,
+    Tcl_Interp* interp)
 {
     TransformChannelData* dataPtr = (TransformChannelData*) instanceData;
 
@@ -639,11 +639,11 @@ TransformCloseProc (instanceData, interp)
  */
 
 static int
-TransformInputProc (instanceData, buf, toRead, errorCodePtr)
-    ClientData instanceData;
-    char*      buf;
-    int	       toRead;
-    int*       errorCodePtr;
+TransformInputProc(
+    ClientData instanceData,
+    char*      buf,
+    int	       toRead,
+    int*       errorCodePtr)
 {
     TransformChannelData* dataPtr = (TransformChannelData*) instanceData;
     int gotBytes, read, res, copied;
@@ -794,11 +794,11 @@ TransformInputProc (instanceData, buf, toRead, errorCodePtr)
  */
 
 static int
-TransformOutputProc (instanceData, buf, toWrite, errorCodePtr)
-    ClientData instanceData;
-    CONST char*      buf;
-    int        toWrite;
-    int*       errorCodePtr;
+TransformOutputProc(
+    ClientData instanceData,
+    CONST char*      buf,
+    int        toWrite,
+    int*       errorCodePtr)
 {
     TransformChannelData* dataPtr = (TransformChannelData*) instanceData;
     int res;
@@ -847,11 +847,11 @@ TransformOutputProc (instanceData, buf, toWrite, errorCodePtr)
  */
 
 static int
-TransformSeekProc (instanceData, offset, mode, errorCodePtr)
-    ClientData  instanceData;	/* The channel to manipulate */
-    long	offset;		/* Size of movement. */
-    int         mode;		/* How to move */
-    int*        errorCodePtr;	/* Location of error flag. */
+TransformSeekProc(
+    ClientData  instanceData,	/* The channel to manipulate */
+    long	offset,		/* Size of movement. */
+    int         mode,		/* How to move */
+    int*        errorCodePtr)	/* Location of error flag. */
 {
     TransformChannelData* dataPtr	= (TransformChannelData*) instanceData;
     Tcl_Channel           parent        = Tcl_GetStackedChannel(dataPtr->self);
@@ -911,11 +911,11 @@ TransformSeekProc (instanceData, offset, mode, errorCodePtr)
  */
 
 static Tcl_WideInt
-TransformWideSeekProc (instanceData, offset, mode, errorCodePtr)
-    ClientData  instanceData;	/* The channel to manipulate */
-    Tcl_WideInt offset;		/* Size of movement. */
-    int         mode;		/* How to move */
-    int*        errorCodePtr;	/* Location of error flag. */
+TransformWideSeekProc(
+    ClientData  instanceData,	/* The channel to manipulate */
+    Tcl_WideInt offset,		/* Size of movement. */
+    int         mode,		/* How to move */
+    int*        errorCodePtr)	/* Location of error flag. */
 {
     TransformChannelData* dataPtr =
 	(TransformChannelData*) instanceData;
@@ -1005,11 +1005,11 @@ TransformWideSeekProc (instanceData, offset, mode, errorCodePtr)
  */
 
 static int
-TransformSetOptionProc (instanceData, interp, optionName, value)
-    ClientData instanceData;
-    Tcl_Interp *interp;
-    CONST char *optionName;
-    CONST char *value;
+TransformSetOptionProc(
+    ClientData instanceData,
+    Tcl_Interp *interp,
+    CONST char *optionName,
+    CONST char *value)
 {
     TransformChannelData* dataPtr = (TransformChannelData*) instanceData;
     Tcl_Channel downChan = Tcl_GetStackedChannel(dataPtr->self);
@@ -1043,11 +1043,11 @@ TransformSetOptionProc (instanceData, interp, optionName, value)
  */
 
 static int
-TransformGetOptionProc (instanceData, interp, optionName, dsPtr)
-    ClientData   instanceData;
-    Tcl_Interp*  interp;
-    CONST char*        optionName;
-    Tcl_DString* dsPtr;
+TransformGetOptionProc(
+    ClientData   instanceData,
+    Tcl_Interp*  interp,
+    CONST char*        optionName,
+    Tcl_DString* dsPtr)
 {
     TransformChannelData* dataPtr = (TransformChannelData*) instanceData;
     Tcl_Channel downChan = Tcl_GetStackedChannel(dataPtr->self);
@@ -1088,9 +1088,9 @@ TransformGetOptionProc (instanceData, interp, optionName, dsPtr)
  */
 	/* ARGSUSED */
 static void
-TransformWatchProc (instanceData, mask)
-    ClientData instanceData;	/* Channel to watch */
-    int        mask;		/* Events of interest */
+TransformWatchProc(
+    ClientData instanceData,	/* Channel to watch */
+    int        mask)		/* Events of interest */
 {
     /* The caller expressed interest in events occuring for this
      * channel. We are forwarding the call to the underlying
@@ -1162,10 +1162,10 @@ TransformWatchProc (instanceData, mask)
  *------------------------------------------------------*
  */
 static int
-TransformGetFileHandleProc (instanceData, direction, handlePtr)
-    ClientData  instanceData;	/* Channel to query */
-    int         direction;	/* Direction of interest */
-    ClientData* handlePtr;	/* Place to store the handle into */
+TransformGetFileHandleProc(
+    ClientData  instanceData,	/* Channel to query */
+    int         direction,	/* Direction of interest */
+    ClientData* handlePtr)	/* Place to store the handle into */
 {
     /*
      * Return the handle belonging to parent channel.
@@ -1198,9 +1198,9 @@ TransformGetFileHandleProc (instanceData, direction, handlePtr)
  */
 
 static int
-TransformNotifyProc (clientData, mask)
-    ClientData	   clientData; /* The state of the notified transformation */
-    int		   mask;       /* The mask of occuring events */
+TransformNotifyProc(
+    ClientData	   clientData, /* The state of the notified transformation */
+    int		   mask)       /* The mask of occuring events */
 {
     TransformChannelData* dataPtr = (TransformChannelData*) clientData;
 
@@ -1244,8 +1244,8 @@ TransformNotifyProc (clientData, mask)
  */
 
 static void
-TransformChannelHandlerTimer (clientData)
-    ClientData clientData; /* Transformation to query */
+TransformChannelHandlerTimer(
+    ClientData clientData) /* Transformation to query */
 {
     TransformChannelData* dataPtr = (TransformChannelData*) clientData;
 
@@ -1281,8 +1281,8 @@ TransformChannelHandlerTimer (clientData)
  */
 
 static void
-ResultClear (r)
-    ResultBuffer* r; /* Reference to the buffer to clear out */
+ResultClear(
+    ResultBuffer* r) /* Reference to the buffer to clear out */
 {
     r->used = 0;
 
@@ -1312,8 +1312,8 @@ ResultClear (r)
  */
 
 static void
-ResultInit (r)
-    ResultBuffer* r; /* Reference to the structure to initialize */
+ResultInit(
+    ResultBuffer* r) /* Reference to the structure to initialize */
 {
     r->used      = 0;
     r->allocated = 0;
@@ -1337,8 +1337,8 @@ ResultInit (r)
  */
 
 static int
-ResultLength (r)
-    ResultBuffer* r; /* The structure to query */
+ResultLength(
+    ResultBuffer* r) /* The structure to query */
 {
     return r->used;
 }
@@ -1364,10 +1364,10 @@ ResultLength (r)
  */
 
 static int
-ResultCopy (r, buf, toRead)
-    ResultBuffer*  r;      /* The buffer to read from */
-    unsigned char* buf;    /* The buffer to copy into */
-    int		   toRead; /* Number of requested bytes */
+ResultCopy(
+    ResultBuffer*  r,      /* The buffer to read from */
+    unsigned char* buf,    /* The buffer to copy into */
+    int		   toRead) /* Number of requested bytes */
 {
     if (r->used == 0) {
         /* Nothing to copy in the case of an empty buffer.
@@ -1427,10 +1427,10 @@ ResultCopy (r, buf, toRead)
  */
 
 static void
-ResultAdd (r, buf, toWrite)
-    ResultBuffer*  r;       /* The buffer to extend */
-    unsigned char* buf;     /* The buffer to read from */
-    int		   toWrite; /* The number of bytes in 'buf' */
+ResultAdd(
+    ResultBuffer*  r,       /* The buffer to extend */
+    unsigned char* buf,     /* The buffer to read from */
+    int		   toWrite) /* The number of bytes in 'buf' */
 {
     if ((r->used + toWrite) > r->allocated) {
         /* Extension of the internal buffer is required.
