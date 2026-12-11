@@ -32,8 +32,8 @@
  */
 
 int
-Pkge_Init(interp)
-    Tcl_Interp *interp;		/* Interpreter in which the package is
+Pkge_Init(
+    Tcl_Interp *interp)		/* Interpreter in which the package is
 				 * to be made available. */
 {
     static char script[] = "if 44 {open non_existent}";

@@ -17,9 +17,9 @@
 #undef timezone
 
 int
-gettimeofday(tp, tz)
-struct timeval *tp;
-struct timezone *tz;
+gettimeofday(
+struct timeval *tp,
+struct timezone *tz)
 {
     struct timeb t;
     ftime(&t);

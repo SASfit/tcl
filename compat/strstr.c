@@ -37,9 +37,9 @@
  */
 
 char *
-strstr(string, substring)
-    register CONST char *string;	/* String to search. */
-    CONST char *substring;		/* Substring to try to find in string. */
+strstr(
+    register CONST char *string,	/* String to search. */
+    CONST char *substring)		/* Substring to try to find in string. */
 {
     register CONST char *a, *b;
 
