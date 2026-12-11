@@ -332,7 +332,7 @@ TclpThreadExit(status)
 Tcl_ThreadId
 Tcl_GetCurrentThread()
 {
-    return (Tcl_ThreadId)GetCurrentThreadId();
+    return (Tcl_ThreadId)INT2PTR(GetCurrentThreadId());
 }
 
 /*
