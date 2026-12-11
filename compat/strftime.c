@@ -113,12 +113,12 @@ static size_t		_fmt _ANSI_ARGS_((const char *format,
 static int ISO8601Week _ANSI_ARGS_((CONST struct tm* t, int *year ));
 
 size_t
-TclpStrftime(s, maxsize, format, t, useGMT)
-    char *s;
-    size_t maxsize;
-    const char *format;
-    const struct tm *t;
-    int useGMT;
+TclpStrftime(
+    char *s,
+    size_t maxsize,
+    const char *format,
+    const struct tm *t,
+    int useGMT)
 {
     if (format[0] == '%' && format[1] == 'Q') {
 	/* Format as a stardate */
@@ -153,9 +153,9 @@ TclpStrftime(s, maxsize, format, t, useGMT)
 				((t)->tm_wday ? (t)->tm_wday - 1 : 6)) / 7)
 
 static size_t
-_fmt(format, t)
-    const char *format;
-    const struct tm *t;
+_fmt(
+    const char *format,
+    const struct tm *t)
 {
 #ifdef WIN32
 #define BUF_SIZ 256
@@ -413,8 +413,8 @@ _fmt(format, t)
 }
 
 static int
-_secs(t)
-    const struct tm *t;
+_secs(
+    const struct tm *t)
 {
     static char buf[15];
     register time_t s;
@@ -430,9 +430,10 @@ _secs(t)
 }
 
 static int
-_conv(n, digits, pad)
-    int n, digits;
-    int pad;
+_conv(
+    int n,
+    int digits,
+    int pad)
 {
     static char buf[10];
     register char *p;
@@ -451,8 +452,8 @@ _conv(n, digits, pad)
 }
 
 static int
-_add(str)
-    const char *str;
+_add(
+    const char *str)
 {
     for (;; ++pt, --gsize) {
 	if (!gsize)
@@ -463,9 +464,9 @@ _add(str)
 }
 
 static int
-ISO8601Week( t, year )
-    CONST struct tm* t;
-    int* year;
+ISO8601Week(
+    CONST struct tm* t,
+    int* year)
 {
     /* Find the day-of-year of the Thursday in
      * the week in question. */
