@@ -83,7 +83,7 @@ typedef struct HandleStruct {
 
 	/* ARGSUSED */
 void
-TclFinalizePreserve()
+TclFinalizePreserve(void)
 {
     Tcl_MutexLock(&preserveMutex);
     if (spaceAvl != 0) {
@@ -115,8 +115,8 @@ TclFinalizePreserve()
  */
 
 void
-Tcl_Preserve(clientData)
-    ClientData clientData;	/* Pointer to malloc'ed block of memory. */
+Tcl_Preserve(
+    ClientData clientData)	/* Pointer to malloc'ed block of memory. */
 {
     Reference *refPtr;
     int i;
@@ -192,8 +192,8 @@ Tcl_Preserve(clientData)
  */
 
 void
-Tcl_Release(clientData)
-    ClientData clientData;	/* Pointer to malloc'ed block of memory. */
+Tcl_Release(
+    ClientData clientData)	/* Pointer to malloc'ed block of memory. */
 {
     Reference *refPtr;
     int mustFree;
@@ -263,9 +263,9 @@ Tcl_Release(clientData)
  */
 
 void
-Tcl_EventuallyFree(clientData, freeProc)
-    ClientData clientData;	/* Pointer to malloc'ed block of memory. */
-    Tcl_FreeProc *freeProc;	/* Procedure to actually do free. */
+Tcl_EventuallyFree(
+    ClientData clientData,	/* Pointer to malloc'ed block of memory. */
+    Tcl_FreeProc *freeProc)	/* Procedure to actually do free. */
 {
     Reference *refPtr;
     int i;
@@ -328,8 +328,8 @@ Tcl_EventuallyFree(clientData, freeProc)
  */
 
 TclHandle
-TclHandleCreate(ptr)
-    VOID *ptr;			/* Pointer to an arbitrary block of memory
+TclHandleCreate(
+    VOID *ptr)			/* Pointer to an arbitrary block of memory
 				 * to be tracked for deletion.  Must not be
 				 * NULL. */
 {
@@ -365,8 +365,8 @@ TclHandleCreate(ptr)
  */
 
 void
-TclHandleFree(handle)
-    TclHandle handle;		/* Previously created handle associated
+TclHandleFree(
+    TclHandle handle)		/* Previously created handle associated
 				 * with a malloc'd block that is being
 				 * deleted.  The handle is modified so that
 				 * doubly dereferencing it will give NULL. */
@@ -410,8 +410,8 @@ TclHandleFree(handle)
  */
 
 TclHandle
-TclHandlePreserve(handle)
-    TclHandle handle;		/* Declare an interest in the block of
+TclHandlePreserve(
+    TclHandle handle)		/* Declare an interest in the block of
 				 * memory referenced by this handle. */
 {
     HandleStruct *handlePtr;
@@ -452,8 +452,8 @@ TclHandlePreserve(handle)
  */
  
 void
-TclHandleRelease(handle)
-    TclHandle handle;		/* Unregister interest in the block of
+TclHandleRelease(
+    TclHandle handle)		/* Unregister interest in the block of
 				 * memory referenced by this handle. */
 {
     HandleStruct *handlePtr;
