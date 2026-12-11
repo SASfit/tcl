@@ -14,7 +14,7 @@
 #include <string.h>
 
 int
-main()
+main(void)
 {   
     char buf[1024];
     int n;
