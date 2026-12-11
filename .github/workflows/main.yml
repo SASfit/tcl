@@ -43,14 +43,14 @@ jobs:
           BUILD_MODE: release
         run: |
           if [ -n "$MSYSTEM" ]; then
-            export CC="$MINGW_PREFIX/bin/clang"
-            (cd "$MINGW_PREFIX/bin" && ln -sf clang gcc && ln -sf clang++ g++)
+            pfx=/$(echo "$MSYSTEM" | tr A-Z a-z); export CC="$pfx/bin/clang"; echo "prefix $pfx"; ls $pfx/bin/clang* | head -3
+            (cd "$pfx/bin" && ln -sf clang gcc && ln -sf clang++ g++)
           fi
           echo "CC=$CC"; ${CC:-clang} --version | head -2
           for t in base conv; do (cd $t && sh build.sh > ../build-$t.log 2>&1 && make tcltest >> ../build-$t.log 2>&1) || { echo "$t build failed"; tail -30 build-$t.log; grep -B2 -A25 'cross-compile' $t/config.log | head -60; exit 1; }; done
       - name: Compare object code
         run: |
-          OD=objdump; [ -n "$MINGW_PREFIX" ] && OD="$MINGW_PREFIX/bin/llvm-objdump"
+          OD=objdump; [ -n "$MSYSTEM" ] && OD="/$(echo "$MSYSTEM" | tr A-Z a-z)/bin/llvm-objdump"
           same=0; differ=""
           for o in base/*.o; do
             f=$(basename "$o")
