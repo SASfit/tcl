@@ -58,12 +58,12 @@ static Tcl_Obj*		SplitUnixPath _ANSI_ARGS_((CONST char *path));
  */
 
 static CONST char *
-ExtractWinRoot(path, resultPtr, offset, typePtr)
-    CONST char *path;		/* Path to parse. */
-    Tcl_DString *resultPtr;	/* Buffer to hold result. */
-    int offset;			/* Offset in buffer where result should be
+ExtractWinRoot(
+    CONST char *path,		/* Path to parse. */
+    Tcl_DString *resultPtr,	/* Buffer to hold result. */
+    int offset,			/* Offset in buffer where result should be
 				 * stored. */
-    Tcl_PathType *typePtr;	/* Where to store pathType result */
+    Tcl_PathType *typePtr)	/* Where to store pathType result */
 {
     if (path[0] == '/' || path[0] == '\\') {
 	/* Might be a UNC or Vol-Relative path */
@@ -224,8 +224,8 @@ ExtractWinRoot(path, resultPtr, offset, typePtr)
  */
 
 Tcl_PathType
-Tcl_GetPathType(path)
-    CONST char *path;
+Tcl_GetPathType(
+    CONST char *path)
 {
     Tcl_PathType type;
     Tcl_Obj *tempObj = Tcl_NewStringObj(path,-1);
@@ -258,10 +258,10 @@ Tcl_GetPathType(path)
  */
 
 Tcl_PathType
-TclpGetNativePathType(pathObjPtr, driveNameLengthPtr, driveNameRef)
-    Tcl_Obj *pathObjPtr;
-    int *driveNameLengthPtr;
-    Tcl_Obj **driveNameRef;
+TclpGetNativePathType(
+    Tcl_Obj *pathObjPtr,
+    int *driveNameLengthPtr,
+    Tcl_Obj **driveNameRef)
 {
     Tcl_PathType type = TCL_PATH_ABSOLUTE;
     int pathLen;
@@ -361,9 +361,9 @@ TclpGetNativePathType(pathObjPtr, driveNameLengthPtr, driveNameRef)
  */
 
 Tcl_Obj* 
-TclpNativeSplitPath(pathPtr, lenPtr)
-    Tcl_Obj *pathPtr;		/* Path to split. */
-    int *lenPtr;		/* int to store number of path elements. */
+TclpNativeSplitPath(
+    Tcl_Obj *pathPtr,		/* Path to split. */
+    int *lenPtr)		/* int to store number of path elements. */
 {
     Tcl_Obj *resultPtr = NULL;  /* Needed only to prevent gcc warnings. */
 
@@ -419,11 +419,11 @@ TclpNativeSplitPath(pathPtr, lenPtr)
  */
 
 void
-Tcl_SplitPath(path, argcPtr, argvPtr)
-    CONST char *path;		/* Pointer to string containing a path. */
-    int *argcPtr;		/* Pointer to location to fill in with
+Tcl_SplitPath(
+    CONST char *path,		/* Pointer to string containing a path. */
+    int *argcPtr,		/* Pointer to location to fill in with
 				 * the number of elements in the path. */
-    CONST char ***argvPtr;	/* Pointer to place to store pointer to array
+    CONST char ***argvPtr)	/* Pointer to place to store pointer to array
 				 * of pointers to path elements. */
 {
     Tcl_Obj *resultPtr = NULL;  /* Needed only to prevent gcc warnings. */
@@ -507,8 +507,8 @@ Tcl_SplitPath(path, argcPtr, argvPtr)
  */
 
 static Tcl_Obj*
-SplitUnixPath(path)
-    CONST char *path;		/* Pointer to string containing a path. */
+SplitUnixPath(
+    CONST char *path)		/* Pointer to string containing a path. */
 {
     int length;
     CONST char *p, *elementStart;
@@ -585,8 +585,8 @@ SplitUnixPath(path)
  */
 
 static Tcl_Obj*
-SplitWinPath(path)
-    CONST char *path;		/* Pointer to string containing a path. */
+SplitWinPath(
+    CONST char *path)		/* Pointer to string containing a path. */
 {
     int length;
     CONST char *p, *elementStart;
@@ -657,10 +657,10 @@ SplitWinPath(path)
  */
 
 Tcl_Obj* 
-Tcl_FSJoinToPath(basePtr, objc, objv)
-    Tcl_Obj *basePtr;
-    int objc;
-    Tcl_Obj *CONST objv[];
+Tcl_FSJoinToPath(
+    Tcl_Obj *basePtr,
+    int objc,
+    Tcl_Obj *CONST objv[])
 {
     int i;
     Tcl_Obj *lobj, *ret;
@@ -696,9 +696,9 @@ Tcl_FSJoinToPath(basePtr, objc, objv)
  */
 
 void
-TclpNativeJoinPath(prefix, joining)
-    Tcl_Obj *prefix;
-    char* joining;
+TclpNativeJoinPath(
+    Tcl_Obj *prefix,
+    char* joining)
 {
     int length, needsSep;
     char *dest, *p, *start;
@@ -825,10 +825,10 @@ TclpNativeJoinPath(prefix, joining)
  */
 
 char *
-Tcl_JoinPath(argc, argv, resultPtr)
-    int argc;
-    CONST char * CONST *argv;
-    Tcl_DString *resultPtr;	/* Pointer to previously initialized DString */
+Tcl_JoinPath(
+    int argc,
+    CONST char * CONST *argv,
+    Tcl_DString *resultPtr)	/* Pointer to previously initialized DString */
 {
     int i, len;
     Tcl_Obj *listObj = Tcl_NewObj();
@@ -883,14 +883,14 @@ Tcl_JoinPath(argc, argv, resultPtr)
  */
 
 char *
-Tcl_TranslateFileName(interp, name, bufferPtr)
-    Tcl_Interp *interp;		/* Interpreter in which to store error
+Tcl_TranslateFileName(
+    Tcl_Interp *interp,		/* Interpreter in which to store error
 				 * message (if necessary). */
-    CONST char *name;		/* File name, which may begin with "~" (to
+    CONST char *name,		/* File name, which may begin with "~" (to
 				 * indicate current user's home directory) or
 				 * "~<user>" (to indicate any user's home
 				 * directory). */
-    Tcl_DString *bufferPtr;	/* Uninitialized or free DString filled
+    Tcl_DString *bufferPtr)	/* Uninitialized or free DString filled
 				 * with name after tilde substitution. */
 {
     Tcl_Obj *path = Tcl_NewStringObj(name, -1);
@@ -943,8 +943,8 @@ Tcl_TranslateFileName(interp, name, bufferPtr)
  */
 
 char *
-TclGetExtension(name)
-    char *name;			/* File name to parse. */
+TclGetExtension(
+    char *name)			/* File name to parse. */
 {
     char *p, *lastSep;
 
@@ -1005,12 +1005,12 @@ TclGetExtension(name)
  */
 
 static CONST char *
-DoTildeSubst(interp, user, resultPtr)
-    Tcl_Interp *interp;		/* Interpreter in which to store error
+DoTildeSubst(
+    Tcl_Interp *interp,		/* Interpreter in which to store error
 				 * message (if necessary). */
-    CONST char *user;		/* Name of user whose home directory should be
+    CONST char *user,		/* Name of user whose home directory should be
 				 * substituted, or "" for current user. */
-    Tcl_DString *resultPtr;	/* Initialized DString filled with name
+    Tcl_DString *resultPtr)	/* Initialized DString filled with name
 				 * after tilde substitution. */
 {
     CONST char *dir;
@@ -1061,11 +1061,11 @@ DoTildeSubst(interp, user, resultPtr)
 
 	/* ARGSUSED */
 int
-Tcl_GlobObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;			/* Not used. */
-    Tcl_Interp *interp;			/* Current interpreter. */
-    int objc;				/* Number of arguments. */
-    Tcl_Obj *CONST objv[];		/* Argument objects. */
+Tcl_GlobObjCmd(
+    ClientData dummy,			/* Not used. */
+    Tcl_Interp *interp,			/* Current interpreter. */
+    int objc,				/* Number of arguments. */
+    Tcl_Obj *CONST objv[])		/* Argument objects. */
 {
     int index, i, globFlags, length, join, dir, result;
     char *string, *separators;
@@ -1497,15 +1497,15 @@ Tcl_GlobObjCmd(dummy, interp, objc, objv)
 
 	/* ARGSUSED */
 int
-TclGlob(interp, pattern, unquotedPrefix, globFlags, types)
-    Tcl_Interp *interp;		/* Interpreter for returning error message
+TclGlob(
+    Tcl_Interp *interp,		/* Interpreter for returning error message
 				 * or appending list of matching file names. */
-    char *pattern;		/* Glob pattern to match. Must not refer
+    char *pattern,		/* Glob pattern to match. Must not refer
 				 * to a static string. */
-    Tcl_Obj *unquotedPrefix;	/* Prefix to glob pattern, if non-null, which
+    Tcl_Obj *unquotedPrefix,	/* Prefix to glob pattern, if non-null, which
                              	 * is considered literally. */
-    int globFlags;		/* Stores or'ed combination of flags */
-    Tcl_GlobTypeData *types;	/* Struct containing acceptable types.
+    int globFlags,		/* Stores or'ed combination of flags */
+    Tcl_GlobTypeData *types)	/* Struct containing acceptable types.
 				 * May be NULL. */
 {
     char *separators;
@@ -1710,9 +1710,9 @@ TclGlob(interp, pattern, unquotedPrefix, globFlags, types)
  */
 
 static int
-SkipToChar(stringPtr, match)
-    char **stringPtr;			/* Pointer string to check. */
-    char *match;			/* Pointer to character to find. */
+SkipToChar(
+    char **stringPtr,			/* Pointer string to check. */
+    char *match)			/* Pointer to character to find. */
 {
     int quoted, level;
     register char *p;
@@ -1769,16 +1769,16 @@ SkipToChar(stringPtr, match)
  */
 
 int
-TclDoGlob(interp, separators, headPtr, tail, types)
-    Tcl_Interp *interp;		/* Interpreter to use for error reporting
+TclDoGlob(
+    Tcl_Interp *interp,		/* Interpreter to use for error reporting
 				 * (e.g. unmatched brace). */
-    char *separators;		/* String containing separator characters
+    char *separators,		/* String containing separator characters
 				 * that should be used to identify globbing
 				 * boundaries. */
-    Tcl_DString *headPtr;	/* Completely expanded prefix. */
-    char *tail;			/* The unexpanded remainder of the path.
+    Tcl_DString *headPtr,	/* Completely expanded prefix. */
+    char *tail,			/* The unexpanded remainder of the path.
 				 * Must not be a pointer to a static string. */
-    Tcl_GlobTypeData *types;	/* List object containing list of acceptable 
+    Tcl_GlobTypeData *types)	/* List object containing list of acceptable 
                             	 * types. May be NULL. */
 {
     int baseLength, quoted, count;
@@ -2132,9 +2132,9 @@ TclDoGlob(interp, separators, headPtr, tail, types)
  */
 
 Tcl_Obj*
-TclFileDirname(interp, pathPtr)
-    Tcl_Interp *interp;		/* Used for error reporting */
-    Tcl_Obj *pathPtr;           /* Path to take dirname of */
+TclFileDirname(
+    Tcl_Interp *interp,		/* Used for error reporting */
+    Tcl_Obj *pathPtr)           /* Path to take dirname of */
 {
     int splitElements;
     Tcl_Obj *splitPtr;
