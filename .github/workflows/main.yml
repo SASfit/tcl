@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, windows-11-arm]
+        os: [windows-2022, macos-15]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -65,3 +65,5 @@ jobs:
           done
           echo "K&R warnings base: $(grep -cE 'old-style|non-prototype' build-base.log) conv: $(grep -cE 'old-style|non-prototype' build-conv.log)"
           ls base/*.o | wc -l
+          echo "--- remaining K&R related warnings (converted tree)"
+          grep -E 'warning:.*(old-style|non-prototype)' build-conv.log | sed -E 's#^.*/(generic|unix|win|macosx|compat)/#\1/#' | sort -u
