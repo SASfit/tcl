@@ -57,15 +57,15 @@ unsigned long long
 #else
 Tcl_WideUInt
 #endif
-strtoull(string, endPtr, base)
-    CONST char *string;		/* String of ASCII digits, possibly
+strtoull(
+    CONST char *string,		/* String of ASCII digits, possibly
 				 * preceded by white space.  For bases
 				 * greater than 10, either lower- or
 				 * upper-case digits may be used.
 				 */
-    char **endPtr;		/* Where to store address of terminating
+    char **endPtr,		/* Where to store address of terminating
 				 * character, or NULL. */
-    int base;			/* Base for conversion.  Must be less
+    int base)			/* Base for conversion.  Must be less
 				 * than 37.  If 0, then the base is chosen
 				 * from the leading characters of string:
 				 * "0x" means hex, "0" means octal, anything

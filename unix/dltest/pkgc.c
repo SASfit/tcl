@@ -39,11 +39,11 @@ static int    Pkgc_UnsafeObjCmd _ANSI_ARGS_((ClientData clientData,
  */
 
 static int
-Pkgc_SubObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj * CONST objv[];	/* Argument objects. */
+Pkgc_SubObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj * CONST objv[])	/* Argument objects. */
 {
     int first, second;
 
@@ -77,11 +77,11 @@ Pkgc_SubObjCmd(dummy, interp, objc, objv)
  */
 
 static int
-Pkgc_UnsafeObjCmd(dummy, interp, objc, objv)
-    ClientData dummy;		/* Not used. */
-    Tcl_Interp *interp;		/* Current interpreter. */
-    int objc;			/* Number of arguments. */
-    Tcl_Obj * CONST objv[];	/* Argument objects. */
+Pkgc_UnsafeObjCmd(
+    ClientData dummy,		/* Not used. */
+    Tcl_Interp *interp,		/* Current interpreter. */
+    int objc,			/* Number of arguments. */
+    Tcl_Obj * CONST objv[])	/* Argument objects. */
 {
     Tcl_SetObjResult(interp, Tcl_NewStringObj("unsafe command invoked", -1));
     return TCL_OK;
@@ -105,8 +105,8 @@ Pkgc_UnsafeObjCmd(dummy, interp, objc, objv)
  */
 
 int
-Pkgc_Init(interp)
-    Tcl_Interp *interp;		/* Interpreter in which the package is
+Pkgc_Init(
+    Tcl_Interp *interp)		/* Interpreter in which the package is
 				 * to be made available. */
 {
     int code;
@@ -143,8 +143,8 @@ Pkgc_Init(interp)
  */
 
 int
-Pkgc_SafeInit(interp)
-    Tcl_Interp *interp;		/* Interpreter in which the package is
+Pkgc_SafeInit(
+    Tcl_Interp *interp)		/* Interpreter in which the package is
 				 * to be made available. */
 {
     int code;

@@ -39,8 +39,8 @@ static int	Pkgd_UnsafeCmd _ANSI_ARGS_((ClientData clientData,
  */
 
 int
-Pkgf_Init(interp)
-    Tcl_Interp *interp;		/* Interpreter in which the package is
+Pkgf_Init(
+    Tcl_Interp *interp)		/* Interpreter in which the package is
 				 * to be made available. */
 {
     static char script[] = "if 44 {open non_existent}";
