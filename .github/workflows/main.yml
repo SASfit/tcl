@@ -219,6 +219,9 @@ jobs:
           BUILD_MODE: release
           CC: gcc
           CXX: g++
+          # K&R function definitions must not come back (applied at make
+          # time only, configure's test programs would fail with -Werror)
+          TCL_EXTRA_WARNINGS: -Werror=old-style-definition
         run: sh build.sh
 
       - name: Upload log for debugging configure step
@@ -244,8 +247,41 @@ jobs:
           name: test-results_${{ strategy.job-index }}_compilers
           path: test-results.log
 
+  # Clang in C23 mode, which removed K&R function definitions: such a
+  # definition is a syntax error here.
+  Clang-C23:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checking out the repo
+        uses: actions/checkout@v6
+
+      - name: Building
+        env:
+          BUILD_MODE: release
+          CC: clang
+          CFLAGS: -O2 -std=gnu2x
+        run: |
+          clang --version
+          sh build.sh
+
+      - name: SASfit tests
+        run: sh test.sh 'sasfit-*.test'
+
+      - name: Full test suite
+        timeout-minutes: 20
+        env:
+          TCL_TEST_SKIP: http-4.15  # depends on the runner's DNS, see above
+        run: sh test.sh
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results_clang-c23
+          path: test-results*.log
+
   Publish:
-    needs: [Build, Compilers]
+    needs: [Build, Compilers, Clang-C23]
     runs-on: 'ubuntu-latest'
     steps:
       - name: Download package artifacts

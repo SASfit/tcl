@@ -34,6 +34,7 @@ See `git log` for details. In summary:
 | `unix/configure`, `unix/configure.in`, `unix/tcl.m4` | test programs fixed for GCC ≥ 14, Clang ≥ 16, C23 (see below) |
 | `unix/tclUnixPort.h` | unprototyped `extern double strtod();` removed |
 | `unix/tclUnixTest.c` | signal handler of the test binary gets its `int` parameter |
+| `generic/`, `unix/`, `win/`, `compat/`, ... | K&R function definitions converted to ANSI C prototypes (`tools/knr2ansi.py`), machine code unchanged |
 | `tests/sasfit-*.test` | additional regression tests |
 | `build.sh`, `test.sh`, `clean.sh`, `.github/` | build, test and packaging scripts, CI |
 
@@ -74,7 +75,10 @@ sh build.sh release   # or: sh build.sh debug
 Configures and builds a static Tcl in the source tree, installs it to
 `./tcl` and creates the package `tcl_<platform>_<arch>_<mode>.tar.xz`.
 The compiler is taken from `CC` (default: `clang`); additional flags can be
-passed with `CFLAGS`. `sh clean.sh` removes all build products.
+passed with `CFLAGS`. Warning flags meant for compiling only go to
+`TCL_EXTRA_WARNINGS` (e.g. `-Werror=old-style-definition`): in `CFLAGS`,
+`-Werror` would make configure's test programs fail.
+`sh clean.sh` removes all build products.
 
 ## Testing
 
@@ -115,16 +119,17 @@ programs (e.g. GCC 13), for several compilers and language standards.
 
 GitHub Actions builds and tests on Linux (x86_64, arm64, Clang 15), macOS
 (arm64, x86_64, Apple Clang), Windows (x86_64, arm64, MSYS2 Clang) and with
-GCC 14 and GCC 15 (C23 by default). Packages are attached to a release
-when a tag `v*.*.*` is pushed.
+GCC 14 and GCC 15 (C23 by default). K&R function definitions are kept out
+by `-Werror=old-style-definition` in the GCC jobs and by a Clang build in
+C23 mode (`-std=gnu2x`), which rejects them; both run the full test suite.
+Packages are attached to a release when a tag `v*.*.*` is pushed.
 
 ## Known issues and next steps
 
-- About 1 800 function definitions use the old K&R style. GCC accepts them
-  in C23 mode with a warning (checked by the `gcc:15` CI job), Clang in C23
-  mode (`-std=c23`) rejects them.
-  They can be converted mechanically, verified by the machine code
-  comparison above.
+- K&R function definitions remain only in files that are not built on any
+  platform used here (`unix/tclLoad{Aout,Dld,Next,OSF,Shl}.c`,
+  `unix/tclXtNotify.c`, `unix/tclXtTest.c`, `compat/opendir.c`,
+  `compat/waitpid.c`); all others were converted with `tools/knr2ansi.py`.
 - Known Tcl 8.4 bug on Windows: `glob` does not prefix file names starting
   with `~` with `./` (Tcl bug 2806250), so a later `file` command on such a
   name may apply tilde substitution. Fixed upstream in Tcl 8.5+ in the path

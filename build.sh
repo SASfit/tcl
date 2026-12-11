@@ -39,10 +39,6 @@ DBG_ARGS=
 if [ "$mode" = "debug" ]; then
     DBG_ARGS=--enable-symbols
 fi
-# Tcl 8.4 still uses K&R style function definitions throughout: silence the
-# GCC warning about them (about 1400 warnings in C23 mode); appended, so that
-# CFLAGS given by the caller are kept
-export CFLAGS="${CFLAGS:+$CFLAGS }-Wno-old-style-definition"
 # absolute path, so that the build refers to its source and library
 # directories by absolute paths (tests change the working directory)
 sh "$scriptdir/$conf" --prefix="$outdir" --enable-static --disable-shared --enable-64bit --with-pic $DBG_ARGS
@@ -65,9 +61,21 @@ fi
 # configuration only (e.g. 'sh build.sh release cfgonly'): stop here
 [ "$2" != cfgonly ] || exit 0
 
-make -j 4
+# Additional warning flags for compiling only, e.g.
+# TCL_EXTRA_WARNINGS=-Werror=old-style-definition; they are appended to
+# CFLAGS_WARNING at make time instead of CFLAGS, because configure would apply
+# them to its test programs too (-Werror makes those fail and leads to a
+# misconfigured build).
+if [ -n "$TCL_EXTRA_WARNINGS" ]; then
+    warnflags="$(sed -n 's/^CFLAGS_WARNING[[:space:]]*=[[:space:]]*//p' Makefile)"
+    set -- CFLAGS_WARNING="$warnflags $TCL_EXTRA_WARNINGS"
+else
+    set --
+fi
 
-make install
+make -j 4 "$@"
+
+make install "$@"
 chmod 755 "$outdir/lib/tclConfig.sh"
 [ -z "$TAG_NAME" ] || ver="-$TAG_NAME"
 tar Jcf "${pkgname}${ver}_${plat}_${arch}_${mode}.tar.xz" "$pkgname"
