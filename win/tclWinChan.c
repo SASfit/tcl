@@ -1162,7 +1162,7 @@ TclpGetDefaultStdChannel(type)
     HANDLE handle;
     int mode = -1;
     char *bufMode = NULL;
-    DWORD handleId = (DWORD)INVALID_HANDLE_VALUE;
+    DWORD handleId = (DWORD) PTR2UINT(INVALID_HANDLE_VALUE);
 				/* Standard handle to retrieve. */
 
     switch (type) {
