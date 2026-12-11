@@ -61,7 +61,7 @@ TCL_DECLARE_MUTEX(hostMutex)
  */
 
 CONST char *
-Tcl_GetHostName()
+Tcl_GetHostName(void)
 {
 #ifndef NO_UNAME
     struct utsname u;
@@ -141,8 +141,8 @@ Tcl_GetHostName()
  */
 
 int
-TclpHasSockets(interp)
-    Tcl_Interp *interp;		/* Not used. */
+TclpHasSockets(
+    Tcl_Interp *interp)		/* Not used. */
 {
     return TCL_OK;
 }
@@ -164,7 +164,7 @@ TclpHasSockets(interp)
  */
 
 void
-TclpFinalizeSockets()
+TclpFinalizeSockets(void)
 {
     return;
 }
