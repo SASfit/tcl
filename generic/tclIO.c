@@ -9241,7 +9241,7 @@ HaveVersion(chanTypePtr, minimumVersion)
 {
     Tcl_ChannelTypeVersion actualVersion = Tcl_ChannelVersion(chanTypePtr);
 
-    return ((int)actualVersion) >= ((int)minimumVersion);
+    return PTR2INT(actualVersion) >= PTR2INT(minimumVersion);
 }
 
 /*

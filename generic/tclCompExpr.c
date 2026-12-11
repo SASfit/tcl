@@ -228,7 +228,7 @@ TclCompileExpr(interp, script, numBytes, envPtr)
 		hPtr = Tcl_CreateHashEntry(&opHashTable,
 			operatorTable[i].name, &new);
 		if (new) {
-		    Tcl_SetHashValue(hPtr, (ClientData) i);
+		    Tcl_SetHashValue(hPtr, INT2PTR(i));
 		}
 	    }
 	    opTableInitialized = 1;
@@ -443,7 +443,7 @@ CompileSubExpr(exprTokenPtr, infoPtr, envPtr)
 		break;
 	    }
 	    Tcl_DStringFree(&opBuf);
-	    opIndex = (int) Tcl_GetHashValue(hPtr);
+	    opIndex = PTR2INT(Tcl_GetHashValue(hPtr));
 	    opDescPtr = &(operatorTable[opIndex]);
 
 	    /*
