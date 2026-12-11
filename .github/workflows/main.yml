@@ -30,14 +30,14 @@ jobs:
         with:
           msystem: CLANG64
           pacboy: |
-            make: diffutils: patch: clang: llvm:
+            make: diffutils: patch: clang llvm
       - name: Setup MSYS2 (arm64)
         if: ${{ matrix.os == 'windows-11-arm' }}
         uses: msys2/setup-msys2@v2
         with:
           msystem: CLANGARM64
           pacboy: |
-            make: diffutils: patch: clang: llvm:
+            make: diffutils: patch: clang llvm
       - name: Build both trees
         env:
           BUILD_MODE: release
