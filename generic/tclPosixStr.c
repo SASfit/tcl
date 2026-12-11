@@ -34,7 +34,7 @@
  */
 
 CONST char *
-Tcl_ErrnoId()
+Tcl_ErrnoId(void)
 {
     switch (errno) {
 #if defined(E2BIG) && (!defined(EOVERFLOW) || (E2BIG != EOVERFLOW))
@@ -482,8 +482,8 @@ Tcl_ErrnoId()
  */
 
 CONST char *
-Tcl_ErrnoMsg(err)
-    int err;			/* Error number (such as in errno variable). */
+Tcl_ErrnoMsg(
+    int err)			/* Error number (such as in errno variable). */
 {
     switch (err) {
 #if defined(E2BIG) && (!defined(EOVERFLOW) || (E2BIG != EOVERFLOW))
@@ -932,8 +932,8 @@ Tcl_ErrnoMsg(err)
  */
 
 CONST char *
-Tcl_SignalId(sig)
-    int sig;			/* Number of signal. */
+Tcl_SignalId(
+    int sig)			/* Number of signal. */
 {
     switch (sig) {
 #ifdef SIGABRT
@@ -1064,8 +1064,8 @@ Tcl_SignalId(sig)
  */
 
 CONST char *
-Tcl_SignalMsg(sig)
-    int sig;			/* Number of signal. */
+Tcl_SignalMsg(
+    int sig)			/* Number of signal. */
 {
     switch (sig) {
 #ifdef SIGABRT
