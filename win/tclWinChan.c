@@ -1275,7 +1275,7 @@ TclWinOpenFileChannel(handle, channelName, permissions, appendMode)
     infoPtr->flags = appendMode;
     infoPtr->handle = handle;
     infoPtr->dirty = 0;
-    wsprintfA(channelName, "file%lx", (int) infoPtr);
+    sprintf(channelName, "file%" TCL_LL_MODIFIER "x", (Tcl_WideUInt) (size_t) infoPtr);
     
     infoPtr->channel = Tcl_CreateChannel(&fileChannelType, channelName,
 	    (ClientData) infoPtr, permissions);

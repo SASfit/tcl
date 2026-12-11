@@ -1449,7 +1449,7 @@ TclWinOpenSerialChannel(handle, channelName, permissions)
      * the handles are shared between multiple channels (stdin/stdout).
      */
 
-    wsprintfA(channelName, "file%lx", (int) infoPtr);
+    sprintf(channelName, "file%" TCL_LL_MODIFIER "x", (Tcl_WideUInt) (size_t) infoPtr);
 
     infoPtr->channel = Tcl_CreateChannel(&serialChannelType, channelName,
             (ClientData) infoPtr, permissions);
