@@ -34,8 +34,8 @@
  * the same as NULL.
  */
 
-#define MakeFile(fd) ((TclFile)(((int)fd)+1))
-#define GetFd(file) (((int)file)-1)
+#define MakeFile(fd) ((TclFile) INT2PTR(((int) (fd)) + 1))
+#define GetFd(file) (PTR2INT(file) - 1)
 
 /*
  * This structure describes per-instance state of a pipe based channel.
@@ -123,7 +123,7 @@ TclpMakeFile(channel, direction)
 
     if (Tcl_GetChannelHandle(channel, direction, (ClientData *) &data)
 	    == TCL_OK) {
-	return MakeFile((int)data);
+	return MakeFile(PTR2INT(data));
     } else {
 	return (TclFile) NULL;
     }
@@ -567,7 +567,7 @@ TclpCreateProcess(interp, argc, argv, inputFile, outputFile, errorFile,
     }
     
     TclpCloseFile(errPipeIn);
-    *pidPtr = (Tcl_Pid) pid;
+    *pidPtr = (Tcl_Pid) INT2PTR(pid);
     return TCL_OK;
 
     error:
@@ -579,7 +579,7 @@ TclpCreateProcess(interp, argc, argv, inputFile, outputFile, errorFile,
 	 * about hanging here, since this is the error case.  [Bug: 6148]
 	 */
 
-	Tcl_WaitPid((Tcl_Pid) pid, &status, 0);
+	Tcl_WaitPid((Tcl_Pid) INT2PTR(pid), &status, 0);
     }
     
     if (errPipeIn) {
@@ -1022,7 +1022,7 @@ PipeCloseProc(instanceData, interp)
 
         if (pipePtr->errorFile) {
 	    errChan = Tcl_MakeFileChannel(
-		(ClientData) GetFd(pipePtr->errorFile), TCL_READABLE);
+		INT2PTR(GetFd(pipePtr->errorFile)), TCL_READABLE);
         } else {
             errChan = NULL;
         }
@@ -1217,11 +1217,11 @@ PipeGetHandleProc(instanceData, direction, handlePtr)
     PipeState *psPtr = (PipeState *) instanceData;
 
     if (direction == TCL_READABLE && psPtr->inFile) {
-	*handlePtr = (ClientData) GetFd(psPtr->inFile);
+	*handlePtr = INT2PTR(GetFd(psPtr->inFile));
 	return TCL_OK;
     }
     if (direction == TCL_WRITABLE && psPtr->outFile) {
-	*handlePtr = (ClientData) GetFd(psPtr->outFile);
+	*handlePtr = INT2PTR(GetFd(psPtr->outFile));
 	return TCL_OK;
     }
     return TCL_ERROR;
@@ -1252,11 +1252,11 @@ Tcl_WaitPid(pid, statPtr, options)
     int result;
     pid_t real_pid;
 
-    real_pid = (pid_t) pid;
+    real_pid = (pid_t) PTR2INT(pid);
     while (1) {
 	result = (int) waitpid(real_pid, statPtr, options);
 	if ((result != -1) || (errno != EINTR)) {
-	    return (Tcl_Pid) result;
+	    return (Tcl_Pid) INT2PTR(result);
 	}
     }
 }
