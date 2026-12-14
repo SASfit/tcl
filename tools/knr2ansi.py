@@ -30,6 +30,8 @@ followed by manual conversion of 7 definitions with #ifdef'ed parameters
 by reverting 9 files that are not built on any platform used here and
 could therefore not be verified: unix/tclLoad{Aout,Dld,Next,OSF,Shl}.c,
 unix/tclXtNotify.c, unix/tclXtTest.c, compat/opendir.c, compat/waitpid.c.
+Later: generic/tclGetDate.y (the source of tclDate.c, now consistent with
+it) and Tcl_AllocStatBuf() in tclFileName.c (by hand: '() {' on one line).
 
 Each converted file was verified by comparing the machine code (objdump -d)
 of its object file before and after the conversion.
