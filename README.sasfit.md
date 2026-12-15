@@ -74,6 +74,17 @@ sh build.sh release   # or: sh build.sh debug
 
 Configures and builds a static Tcl in the source tree, installs it to
 `./tcl` and creates the package `tcl_<platform>_<arch>_<mode>.tar.xz`.
+
+Besides the usual installation (`bin/`, `include/`, `lib/` with
+`tclConfig.sh` and the script library, `man/`), the package contains
+`src/`: the files of the source tree that are needed to build Tk (and
+other extensions using Tcl's internals) against the package, with their
+relative paths: `generic/` (public and private headers such as
+`tclInt.h`), `unix/tclUnixPort.h` or `win/tclWinPort.h` and `win/cat.c`,
+`doc/man.macros` and `library/`. `TCL_SRC_DIR` in the installed
+`tclConfig.sh` points to `src/`, so a separate Tcl source tree is not
+needed. After unpacking the package elsewhere, replace the original
+install path in `tclConfig.sh` (`TCL_PREFIX`) by the new one.
 The compiler is taken from `CC` (default: `clang`); additional flags can be
 passed with `CFLAGS`. Warning flags meant for compiling only go to
 `TCL_EXTRA_WARNINGS` (e.g. `-Werror=old-style-definition`): in `CFLAGS`,
