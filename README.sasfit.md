@@ -81,10 +81,16 @@ Besides the usual installation (`bin/`, `include/`, `lib/` with
 other extensions using Tcl's internals) against the package, with their
 relative paths: `generic/` (public and private headers such as
 `tclInt.h`), `unix/tclUnixPort.h` or `win/tclWinPort.h` and `win/cat.c`,
-`doc/man.macros` and `library/`. `TCL_SRC_DIR` in the installed
+`doc/man.macros`, `library/` and `tools/` (the scripts used by Tk's
+maintainer targets: `genStubs.tcl`; on Linux/macOS also
+`tcltk-man2html.tcl` and `eolFix.tcl`). `TCL_SRC_DIR` in the installed
 `tclConfig.sh` points to `src/`, so a separate Tcl source tree is not
 needed. After unpacking the package elsewhere, replace the original
 install path in `tclConfig.sh` (`TCL_PREFIX`) by the new one.
+`tclDTrace.h` is not part of the source tree (it is generated only by builds
+with `--enable-dtrace`, which these are not), and the WinHelp tools are left
+out (WinHelp is no longer supported by Windows).
+
 The compiler is taken from `CC` (default: `clang`); additional flags can be
 passed with `CFLAGS`. Warning flags meant for compiling only go to
 `TCL_EXTRA_WARNINGS` (e.g. `-Werror=old-style-definition`): in `CFLAGS`,
