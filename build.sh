@@ -76,6 +76,35 @@ fi
 make -j 4 "$@"
 
 make install "$@"
+
+# Files of the source tree that are needed to build Tk (and other extensions)
+# against this package but are not installed: Tcl's private headers (Tk
+# includes tclInt.h), the script library (Tk's tests use
+# $TCL_SRC_DIR/library) and two files used by Tk's Makefiles. They keep their
+# relative paths, because Tk 8.4 expects the layout of the source tree
+# ($TCL_SRC_DIR/generic, $TCL_SRC_DIR/win, "../win/tclWinPort.h"), and
+# TCL_SRC_DIR in the installed tclConfig.sh points there.
+srcout="$outdir/src"
+rm -rf "$srcout"
+mkdir -p "$srcout/generic" "$srcout/doc"
+for f in tcl.h tclDecls.h tclPlatDecls.h tclInt.h tclIntDecls.h \
+         tclIntPlatDecls.h tclPort.h tclMath.h; do
+    cp "$scriptdir/generic/$f" "$srcout/generic/"
+done
+if [ "$plat" = windows ]; then
+    mkdir -p "$srcout/win"
+    cp "$scriptdir/win/tclWinPort.h" "$scriptdir/win/cat.c" "$srcout/win/"
+else
+    mkdir -p "$srcout/unix"
+    cp "$scriptdir/unix/tclUnixPort.h" "$srcout/unix/"
+fi
+cp "$scriptdir/doc/man.macros" "$srcout/doc/"
+cp -R "$scriptdir/library" "$srcout/library"
+cfg="$outdir/lib/tclConfig.sh"
+sed "s|^TCL_SRC_DIR=.*|TCL_SRC_DIR='$srcout'|" "$cfg" > "$cfg.tmp"
+mv "$cfg.tmp" "$cfg"
+grep -q "^TCL_SRC_DIR='$srcout'\$" "$cfg"
+
 chmod 755 "$outdir/lib/tclConfig.sh"
 [ -z "$TAG_NAME" ] || ver="-$TAG_NAME"
 tar Jcf "${pkgname}${ver}_${plat}_${arch}_${mode}.tar.xz" "$pkgname"
