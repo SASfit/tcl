@@ -80,13 +80,17 @@ make install "$@"
 # Files of the source tree that are needed to build Tk (and other extensions)
 # against this package but are not installed: Tcl's private headers (Tk
 # includes tclInt.h), the script library (Tk's tests use
-# $TCL_SRC_DIR/library) and two files used by Tk's Makefiles. They keep their
-# relative paths, because Tk 8.4 expects the layout of the source tree
+# $TCL_SRC_DIR/library), files used by Tk's Makefiles and the tools used by
+# Tk's maintainer targets ($TCL_SRC_DIR/tools). They keep their relative
+# paths, because Tk 8.4 expects the layout of the source tree
 # ($TCL_SRC_DIR/generic, $TCL_SRC_DIR/win, "../win/tclWinPort.h"), and
 # TCL_SRC_DIR in the installed tclConfig.sh points there.
+# Not included: tclDTrace.h does not exist in the source tree, it is generated
+# only by builds with --enable-dtrace; the WinHelp tools (man2help.tcl,
+# man2tcl.c), as WinHelp is no longer supported by Windows.
 srcout="$outdir/src"
 rm -rf "$srcout"
-mkdir -p "$srcout/generic" "$srcout/doc"
+mkdir -p "$srcout/generic" "$srcout/doc" "$srcout/tools"
 for f in tcl.h tclDecls.h tclPlatDecls.h tclInt.h tclIntDecls.h \
          tclIntPlatDecls.h tclPort.h tclMath.h; do
     cp "$scriptdir/generic/$f" "$srcout/generic/"
@@ -94,9 +98,14 @@ done
 if [ "$plat" = windows ]; then
     mkdir -p "$srcout/win"
     cp "$scriptdir/win/tclWinPort.h" "$scriptdir/win/cat.c" "$srcout/win/"
+    # win/Makefile: genstubs
+    cp "$scriptdir/tools/genStubs.tcl" "$srcout/tools/"
 else
     mkdir -p "$srcout/unix"
     cp "$scriptdir/unix/tclUnixPort.h" "$srcout/unix/"
+    # unix/Makefile: genstubs, html, dist
+    cp "$scriptdir/tools/genStubs.tcl" "$scriptdir/tools/tcltk-man2html.tcl" \
+       "$scriptdir/tools/eolFix.tcl" "$srcout/tools/"
 fi
 cp "$scriptdir/doc/man.macros" "$srcout/doc/"
 cp -R "$scriptdir/library" "$srcout/library"
