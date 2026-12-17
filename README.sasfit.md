@@ -88,16 +88,49 @@ maintainer targets: `genStubs.tcl`; on Linux/macOS also
 needed. After unpacking the package elsewhere, replace the original
 install path in `tclConfig.sh` (`TCL_PREFIX`) by the new one.
 On Linux/macOS, `src/generic/` also contains `tclDTrace.d`, the definition
-of Tcl's DTrace probes. The header `tclDTrace.h` is generated from it only
-by builds with `--enable-dtrace`, which these are not: the packaged library
-has no DTrace probes. The WinHelp tools are left out (WinHelp is no longer
-supported by Windows).
+of Tcl's DTrace probes, and in debug packages the header `tclDTrace.h`
+generated from it (see below). The WinHelp tools are left out (WinHelp is no
+longer supported by Windows).
 
 The compiler is taken from `CC` (default: `clang`); additional flags can be
 passed with `CFLAGS`. Warning flags meant for compiling only go to
 `TCL_EXTRA_WARNINGS` (e.g. `-Werror=old-style-definition`): in `CFLAGS`,
 `-Werror` would make configure's test programs fail.
 `sh clean.sh` removes all build products.
+
+`build.sh` checks for the required tools before configuring (compiler,
+`make`, `sed`, `awk`, `tar`; for DTrace see below) and stops with an error
+if one is missing, so that local builds behave like the CI builds.
+
+### DTrace probes (debug builds, Linux and macOS)
+
+Debug builds on Linux and macOS are configured with `--enable-dtrace`:
+Tcl's probes (procedure and command entry/return with arguments and
+results, bytecode instructions, object creation, `::tcl::dtrace`) are
+compiled into the library. They cost nothing measurable until a tracer
+attaches. `TCL_DTRACE=0` builds without them, `TCL_DTRACE=1` adds them to
+release builds too; Windows is not supported by Tcl.
+
+- Linux: needs SystemTap's `dtrace` and `<sys/sdt.h>` (Debian/Ubuntu:
+  `systemtap-sdt-dev`). SystemTap's `dtrace` prints a harmless
+  `syntax error near` warning for `tclDTrace.d`; all probes are generated.
+- macOS: uses Apple's `dtrace` (part of macOS).
+
+`build.sh` stops if `dtrace` is missing, if configure did not enable DTrace
+or if `tclsh` contains no probes. Using the probes needs root rights, e.g.:
+
+```sh
+# Linux (bpftrace)
+sudo bpftrace -e 'usdt:./tcl/bin/tclsh8.4:tcl:proc__entry { printf("%s\n", str(arg0)); }' \
+    -c './tcl/bin/tclsh8.4 script.tcl'
+# macOS
+sudo dtrace -n 'tcl$target:::proc-entry { printf("%s\n", copyinstr(arg0)); }' \
+    -c './tcl/bin/tclsh8.4 script.tcl'
+```
+
+On macOS, System Integrity Protection (SIP) restricts DTrace. The CI runners
+have SIP disabled; with SIP enabled (the default on Macs), tracing may be
+limited.
 
 ## Testing
 
