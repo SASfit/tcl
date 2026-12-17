@@ -85,9 +85,11 @@ make install "$@"
 # paths, because Tk 8.4 expects the layout of the source tree
 # ($TCL_SRC_DIR/generic, $TCL_SRC_DIR/win, "../win/tclWinPort.h"), and
 # TCL_SRC_DIR in the installed tclConfig.sh points there.
-# Not included: tclDTrace.h does not exist in the source tree, it is generated
-# only by builds with --enable-dtrace; the WinHelp tools (man2help.tcl,
-# man2tcl.c), as WinHelp is no longer supported by Windows.
+# Linux/macOS also get generic/tclDTrace.d, the definition of Tcl's DTrace
+# probes (Tcl supports DTrace only in unix/); the header tclDTrace.h is
+# generated from it only by builds with --enable-dtrace, which these are not.
+# Not included: the WinHelp tools (man2help.tcl, man2tcl.c), as WinHelp is no
+# longer supported by Windows.
 srcout="$outdir/src"
 rm -rf "$srcout"
 mkdir -p "$srcout/generic" "$srcout/doc" "$srcout/tools"
@@ -103,6 +105,7 @@ if [ "$plat" = windows ]; then
 else
     mkdir -p "$srcout/unix"
     cp "$scriptdir/unix/tclUnixPort.h" "$srcout/unix/"
+    cp "$scriptdir/generic/tclDTrace.d" "$srcout/generic/"
     # unix/Makefile: genstubs, html, dist
     cp "$scriptdir/tools/genStubs.tcl" "$scriptdir/tools/tcltk-man2html.tcl" \
        "$scriptdir/tools/eolFix.tcl" "$srcout/tools/"
