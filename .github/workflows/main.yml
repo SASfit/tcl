@@ -91,6 +91,14 @@ jobs:
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         run: dpkg -l | grep -E ' gcc| clang'
 
+      - name: Installing DTrace tools on Ubuntu (debug builds)
+        # SystemTap's dtrace and <sys/sdt.h> for the DTrace probes of debug
+        # builds; bpftrace for checking that the probes work
+        if: ${{ startsWith(matrix.os, 'ubuntu') && matrix.mode == 'debug' }}
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q systemtap-sdt-dev bpftrace
+
       - name: Building in Linux
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         env:
@@ -121,6 +129,29 @@ jobs:
         run: |
             TCLSH=$(find ./$PKG_NAME/bin/ -type f -name 'tclsh8.4*')
             echo "puts hello_world; exit;" | $TCLSH
+
+      - name: DTrace probes (debug builds, Linux and macOS)
+        # trace a script with the packaged tclsh: proc entry/return and the
+        # ::tcl::dtrace command must be seen (needs root, as any DTrace use)
+        if: ${{ matrix.mode == 'debug' && !startsWith(matrix.os, 'windows') }}
+        shell: sh
+        run: |
+            TCLSH=$(find ./$PKG_NAME/bin/ -type f -name 'tclsh8.4*')
+            printf '%s\n' 'proc foo {a} {return [expr {$a * 2}]}' \
+                'puts [foo 21]' '::tcl::dtrace hello from-tcl' > dtrace-test.tcl
+            if [ "$(uname -s)" = Darwin ]; then
+              sudo dtrace -q -n '
+                tcl$target:::proc-entry { printf("proc-entry %s\n", copyinstr(arg0)); }
+                tcl$target:::tcl-probe { printf("tcl-probe %s %s\n", copyinstr(arg0), copyinstr(arg1)); }' \
+                -c "$TCLSH dtrace-test.tcl" | tee dtrace.log
+            else
+              sudo bpftrace -e "
+                usdt:$TCLSH:tcl:proc__entry { printf(\"proc-entry %s\\n\", str(arg0)); }
+                usdt:$TCLSH:tcl:tcl__probe { printf(\"tcl-probe %s %s\\n\", str(arg0), str(arg1)); }" \
+                -c "$TCLSH dtrace-test.tcl" | tee dtrace.log
+            fi
+            grep -q 'proc-entry foo' dtrace.log
+            grep -q 'tcl-probe hello from-tcl' dtrace.log
 
 ## Tests ##
 # The SASfit specific tests (tests/sasfit-*.test) are required on all
