@@ -87,9 +87,11 @@ maintainer targets: `genStubs.tcl`; on Linux/macOS also
 `tclConfig.sh` points to `src/`, so a separate Tcl source tree is not
 needed. After unpacking the package elsewhere, replace the original
 install path in `tclConfig.sh` (`TCL_PREFIX`) by the new one.
-`tclDTrace.h` is not part of the source tree (it is generated only by builds
-with `--enable-dtrace`, which these are not), and the WinHelp tools are left
-out (WinHelp is no longer supported by Windows).
+On Linux/macOS, `src/generic/` also contains `tclDTrace.d`, the definition
+of Tcl's DTrace probes. The header `tclDTrace.h` is generated from it only
+by builds with `--enable-dtrace`, which these are not: the packaged library
+has no DTrace probes. The WinHelp tools are left out (WinHelp is no longer
+supported by Windows).
 
 The compiler is taken from `CC` (default: `clang`); additional flags can be
 passed with `CFLAGS`. Warning flags meant for compiling only go to
